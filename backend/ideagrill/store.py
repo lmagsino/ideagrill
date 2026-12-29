@@ -46,16 +46,27 @@ _TURN_COLUMNS = {"answer", "push", "push_answer"}
 
 
 class Store:
-    def __init__(self, path):
-        self.path = str(path)
-        Path(self.path).parent.mkdir(parents=True, exist_ok=True)
+    def __init__(self, path=None):
+        """With no path the store lives in memory and is gone on close(): the public copy keeps nothing."""
+        self._memory = path is None
+        if self._memory:
+            self.path = f"file:ideagrill-{secrets.token_hex(8)}?mode=memory&cache=shared"
+            # A shared database in memory is dropped when its last connection closes, so one is held open.
+            self._held = sqlite3.connect(self.path, uri=True, check_same_thread=False)
+        else:
+            self.path = str(path)
+            Path(self.path).parent.mkdir(parents=True, exist_ok=True)
         with self._open() as db:
             db.executescript(SCHEMA)
+
+    def close(self) -> None:
+        if self._memory:
+            self._held.close()
 
     # One short-lived connection per call: the research thread and the web requests share the file, not a connection.
     @contextmanager
     def _open(self):
-        db = sqlite3.connect(self.path, timeout=10)
+        db = sqlite3.connect(self.path, timeout=10, uri=self._memory)
         db.row_factory = sqlite3.Row
         db.execute("PRAGMA journal_mode=WAL")
         try:

@@ -109,3 +109,40 @@ def test_past_runs_are_listed_newest_first(store):
     older = new_run(store, at=MORNING)
     newer = new_run(store, at=NEXT_DAY)
     assert [r["id"] for r in store.runs()] == [newer, older]
+
+
+def test_a_store_with_no_path_lives_in_memory_and_writes_no_file(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    store = Store()
+    run_id = new_run(store)
+    store.add_turn(run_id, topic="who", question="Who is it for?")
+    assert store.run(run_id)["idea"] == IDEA
+    assert [turn["topic"] for turn in store.turns(run_id)] == ["who"]
+    assert list(tmp_path.iterdir()) == []
+    store.close()
+
+
+def test_two_stores_in_memory_share_nothing():
+    first, second = Store(), Store()
+    run_id = new_run(first)
+    assert second.run(run_id) is None
+    assert second.runs() == []
+    first.close()
+    second.close()
+
+
+def test_closing_a_store_in_memory_drops_what_it_held():
+    store = Store()
+    path = store.path
+    new_run(store)
+    store.close()
+    again = Store.__new__(Store)
+    again.path, again._memory = path, True
+    with pytest.raises(Exception):
+        again.runs()
+
+
+def test_closing_a_store_on_disk_keeps_its_runs(store):
+    run_id = new_run(store)
+    store.close()
+    assert store.run(run_id)["idea"] == IDEA
