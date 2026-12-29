@@ -3,17 +3,24 @@
 Hard questions first, then one small test before you spend.
 
 Idea Grill is a web app for one person with an idea or a project, little money and no team.
-You type the idea. It asks up to five hard questions, looks on the web for evidence on both sides,
-and ends with one cheap real-world test: what to do, the most to spend, a date, and a number that
-means stop or continue.
+It looks and works like a chat. You type the idea. It asks up to five hard questions, looks on the
+web for evidence on both sides, and ends with one cheap real-world test: what to do, the most to
+spend, a date, and a number that means stop or continue.
 
 It never gives a score and it never predicts success.
 
 ## Status
 
-Version 1 is built and runs on your own computer. It has only ever run with saved examples and a
-scripted stand-in for the AI. No real AI call has been made yet, so nothing here shows how good the
-real answers are. That is the next stage.
+Version 1 is built and runs on your own computer.
+
+- **With no API key it uses no AI at all.** The five questions are fixed. Fixed rules decide when
+  an answer is too wide and write one plain comment on each answer. Nothing is looked up, so the
+  verdict rests on your answers only, and the report says so. It still ends with one small test,
+  and it gives you five web searches to run yourself. The rules match words. They do not
+  understand your idea.
+- **The AI part** (web research, evidence cards, a verdict from that evidence) has only ever run
+  with saved examples and a scripted stand-in. No real AI call has been made yet, so nothing here
+  shows how good the real answers are.
 
 - The spec: [`docs/SPEC.md`](docs/SPEC.md)
 - A still preview of the look: [`docs/design/preview.html`](docs/design/preview.html)
@@ -37,13 +44,16 @@ cd ../backend
 
 Then open <http://127.0.0.1:8787>. The app answers only on this computer.
 
-## Three ways it runs
+## Four ways it runs
 
 | Mode | How | What it does |
 |---|---|---|
-| Examples only | No key set. This is the default. | Opens three saved example reports. No AI call, no cost. |
-| Scripted | Start with `IDEAGRILL_AI=fake` | Runs the whole flow on your own idea with scripted answers. Nothing is researched. For trying the app and for tests. |
+| No AI | No key set. This is the default. | Fixed questions, rule-based pushes and comments, a rule-written test, five searches to run yourself. Nothing leaves your computer. No cost. |
 | Live | Copy `.env.example` to `.env` and put your Anthropic API key in it | Real questions and real web searches. This costs money. The limits are in `.env`. |
+| Examples only | Start with `IDEAGRILL_AI=demo` | Opens three saved example reports. Nothing can be started. |
+| Scripted | Start with `IDEAGRILL_AI=fake` | Runs the whole flow on your own idea with scripted answers. Nothing is researched. For trying the app and for tests. |
+
+With a key in `.env`, `IDEAGRILL_AI=rules` still gives the no-AI mode.
 
 The three examples were built by hand from real web pages, and each one says so. To check that every
 quote in them is still on its page: `backend/.venv/bin/python backend/tools/check_quotes.py`.

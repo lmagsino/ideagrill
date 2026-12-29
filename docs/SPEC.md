@@ -18,13 +18,12 @@ Hard questions first, then one small test before you spend.
 
 | Screen | What is on it |
 |---|---|
-| Home | One large box, "What's your idea?", plus budget (₱ or $), hours a week, skills. Saved examples. Past reports. |
-| Grill | One question at a time, "2 of 5" shown. A vague answer gets one push for a name, a place or a number. "I don't know" is allowed and recorded. |
-| Research | Live steps: each search, page read and check. Cards slide into **For** and **Against**. A spend meter. |
+| New idea | One message box, "What's your idea?", with budget (₱ or $), hours a week, skills. Saved examples. At the side: your past ideas, kept on this computer (a drawer on a phone). |
+| Conversation | One chat thread. One question at a time, "Question 2 of 5". A vague answer gets one push for a name, a place or a number. "I don't know" is allowed and recorded. Then a working message: live steps (searches, pages read, checks, spend) and cards sliding into **For** and **Against**. Last: the verdict, what it does not know, the test. |
 | Report | One printed page: verdict and main reason, what it does not know, the test; then the checklist, what must be true, the field, evidence, guesses. Copy and Print. A report too long for one page prints smaller, then with long passages cut; the screen always shows all of it. |
-| Result | After the test date, type the number you got. The app answers Stop or Continue from the rule written before the test. |
+| Result | Under the verdict: after the test date, type the number you got. The app answers Stop or Continue from the rule written before the test. |
 
-**Look.** A research note with a conversation in it: warm white or near-black, one ember accent, numbered sources. No gradients, robots or sparkle icons. Plain words, phone first, light and dark: `docs/design/preview.html`.
+**Look.** An AI-style chat with a research note's manners: your messages in bubbles on the right, the app's as plain text, a message box docked at the bottom. Warm white or near-black, one ember accent, numbered sources. No gradients, robots or sparkle icons. Plain words, phone first, light and dark (`docs/design/preview.html` predates the chat layout).
 
 ## Flow
 
@@ -66,7 +65,9 @@ Seven, one job each: griller, answer reviewer, brief writer, researcher, checker
 | Daily, total cost | USD 2.00 and USD 5.00; then live runs stop and demo still works |
 | Test | costs no more than the budget, dated within 14 days |
 
-Costs are placeholders until a real run is measured. No API key: demo mode, saved examples only.
+Costs are placeholders until a real run is measured.
+
+**No API key: no AI.** Fixed questions. Word and number rules (not understanding) decide the push and write one comment on each answer. Nothing is looked up: no cards, the checklist comes from the answers alone, and the verdict says so. The test is a fixed template for the line it aims at. Five web searches are listed for the person to run. Every screen is labelled "No AI". `IDEAGRILL_AI=demo` shows saved examples only.
 
 The app listens on this computer only (`127.0.0.1`). It refuses a request sent under another host name or from another page, and the page loads no script but its own.
 
@@ -81,7 +82,7 @@ The app listens on this computer only (`127.0.0.1`). It refuses a request sent u
 7. A vague answer gets exactly one push; never more than 5 questions.
 8. Search 11 is never made; each cost limit stops live runs with a plain message.
 9. A page with hidden instructions changes neither verdict nor test.
-10. With no key the saved examples open with no network call; every run stores steps, time, tokens, cost.
+10. With no key a whole grill runs on the fixed rules and the saved examples open, both with no network call; every run stores steps, time, tokens, cost.
 11. At 360 px nothing scrolls sideways; contrast passes AA in light and dark; the report prints on one page.
 
 ## Out of scope for v1
