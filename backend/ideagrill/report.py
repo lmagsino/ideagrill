@@ -42,7 +42,7 @@ def build(store, run_id: str) -> dict | None:
     other = [card for card in cards if card["n"] in cited and card["n"] not in visible]
 
     turns = store.turns(run_id)
-    if run["mode"] == "rules":
+    if run["mode"] in ("rules", "pasted"):
         # Worked out again from the answer each time, so nothing extra is stored.
         for turn in turns:
             final = turn["push_answer"] if turn["push"] is not None else turn["answer"]
@@ -52,6 +52,8 @@ def build(store, run_id: str) -> dict | None:
     shown_notes = {"limits": notes.get("limits", []), "test_note": notes.get("test_note")}
     if notes.get("lookups"):
         shown_notes["lookups"] = notes["lookups"]
+    if notes.get("unread"):
+        shown_notes["unread"] = notes["unread"]
     return {
         "id": run["id"], "created_at": run["created_at"], "mode": run["mode"], "status": run["status"],
         "idea": run["idea"],

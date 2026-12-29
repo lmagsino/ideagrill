@@ -37,6 +37,9 @@ CREATE TABLE IF NOT EXISTS assumptions (
 );
 """
 
+# Steps recorded while the questions are asked. The research steps come after them.
+GRILL_STEPS = ("ask", "review", "skip")
+
 _JSON_COLUMNS = {"brief", "checklist", "unknowns", "guesses", "field", "test", "notes"}
 _RUN_COLUMNS = _JSON_COLUMNS | {"status", "verdict", "reason", "result_number", "result_outcome"}
 _TURN_COLUMNS = {"answer", "push", "push_answer"}
@@ -99,6 +102,22 @@ class Store:
         values = [json.dumps(v) if k in _JSON_COLUMNS and v is not None else v for k, v in fields.items()]
         with self._open() as db:
             db.execute(f"UPDATE runs SET {', '.join(f'{k} = ?' for k in fields)} WHERE id = ?", (*values, run_id))
+
+    def redo(self, run_id, *, mode) -> None:
+        """Throw away a run's research so it can run again in another mode. The idea, the answers and the brief stay."""
+        marks = ",".join("?" for _ in GRILL_STEPS)
+        with self._open() as db:
+            db.execute(f"DELETE FROM steps WHERE run_id = ? AND kind NOT IN ({marks})", (run_id, *GRILL_STEPS))
+            for table in ("sources", "cards", "assumptions"):
+                db.execute(f"DELETE FROM {table} WHERE run_id = ?", (run_id,))
+            db.execute(
+                "UPDATE runs SET mode = ?, status = 'ready', checklist = NULL, verdict = NULL, reason = NULL, unknowns = NULL,"
+                " guesses = NULL, field = NULL, test = NULL, notes = NULL, result_number = NULL, result_outcome = NULL,"
+                " (ms, input_tokens, output_tokens, searches, cost) = (SELECT COALESCE(SUM(ms), 0), COALESCE(SUM(input_tokens), 0),"
+                " COALESCE(SUM(output_tokens), 0), COALESCE(SUM(searches), 0), COALESCE(SUM(cost), 0) FROM steps WHERE run_id = ?)"
+                " WHERE id = ?",
+                (mode, run_id, run_id),
+            )
 
     def add_turn(self, run_id, *, topic, question) -> int:
         with self._open() as db:

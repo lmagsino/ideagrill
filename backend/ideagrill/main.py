@@ -3,6 +3,7 @@
 import json
 import threading
 import time
+from dataclasses import replace
 from datetime import datetime
 from pathlib import Path
 
@@ -11,8 +12,9 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field, field_validator
 
-from . import demo, grill, report, research, smalltest
+from . import bridge, demo, grill, pages, report, research, smalltest
 from .ai.base import Profile
+from .ai.pasted import PastedAI
 from .config import ROOT, Settings, load
 from .ctx import Ctx
 from .money import Meter
@@ -30,6 +32,7 @@ _FIELD_HELP = {
     "skills": "Check the skills: keep them under 300 characters.",
     "text": "Check the answer: it needs 1 to 1,000 characters.",
     "number": "Check the number: it must be a whole number, zero or more.",
+    "reply": "Paste the AI chat's whole reply first.",
 }
 _STREAM_POLL = 0.25
 # Seconds to wait before showing each kind of step when a saved example is replayed.
@@ -66,6 +69,10 @@ class Answer(BaseModel):
     text: str = Field(min_length=1, max_length=grill.MAX_ANSWER)
 
 
+class Pasted(BaseModel):
+    reply: str = Field(min_length=1)
+
+
 class Result(BaseModel):
     number: int = Field(ge=0, le=1_000_000)
 
@@ -96,7 +103,8 @@ def _choose_ai(settings: Settings):
 
 
 def create_app(settings: Settings | None = None, ai=None, mode: str | None = None, now=datetime.now,
-               spawn=_in_thread, examples_dir: Path | None = None, web_dir: Path | None = None) -> FastAPI:
+               spawn=_in_thread, examples_dir: Path | None = None, web_dir: Path | None = None,
+               read_page=pages.read) -> FastAPI:
     settings = settings or load()
     if mode is None:
         ai, mode = _choose_ai(settings)
@@ -195,6 +203,39 @@ def create_app(settings: Settings | None = None, ai=None, mode: str | None = Non
             return then_research(run_id, with_ai(run_id, lambda: grill.answer(ctx, run_id, body.text)))
         except grill.NothingToAnswer as error:
             raise HTTPException(409, str(error))
+
+    def pasteable(run_id: str) -> dict:
+        """The run, when a reply from an AI chat may be pasted into it."""
+        run = run_or_404(run_id)
+        if mode != "rules" or run["mode"] not in ("rules", "pasted"):
+            raise HTTPException(409, "Pasting a reply from an AI chat is for when no AI is set up in this app.")
+        if run["status"] not in ("done", "failed") or not run["brief"]:
+            raise HTTPException(409, "Finish the questions first. The prompt is written from your answers.")
+        return run
+
+    @app.get("/api/runs/{run_id}/prompt")
+    def prompt(run_id: str):
+        run = pasteable(run_id)
+        return {"prompt": bridge.prompt(run["idea"], store.turns(run_id), run["brief"]["must_be_true"])}
+
+    @app.post("/api/runs/{run_id}/reply")
+    def reply(run_id: str, body: Pasted):
+        run = pasteable(run_id)
+        try:
+            made = bridge.parse(body.reply, len(run["brief"]["must_be_true"]))
+        except bridge.Unreadable as problem:
+            raise HTTPException(422, str(problem)) from None
+        store.redo(run_id, mode="pasted")
+        engine = replace(ctx, ai=PastedAI(made, read=read_page))
+
+        def job():
+            try:
+                research.run(engine, run_id)
+            except Exception:
+                # research.run has already stored a plain error step and marked the run failed.
+                pass
+        spawn(job)
+        return {"kind": "research", "run": run_id}
 
     @app.get("/api/runs/{run_id}/stream")
     def stream(run_id: str, after: int = 0):

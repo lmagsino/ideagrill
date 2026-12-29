@@ -128,6 +128,9 @@ def _run(ctx: Ctx, run_id: str) -> None:
 
     # An engine with no AI cannot search. Looked up on the class: a stand-in may answer every attribute.
     can_search = getattr(type(ai), "can_search", True)
+    # A pasted reply is read in one pass: this app opens the pages it names and searches nothing.
+    pasted = getattr(type(ai), "pasted", False)
+    angles = (("pasted", "the pages your pasted reply names"),) if pasted else ANGLES
 
     # 1. The plain brief. Nothing after this line is shown the person's own wording.
     now("Rewriting your answers as plain facts" if can_search else "Listing your answers as plain facts")
@@ -161,14 +164,14 @@ def _run(ctx: Ctx, run_id: str) -> None:
         note("manual", "No AI is set up, so nothing was looked up. The report lists searches you can run yourself.",
              data={"lookups": notes["lookups"]})
 
-    for angle, label in ANGLES if can_search else ():
+    for angle, label in angles if can_search else ():
         stop = meter.research_stop(next_call=next_call, reserve=reserve)
         if stop:
             limits_hit.append(stop)
             note("limit", stop)
             break
         allowed = min(SEARCHES_PER_ANGLE, meter.searches_left())
-        now(f"Searching the web: {label}")
+        now(f"Opening {label}" if pasted else f"Searching the web: {label}")
         found, ms = ctx.call(run_id, ai.research, brief, angle, allowed)
         note("angle", label, found.usage, ms, data={"angle": angle, "searches_allowed": allowed})
         next_call = max(next_call, priced(found.usage))
@@ -184,7 +187,7 @@ def _run(ctx: Ctx, run_id: str) -> None:
             note("read", f"{domain_of(source.url)} · {source.page_age or source.title or 'page'}", data=returned[source.url])
 
         if found.findings:
-            now("Checking each quote against its claim")
+            now("Looking for each quote on its page" if pasted else "Checking each quote against its claim")
         for finding in found.findings:
             claim, quote = " ".join((finding.claim or "").split()), (finding.quote or "").strip()
             if gives_instructions(claim) or gives_instructions(quote):
@@ -207,7 +210,7 @@ def _run(ctx: Ctx, run_id: str) -> None:
                                checked="supported" if checked.supported else "rejected")
             if not checked.supported:
                 rejected += 1
-                guess(claim, "its quote does not support it", checked.usage, ms)
+                guess(claim, getattr(checked, "why", "") or "its quote does not support it", checked.usage, ms)
                 continue
             card = {"n": n, "side": side, "tag": tag, "line": line, "claim": claim, "quote": quote, "url": source["url"],
                     "domain": domain_of(source["url"]), "title": source["title"], "page_age": source["page_age"]}
@@ -219,8 +222,15 @@ def _run(ctx: Ctx, run_id: str) -> None:
                 guess(text, "no source")
 
     if can_search:
-        note("check", f"{len(supported)} quotes support their claims. {len(guesses)} claims became guesses.",
+        kept = "quotes were found on their pages" if pasted else "quotes support their claims"
+        note("check", f"{len(supported)} {kept}. {len(guesses)} claims became guesses.",
              data={"supported": len(supported), "rejected": rejected, "guesses": len(guesses)})
+    unread = [item for item in getattr(ai, "unread", None) or []
+              if not gives_instructions(item["claim"]) and not gives_instructions(item["quote"])] if pasted else []
+    if unread:
+        notes["unread"] = unread
+        note("unread", f"{len(unread)} claims could not be checked, because their pages would not open. The report lists them.",
+             data={"unread": unread})
 
     # 3. Where each line stands, worked out from the cards.
     stands = []

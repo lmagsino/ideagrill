@@ -90,6 +90,7 @@ class Research:
 class Check:
     supported: bool
     tag: str = "said"
+    why: str = ""
     usage: Usage = field(default_factory=Usage)
 
 

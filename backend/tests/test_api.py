@@ -23,10 +23,14 @@ class NeverCalled:
         raise AssertionError(f"the AI was called: {name}")
 
 
-def client_for(tmp_path, mode="fake", ai=None, examples_dir=None, **settings):
+def no_page(url):
+    raise AssertionError(f"a web page was opened: {url}")
+
+
+def client_for(tmp_path, mode="fake", ai=None, examples_dir=None, read_page=no_page, **settings):
     settings = Settings(db_path=str(tmp_path / "runs.db"), **settings)
     app = create_app(settings=settings, ai=ai if ai is not None else FakeAI(), mode=mode, now=lambda: NOW,
-                     spawn=lambda job: job(), examples_dir=examples_dir or tmp_path / "no-examples")
+                     spawn=lambda job: job(), examples_dir=examples_dir or tmp_path / "no-examples", read_page=read_page)
     return TestClient(app, base_url=HERE)
 
 

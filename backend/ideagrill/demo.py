@@ -10,11 +10,11 @@ from .ai.base import ANGLES, Brief, Check, Finding, Judgement, Profile, Research
 from .ai.fake import FakeAI
 from .config import ROOT, Settings
 from .ctx import Ctx
+from .store import GRILL_STEPS as _GRILL_STEPS
 from .store import Store
 
 EXAMPLES = ROOT / "examples"
 _AI_JOBS = ("ask", "review", "brief", "research", "check", "judge", "write_test")
-_GRILL_STEPS = ("ask", "review", "skip")
 
 
 class BadExample(Exception):
