@@ -24,7 +24,7 @@ export function reportText(report: Report): string {
     const rule = stopRule(test);
     add(`THE ONE TEST (aims at line ${test.aims_at}: ${test.aims_at_text})`);
     add(`Do this: ${test.do}`);
-    const limit = spendLimit(test.max_cost, test.currency, report.profile.budget);
+    const limit = spendLimit(test.max_cost, test.currency);
     add(test.max_cost > 0 ? `Spend at most: ${limit.big} ${limit.small}` : `Spend at most: nothing (${limit.small})`);
     add(`By: ${shortDay(test.by)} ${test.by.slice(0, 4)}`);
     add(`Stop if: ${rule.big} ${rule.small}`);

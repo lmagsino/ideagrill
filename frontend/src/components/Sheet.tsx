@@ -96,7 +96,7 @@ export function TestBox({ report, cut = (text) => text }: { report: Report; cut?
   const test = report.test;
   if (!test) return null;
   const rule = stopRule({ ...test, measure: cut(test.measure, PAPER.measure) });
-  const limit = spendLimit(test.max_cost, test.currency, report.profile.budget);
+  const limit = spendLimit(test.max_cost, test.currency);
   return (
     <div className="test">
       <div className="test-head">

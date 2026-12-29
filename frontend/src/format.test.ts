@@ -84,13 +84,11 @@ describe("the stop rule after a cut", () => {
 });
 
 describe("what the test may cost", () => {
-  it("says a free test costs nothing, with no currency and no budget", () => {
-    expect(spendLimit(0, "PHP", 0)).toEqual({ big: "Nothing", small: "it costs only your time" });
-    expect(spendLimit(0, "PHP", 5000)).toEqual({ big: "Nothing", small: "it costs only your time" });
+  it("says a free test costs nothing, with no currency", () => {
+    expect(spendLimit(0, "PHP")).toEqual({ big: "Nothing", small: "it costs only your time" });
   });
 
-  it("names the budget only when one was given", () => {
-    expect(spendLimit(500, "PHP", 8000)).toEqual({ big: "₱500", small: "of your ₱8,000" });
-    expect(spendLimit(500, "PHP", 0)).toEqual({ big: "₱500", small: "and no more" });
+  it("gives a cost as an upper limit and never names a budget, because none is asked for", () => {
+    expect(spendLimit(500, "PHP")).toEqual({ big: "₱500", small: "and no more" });
   });
 });

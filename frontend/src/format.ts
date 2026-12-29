@@ -28,9 +28,9 @@ export function money(amount: number, currency: string): string {
 }
 
 /** What the test may cost. A free test shows no currency, because the person was never asked for one. */
-export function spendLimit(maxCost: number, currency: string, budget: number): { big: string; small: string } {
+export function spendLimit(maxCost: number, currency: string): { big: string; small: string } {
   if (maxCost <= 0) return { big: "Nothing", small: "it costs only your time" };
-  return { big: money(maxCost, currency), small: budget > 0 ? `of your ${money(budget, currency)}` : "and no more" };
+  return { big: money(maxCost, currency), small: "and no more" };
 }
 
 export function usd(cost: number): string {
