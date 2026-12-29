@@ -11,8 +11,7 @@
     "skills": "basic coding, talking to people"
   },
   "questions": {
-    "now": "What do those clinics do about missed visits today?",
-    "pays": "Has anyone paid for something like this? Give me a product and a price."
+    "now": "What do those clinics do about missed visits today?"
   },
   "pushes": {
     "who": "Which ones? A chain with a front desk and software is not one dentist with a notebook."

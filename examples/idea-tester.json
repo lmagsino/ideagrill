@@ -19,7 +19,7 @@
       {
         "n": 1,
         "topic": "who",
-        "question": "Who has this problem? Name one kind of person.",
+        "question": "Who is this for? Name one kind of person.",
         "answer": "One person with little money, little time and no team.",
         "push": "That is still millions of people. Give me a job, a place or a number. Who could you message today?",
         "push_answer": "Developers with a day job and an idea they have not started."
@@ -27,7 +27,7 @@
       {
         "n": 2,
         "topic": "now",
-        "question": "What do they do about it today?",
+        "question": "What do they do today without it?",
         "answer": "They ask a chat assistant, or they just start building.",
         "push": null,
         "push_answer": null
@@ -35,7 +35,7 @@
       {
         "n": 3,
         "topic": "pays",
-        "question": "Has anyone paid for something like this? Give me a product and a price.",
+        "question": "What shows they want it? Name something like it that people give money or time to.",
         "answer": "DimeADozen sold idea reports for $39.",
         "push": null,
         "push_answer": null
@@ -43,7 +43,7 @@
       {
         "n": 4,
         "topic": "smallest",
-        "question": "What is the smallest version you could show someone within two weeks?",
+        "question": "What is the smallest piece of this you could show someone within two weeks?",
         "answer": "One page: type an idea, answer five questions, get a report with links and one test.",
         "push": null,
         "push_answer": null
@@ -51,7 +51,7 @@
       {
         "n": 5,
         "topic": "why_you",
-        "question": "Why are you the one to do this?",
+        "question": "What do you bring to it?",
         "answer": "I build web apps for a living, and I have three unfinished side projects of my own.",
         "push": null,
         "push_answer": null
@@ -426,7 +426,7 @@
     {
       "n": 1,
       "kind": "ask",
-      "label": "Who has this problem? Name one kind of person.",
+      "label": "Who is this for? Name one kind of person.",
       "data": {
         "n": 1,
         "topic": "who"
@@ -447,7 +447,7 @@
     {
       "n": 3,
       "kind": "ask",
-      "label": "What do they do about it today?",
+      "label": "What do they do today without it?",
       "data": {
         "n": 2,
         "topic": "now"
@@ -468,7 +468,7 @@
     {
       "n": 5,
       "kind": "ask",
-      "label": "Has anyone paid for something like this? Give me a product and a price.",
+      "label": "What shows they want it? Name something like it that people give money or time to.",
       "data": {
         "n": 3,
         "topic": "pays"
@@ -489,7 +489,7 @@
     {
       "n": 7,
       "kind": "ask",
-      "label": "What is the smallest version you could show someone within two weeks?",
+      "label": "What is the smallest piece of this you could show someone within two weeks?",
       "data": {
         "n": 4,
         "topic": "smallest"
@@ -510,7 +510,7 @@
     {
       "n": 9,
       "kind": "ask",
-      "label": "Why are you the one to do this?",
+      "label": "What do you bring to it?",
       "data": {
         "n": 5,
         "topic": "why_you"

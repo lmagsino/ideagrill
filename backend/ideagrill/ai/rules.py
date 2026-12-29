@@ -11,23 +11,23 @@ from ..grill import says_dont_know
 from .base import ANGLES, Ask, Brief, Check, Draft, Judgement, Profile, Research, Review
 
 QUESTIONS = {
-    "who": "Who has this problem? Name one kind of person: a job, a place, roughly how many.",
-    "now": "What do they do about it today? Name the tool, the habit or the person they pay.",
-    "pays": "Has anyone paid, or given up time, for something like this? Name a product and a price, or hours a week.",
-    "smallest": "What is the smallest version you could put in front of one of them within two weeks?",
-    "why_you": "Why you? Name a skill you have, a way to reach these people, or say that you have the problem yourself.",
+    "who": "Who is this for? Name one kind of person: what they do, where they are, roughly how many.",
+    "now": "What do they do today without it? Name the tool, the habit or the person they turn to.",
+    "pays": "What shows they want it? Name something like it that people already give money or time to, with a rough number.",
+    "smallest": "What is the smallest piece of this you could put in front of one of them within two weeks?",
+    "why_you": "What do you bring to it? Name a skill, a way to reach these people, or say that you want this yourself.",
 }
 
 PUSHES = {
     "who": "That is too wide to go and find. Narrow it with a job, a place or a number, like "
-           "\"owners of dental clinics with 1 to 3 chairs in Quezon City\".",
+           "\"first-year nursing students in Cebu City\".",
     "now": "Say what they actually do today, even if it is clumsy: a notebook, a spreadsheet, another app, a person "
-           "they pay. \"Nothing\" is an answer too, but then say how you know.",
-    "pays": "That names no product, price or hours. Give one thing they already pay for or spend time on, with a rough "
+           "they ask. \"Nothing\" is an answer too, but then say how you know.",
+    "pays": "That gives nothing to check. Name one thing they already give money or time to, with a rough "
             "number. If you do not know, say \"I don't know\". That is useful too.",
     "smallest": "Make it smaller and more exact. What would one person see or get within two weeks: a message, a form, "
                 "one page, something you do by hand?",
-    "why_you": "Say what you have that helps here: a skill, a way to reach these people, or the problem itself.",
+    "why_you": "Say what you have that helps here: a skill, a way to reach these people, or wanting this yourself.",
 }
 
 COMMENTS = {
@@ -43,17 +43,17 @@ COMMENTS = {
     },
     "pays": {
         "fine": "Noted. Nobody has checked that, so treat it as your claim until a page or a person backs it.",
-        "wide": "Noted, but with no product, price or hours it is a hope, not a sign. The test can aim here.",
+        "wide": "Noted, but with nothing they already give money or time to, it is a hope, not a sign. The test can aim here.",
         "unknown": "Noted as unknown. This is the most common gap, and the test can aim at it.",
     },
     "smallest": {
-        "fine": "Noted. The test stays inside your budget and your hours.",
+        "fine": "Noted. That is small enough to show someone soon. The test comes before you make it.",
         "wide": "Noted, but it is not yet something one person could see in two weeks. Keep cutting until it is.",
         "unknown": "Noted as unknown. The test in the report needs nothing built, so you can still run it.",
     },
     "why_you": {
         "fine": "Noted. That is your head start. The first test does not depend on it.",
-        "wide": "Noted. Nothing here says why you in particular. That does not block a first test.",
+        "wide": "Noted. Nothing here says what you bring to it. That does not block a first test.",
         "unknown": "Noted as unknown. It does not block a first test.",
     },
 }

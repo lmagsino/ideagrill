@@ -205,3 +205,24 @@ def test_the_start_line_names_the_mode(tmp_path):
     assert "(live)" in line(with_key)
     assert "no AI" in line(with_key, IDEAGRILL_AI="rules")
 
+
+BUSINESS_WORDS = ("budget", "product", "price", "customer", "startup", "business", "market", "revenue")
+
+
+def test_the_fixed_wording_asks_about_an_idea_not_a_business():
+    from ideagrill.ai import fake, rules
+
+    said = [*rules.QUESTIONS.values(), *rules.PUSHES.values(), *fake.QUESTIONS.values()]
+    said += [text for by_kind in rules.COMMENTS.values() for text in by_kind.values()]
+    for text in said:
+        for word in BUSINESS_WORDS:
+            assert word not in text.lower(), text
+
+
+def test_every_topic_still_has_a_question_a_push_and_three_comments():
+    from ideagrill.ai import fake, rules
+    from ideagrill.ai.base import TOPICS
+
+    for topic in TOPICS:
+        assert rules.QUESTIONS[topic].endswith((".", "?")) and rules.PUSHES[topic] and fake.QUESTIONS[topic]
+        assert set(rules.COMMENTS[topic]) == {"fine", "wide", "unknown"}

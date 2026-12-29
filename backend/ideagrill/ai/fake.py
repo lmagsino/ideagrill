@@ -5,11 +5,11 @@ import copy
 from .base import Ask, Brief, Check, Draft, Judgement, Profile, Research, Review, Usage
 
 QUESTIONS = {
-    "who": "Who has this problem? Name one kind of person.",
-    "now": "What do they do about it today?",
-    "pays": "Has anyone paid, or given up time, for something like this? Give me a product and a price.",
-    "smallest": "What is the smallest version you could show someone within two weeks?",
-    "why_you": "Why are you the one to do this?",
+    "who": "Who is this for? Name one kind of person.",
+    "now": "What do they do today without it?",
+    "pays": "What shows they want it? Name something like it that people give money or time to.",
+    "smallest": "What is the smallest piece of this you could show someone within two weeks?",
+    "why_you": "What do you bring to it?",
 }
 PUSH = "That is still too wide. Give me a name, a place or a number."
 _TOO_WIDE = {"everyone", "everybody", "anyone", "people", "users", "customers", "all of them", "lots of people"}

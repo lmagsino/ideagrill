@@ -19,7 +19,7 @@
       {
         "n": 1,
         "topic": "who",
-        "question": "Who has this problem? Name one kind of person.",
+        "question": "Who is this for? Name one kind of person.",
         "answer": "Everyone who is busy.",
         "push": "Everyone is nobody you can find. Name one kind of person, and where you would meet five of them.",
         "push_answer": "Anyone really. Students, workers, parents."
@@ -27,7 +27,7 @@
       {
         "n": 2,
         "topic": "now",
-        "question": "What do they do about it today?",
+        "question": "What do they do today without it?",
         "answer": "They use to-do apps and ChatGPT.",
         "push": null,
         "push_answer": null
@@ -35,7 +35,7 @@
       {
         "n": 3,
         "topic": "pays",
-        "question": "Has anyone paid for something like this? Give me a product and a price.",
+        "question": "What shows they want it? Name something like it that people give money or time to.",
         "answer": "People pay for ChatGPT, so they would pay for this.",
         "push": "That is a different product. Name one thing like yours, and its price.",
         "push_answer": "I don't know."
@@ -43,7 +43,7 @@
       {
         "n": 4,
         "topic": "smallest",
-        "question": "What is the smallest version you could show someone within two weeks?",
+        "question": "What is the smallest piece of this you could show someone within two weeks?",
         "answer": "A full app with AI planning, reminders and a chat.",
         "push": "That is the whole thing. Which one part could you show in two weeks?",
         "push_answer": "Maybe only the part that plans your day."
@@ -51,7 +51,7 @@
       {
         "n": 5,
         "topic": "why_you",
-        "question": "Why are you the one to do this?",
+        "question": "What do you bring to it?",
         "answer": "I have tried a lot of productivity apps.",
         "push": null,
         "push_answer": null
@@ -340,7 +340,7 @@
     {
       "n": 1,
       "kind": "ask",
-      "label": "Who has this problem? Name one kind of person.",
+      "label": "Who is this for? Name one kind of person.",
       "data": {
         "n": 1,
         "topic": "who"
@@ -361,7 +361,7 @@
     {
       "n": 3,
       "kind": "ask",
-      "label": "What do they do about it today?",
+      "label": "What do they do today without it?",
       "data": {
         "n": 2,
         "topic": "now"
@@ -382,7 +382,7 @@
     {
       "n": 5,
       "kind": "ask",
-      "label": "Has anyone paid for something like this? Give me a product and a price.",
+      "label": "What shows they want it? Name something like it that people give money or time to.",
       "data": {
         "n": 3,
         "topic": "pays"
@@ -403,7 +403,7 @@
     {
       "n": 7,
       "kind": "ask",
-      "label": "What is the smallest version you could show someone within two weeks?",
+      "label": "What is the smallest piece of this you could show someone within two weeks?",
       "data": {
         "n": 4,
         "topic": "smallest"
@@ -424,7 +424,7 @@
     {
       "n": 9,
       "kind": "ask",
-      "label": "Why are you the one to do this?",
+      "label": "What do you bring to it?",
       "data": {
         "n": 5,
         "topic": "why_you"
