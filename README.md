@@ -32,6 +32,7 @@ This is a first working version. Read this table before you trust anything it te
 | The questions, the pushes on vague answers, the one test, the report page | Works with no AI. |
 | Evidence from an AI chat you already use: copy a prompt, paste the reply back | Works. It has been tried once, with a reply written by hand. No real AI chat's reply has been through it yet. |
 | Built-in AI research, with your own API key | Written, and tested with a scripted stand-in. **No real AI call has ever been made**, so nothing here shows how good its answers are. |
+| A public copy for the web, with no AI | Built, and tried on one computer only. **It is not online yet**, so the files for the host have never been used by a host. See [The public copy](#the-public-copy). |
 
 What was tested, and what failed, is in [What is proven and what is not](#what-is-proven-and-what-is-not).
 
@@ -140,12 +141,50 @@ which is never put in git.
 | Live | Copy `.env.example` to `.env` and put your Anthropic API key in it. | Real questions and real web searches. This costs money. The limits for one report, one day and in total are in `.env`. |
 | Examples only | Start with `IDEAGRILL_AI=demo` | Opens three saved example reports. Nothing can be started. |
 | Scripted | Start with `IDEAGRILL_AI=fake` | Runs the whole flow on your own idea with scripted answers. Nothing is researched. For trying the app and for tests. |
+| Public copy | Start with `IDEAGRILL_PUBLIC=1` | The copy made for the open web. No AI and no key, whatever else is set. Its server keeps nothing. See below. |
 
 With a key in `.env`, `IDEAGRILL_AI=rules` still gives the no-AI mode. `IDEAGRILL_PORT` changes
 the port.
 
 The three examples were built by hand from real web pages, and each one says so. To check that
 every quote in them is still on its page: `backend/.venv/bin/python backend/tools/check_quotes.py`.
+
+## The public copy
+
+The app as you run it at home cannot go on the open web. It keeps every idea in one file and has
+no login, so each visitor would see everyone's ideas. With a key set it could also spend your
+money for strangers.
+
+So there is a second way to run it, made for the web:
+
+- **No AI and no key.** The questions, the comments and the test come from the same fixed rules
+  as the no-AI mode. Nothing is looked up.
+- **The server keeps nothing.** Your browser holds your idea and your answers, and sends all of
+  them each time. The server works the whole talk out again, answers, and forgets it. It has no
+  list of ideas to show anyone.
+- **Your list stays in your browser.** It is there when you come back on the same browser, and
+  nowhere else. A link to one of your ideas shows nothing to another person. "Clear this list"
+  removes it.
+- **No pasted replies.** Checking a pasted reply makes the server open web pages that a stranger
+  names. That stays in the copy you run yourself.
+
+What it does not do, so you are not surprised:
+
+- Your idea and answers do travel to the server to be read. Leave out secrets.
+- The host keeps its own records of visits. This project has not looked at what those hold.
+- The date on the test follows the server's clock, so it can be a day off from yours.
+
+To try the public copy on your own computer:
+
+```bash
+cd backend
+IDEAGRILL_PUBLIC=1 .venv/bin/python -m ideagrill
+```
+
+For a host, the repo root has `server.py` (the entry point, which always makes the public copy),
+`requirements.txt` (the two packages it needs), `vercel.json` (build the page, then serve it) and
+`.vercelignore` (what is never uploaded). They are written from the host's documentation and
+checked by tests here. No host has run them yet.
 
 ## What is proven and what is not
 
@@ -201,8 +240,11 @@ backend/ideagrill/
   bridge.py      writes the prompt for an AI chat and reads the pasted reply
   pages.py       opens a public page and looks for a quote on it
   ai/            the engines: rules (no AI), pasted, claude, and a scripted stand-in
+  public.py      the public copy: works a talk out again from what the browser sends
   proof/         the test cases behind docs/PROOF.md and their runner
 frontend/src/    the chat, the evidence cards, the report page
+  kept.ts        the public copy's list of ideas, kept in the browser
+server.py        the entry point for a web host: always the public copy
 examples/        three saved example reports
 docs/            the spec, the proof, and a still preview of the look
 ```

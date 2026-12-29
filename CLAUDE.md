@@ -39,6 +39,8 @@ Each stage ends with a wait for the owner. Do not start the next one without the
   commit: no key, no address, no name of another project.
 - Granular commits: one idea per commit, tests first, push after each one. Never force-push.
 - Never deploy without the owner's OK.
+- Only the public copy (`server.py`, `IDEAGRILL_PUBLIC=1`) may ever be put on the web. The full app has no
+  login and keeps every idea in one file, so online it would show each visitor everyone's ideas.
 
 ## Rules
 
