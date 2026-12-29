@@ -9,7 +9,9 @@ from .main import create_app
 
 
 def start_line(settings: Settings, port: int) -> str:
-    if settings.ai == "fake":
+    if settings.public:
+        mode = "public copy: no AI, nothing kept"
+    elif settings.ai == "fake":
         mode = "scripted test run"
     elif settings.ai == "demo":
         mode = "examples only"

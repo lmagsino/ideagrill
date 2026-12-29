@@ -7,12 +7,14 @@ from dataclasses import replace
 from datetime import datetime
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Request
+from typing import Annotated
+
+from fastapi import APIRouter, FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field, field_validator
 
-from . import bridge, demo, grill, pages, report, research, smalltest
+from . import bridge, demo, grill, pages, public, report, research, smalltest
 from .ai.base import Profile
 from .ai.pasted import PastedAI
 from .config import ROOT, Settings, load
@@ -31,6 +33,7 @@ _FIELD_HELP = {
     "currency": "Check the currency: pick one from the list.",
     "skills": "Check the skills: keep them under 300 characters.",
     "text": "Check the answer: it needs 1 to 1,000 characters.",
+    "answers": "Check the answer: it needs 1 to 1,000 characters.",
     "number": "Check the number: it must be a whole number, zero or more.",
     "reply": "Paste the AI chat's whole reply first.",
 }
@@ -42,13 +45,8 @@ _REPLAY_DEFAULT_PAUSE = 0.45
 _STREAM_IDLE_LIMIT = 300
 
 
-class NewRun(BaseModel):
+class Idea(BaseModel):
     idea: str = Field(max_length=grill.MAX_IDEA)
-    # Only the idea is asked for. Budget and hours stay at 0 unless a caller sends them.
-    budget: float = Field(default=0, ge=0, le=1_000_000_000)
-    currency: str = "PHP"
-    hours: float = Field(default=0, ge=0, le=168)
-    skills: str = Field(default="", max_length=300)
 
     @field_validator("idea")
     @classmethod
@@ -56,6 +54,14 @@ class NewRun(BaseModel):
         if len(value.strip()) < 3:
             raise ValueError("too short")
         return value
+
+
+class NewRun(Idea):
+    # Only the idea is asked for. Budget and hours stay at 0 unless a caller sends them.
+    budget: float = Field(default=0, ge=0, le=1_000_000_000)
+    currency: str = "PHP"
+    hours: float = Field(default=0, ge=0, le=168)
+    skills: str = Field(default="", max_length=300)
 
     @field_validator("currency")
     @classmethod
@@ -67,6 +73,11 @@ class NewRun(BaseModel):
 
 class Answer(BaseModel):
     text: str = Field(min_length=1, max_length=grill.MAX_ANSWER)
+
+
+class Play(Idea):
+    """Everything the public copy needs to work a talk out again: it keeps none of it."""
+    answers: list[Annotated[str, Field(min_length=1, max_length=grill.MAX_ANSWER)]] = Field(default=[], max_length=public.MAX_ANSWERS)
 
 
 class Pasted(BaseModel):
@@ -106,15 +117,22 @@ def create_app(settings: Settings | None = None, ai=None, mode: str | None = Non
                spawn=_in_thread, examples_dir: Path | None = None, web_dir: Path | None = None,
                read_page=pages.read) -> FastAPI:
     settings = settings or load()
-    if mode is None:
+    if settings.public:
+        # No key is read and no AI is made, whatever else is set.
+        from .ai.rules import RulesAI
+        ai, mode = RulesAI(), "rules"
+    elif mode is None:
         ai, mode = _choose_ai(settings)
-    store = Store(settings.db_path)
+    # The public copy's store is in memory and stays empty: no route that keeps a run is offered there.
+    store = Store() if settings.public else Store(settings.db_path)
     ctx = Ctx(store=store, ai=ai, settings=settings, mode=mode, now=now)
     examples = demo.load(examples_dir or demo.EXAMPLES)
 
     app = FastAPI(title="Idea Grill", docs_url=None, redoc_url=None, openapi_url=None)
-    app.add_middleware(Guard)
+    app.add_middleware(Guard, public=settings.public)
     app.state.store = store
+    # Every route that keeps a run on this computer. The public copy does not offer them.
+    kept = APIRouter()
 
     @app.exception_handler(RequestValidationError)
     async def plain_validation_message(request: Request, error: RequestValidationError):
@@ -177,9 +195,18 @@ def create_app(settings: Settings | None = None, ai=None, mode: str | None = Non
             "spent": {"today": store.spent(since=now().date().isoformat()), "total": store.spent()},
             "block": block(),
             "currencies": list(CURRENCIES),
+            "public": settings.public,
         }
 
-    @app.post("/api/runs")
+    if settings.public:
+        @app.post("/api/play")
+        def play(body: Play):
+            try:
+                return public.play(body.idea, body.answers, settings=settings, now=now)
+            except public.TooManyAnswers as error:
+                raise HTTPException(409, str(error)) from None
+
+    @kept.post("/api/runs")
     def start(body: NewRun):
         stopped = block()
         if stopped:
@@ -188,7 +215,7 @@ def create_app(settings: Settings | None = None, ai=None, mode: str | None = Non
         run_id = grill.create(ctx, body.idea, profile)
         return then_research(run_id, with_ai(run_id, lambda: grill.resume(ctx, run_id)))
 
-    @app.post("/api/runs/{run_id}/next")
+    @kept.post("/api/runs/{run_id}/next")
     def carry_on(run_id: str):
         run_or_404(run_id)
         try:
@@ -196,7 +223,7 @@ def create_app(settings: Settings | None = None, ai=None, mode: str | None = Non
         except grill.NothingToAnswer as error:
             raise HTTPException(409, str(error))
 
-    @app.post("/api/runs/{run_id}/answer")
+    @kept.post("/api/runs/{run_id}/answer")
     def answer(run_id: str, body: Answer):
         run_or_404(run_id)
         try:
@@ -213,12 +240,12 @@ def create_app(settings: Settings | None = None, ai=None, mode: str | None = Non
             raise HTTPException(409, "Finish the questions first. The prompt is written from your answers.")
         return run
 
-    @app.get("/api/runs/{run_id}/prompt")
+    @kept.get("/api/runs/{run_id}/prompt")
     def prompt(run_id: str):
         run = pasteable(run_id)
         return {"prompt": bridge.prompt(run["idea"], store.turns(run_id), run["brief"]["must_be_true"])}
 
-    @app.post("/api/runs/{run_id}/reply")
+    @kept.post("/api/runs/{run_id}/reply")
     def reply(run_id: str, body: Pasted):
         run = pasteable(run_id)
         try:
@@ -237,7 +264,7 @@ def create_app(settings: Settings | None = None, ai=None, mode: str | None = Non
         spawn(job)
         return {"kind": "research", "run": run_id}
 
-    @app.get("/api/runs/{run_id}/stream")
+    @kept.get("/api/runs/{run_id}/stream")
     def stream(run_id: str, after: int = 0):
         run_or_404(run_id)
 
@@ -265,12 +292,12 @@ def create_app(settings: Settings | None = None, ai=None, mode: str | None = Non
         return StreamingResponse(events(), media_type="text/event-stream",
                                  headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
-    @app.get("/api/runs/{run_id}")
+    @kept.get("/api/runs/{run_id}")
     def read(run_id: str):
         run_or_404(run_id)
         return report.build(store, run_id)
 
-    @app.post("/api/runs/{run_id}/result")
+    @kept.post("/api/runs/{run_id}/result")
     def result(run_id: str, body: Result):
         run = run_or_404(run_id)
         if run["status"] != "done" or not run["test"]:
@@ -282,7 +309,7 @@ def create_app(settings: Settings | None = None, ai=None, mode: str | None = Non
         store.set_run(run_id, result_number=body.number, result_outcome=outcome)
         return {"number": body.number, "outcome": outcome}
 
-    @app.get("/api/runs")
+    @kept.get("/api/runs")
     def past():
         return [{k: run[k] for k in ("id", "created_at", "mode", "status", "idea", "verdict", "result_outcome")} for run in store.runs()]
 
@@ -325,5 +352,7 @@ def create_app(settings: Settings | None = None, ai=None, mode: str | None = Non
         # Nothing is saved: an example belongs to everyone who opens it.
         return {"number": body.number, "outcome": smalltest.outcome(stop_below=test["stop_below"], number=body.number)}
 
+    if not settings.public:
+        app.include_router(kept)
     add_page(app, web_dir or WEB)
     return app

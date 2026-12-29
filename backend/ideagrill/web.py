@@ -30,15 +30,19 @@ def _name(address: str, has_scheme: bool) -> str | None:
         return None
 
 
-def refusal(method: str, headers: Headers) -> tuple[int, str] | None:
+def refusal(method: str, headers: Headers, public: bool = False) -> tuple[int, str] | None:
     """Why a request is turned away, or None."""
-    if _name(headers.get("host", ""), has_scheme=False) not in OWN_NAMES:
+    host = _name(headers.get("host", ""), has_scheme=False)
+    if not public and host not in OWN_NAMES:
         return 400, "This app only answers on the computer it runs on."
     if method in _READS:
         return None
     origin = headers.get("origin")
-    if origin is not None and _name(origin, has_scheme=True) not in OWN_NAMES:
-        return 403, "This request came from another site, so it was refused."
+    if origin is not None:
+        sender = _name(origin, has_scheme=True)
+        # The public copy has no fixed name, so a post must come from a page served under the name it was sent to.
+        if (sender is None or sender != host) if public else (sender not in OWN_NAMES):
+            return 403, "This request came from another site, so it was refused."
     # A plain form on another site can post without asking first, but it cannot send JSON.
     if not headers.get("content-type", "").lower().startswith("application/json"):
         return 415, "This app only takes JSON."
@@ -52,13 +56,15 @@ class Guard:
     which can still send requests here. The name and origin checks do.
     """
 
-    def __init__(self, app):
+    def __init__(self, app, public: bool = False):
         self.app = app
+        # The public copy can spend nothing and keeps nothing, so it may answer under any name. Posts stay same-site.
+        self.public = public
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
             return await self.app(scope, receive, send)
-        refused = refusal(scope["method"], Headers(scope=scope))
+        refused = refusal(scope["method"], Headers(scope=scope), self.public)
         if refused:
             status, message = refused
             return await JSONResponse({"message": message}, status_code=status, headers=SAFETY)(scope, receive, send)

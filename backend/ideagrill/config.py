@@ -15,6 +15,7 @@ _NUMBERS = {
     "IDEAGRILL_TEST_WINDOW_DAYS": ("window_days", int),
 }
 _TEXT = {"IDEAGRILL_MODEL": "model", "IDEAGRILL_DB": "db_path", "IDEAGRILL_AI": "ai"}
+_YES = ("1", "true", "yes", "on")
 
 
 @dataclass(frozen=True)
@@ -29,6 +30,8 @@ class Settings:
     window_days: int = 14
     db_path: str = str(ROOT / "data" / "ideagrill.db")
     ai: str = "auto"
+    # A copy on the open web: no AI, no key, and nothing kept on the server. See public.py.
+    public: bool = False
 
     @property
     def live(self) -> bool:
@@ -66,4 +69,5 @@ def load(env_file="default", environ=os.environ) -> Settings:
         raw = environ.get(name) or from_file.get(name)
         if raw:
             values[attr] = raw
+    values["public"] = (environ.get("IDEAGRILL_PUBLIC") or from_file.get("IDEAGRILL_PUBLIC") or "").lower() in _YES
     return Settings(**values)
