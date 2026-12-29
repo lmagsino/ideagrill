@@ -173,7 +173,8 @@ def _run(ctx: Ctx, run_id: str) -> None:
         allowed = min(SEARCHES_PER_ANGLE, meter.searches_left())
         now(f"Opening {label}" if pasted else f"Searching the web: {label}")
         found, ms = ctx.call(run_id, ai.research, brief, angle, allowed)
-        note("angle", label, found.usage, ms, data={"angle": angle, "searches_allowed": allowed})
+        note("pages" if pasted else "angle", f"Opened {label}" if pasted else label, found.usage, ms,
+             data={"angle": angle, "searches_allowed": allowed})
         next_call = max(next_call, priced(found.usage))
 
         for query in found.queries:

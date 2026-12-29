@@ -5,7 +5,7 @@ Nothing in the reply is believed until this app has opened the page and found th
 
 from .. import pages
 from ..bridge import Reply
-from .base import Check, Finding, Judgement, Research, Source
+from .base import Check, Draft, Finding, Judgement, Research, Source
 from .rules import RulesAI
 
 _WHY = {"missing": "its quote is not on the page", "short": "its quote is too short to check", "unread": "its page would not open"}
@@ -51,11 +51,18 @@ class PastedAI(RulesAI):
         state = self._state.get((claim, quote), "missing")
         return Check(supported=state == "found", tag=self._kind.get((claim, quote), "said"), why=_WHY.get(state, ""))
 
+    def write_test(self, brief, profile, line, today, last_day, problems) -> Draft:
+        draft = super().write_test(brief, profile, line, today, last_day, problems)
+        # The fixed test points at search links. A pasted report has cards instead.
+        draft.plan["do"] = draft.plan["do"].replace("with the search links in this report", "from the cards in this report")
+        return draft
+
     def judge(self, brief, profile, lines, cards) -> Judgement:
         return Judgement(
             # Only a card can be cited: a claim whose quote was not found never reaches this list.
             existing=[card["n"] for card in cards if (card["claim"], card["quote"]) in self._same],
             difference=self.reply.difference, fits=not self.reply.too_big,
-            detail="The evidence came from an AI chat you pasted. This app opened each page and kept only the quotes it found there.",
+            detail="The evidence came from an AI chat you pasted. This app opened each page and kept only the quotes it found there. "
+                   "It cannot tell whether a quote proves its claim.",
             unknowns=list(self.reply.unknowns),
         )

@@ -163,3 +163,13 @@ def test_pasting_is_only_offered_when_no_ai_is_set_up(tmp_path, mode):
     client, run_id = finished(tmp_path, mode=mode)
     for call in (client.get(f"/api/runs/{run_id}/prompt"), paste(client, run_id)):
         assert call.status_code == 409 and "no AI is set up" in call.json()["message"]
+
+
+def test_the_test_never_points_at_search_links_a_pasted_report_does_not_have(tmp_path):
+    client, run_id = finished(tmp_path)
+    rival = finding("A free repair café already runs nearby.", "Repair Café meets every first Saturday", CAFE, "against", 3, "did")
+    paste(client, run_id, {**REPLY, "findings": [rival], "same_thing_exists": [1]})
+    report = client.get(f"/api/runs/{run_id}").json()
+    assert report["test"]["aims_at"] == 3
+    assert "search links" not in report["test"]["do"] and "cards in this report" in report["test"]["do"]
+    assert ANSWERS[0] in report["test"]["do"] and report["notes"]["test_note"] is None
