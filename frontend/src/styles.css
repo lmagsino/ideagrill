@@ -120,21 +120,12 @@ section { padding: 3.5rem 0 0; }
 .composer { background: var(--surface); border: 1px solid var(--line-2); border-radius: 16px; box-shadow: var(--shadow); }
 .composer:focus-within { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink), var(--shadow); }
 .composer textarea { display: block; width: 100%; max-height: 14rem; padding: 1rem 1.125rem .375rem; border: 0; background: transparent; font-size: 1.0625rem; line-height: 1.5; resize: none; outline: none; overflow-y: auto; }
-.composer textarea::placeholder, .field input::placeholder { color: var(--ink-3); opacity: 1; }
+.composer textarea::placeholder { color: var(--ink-3); opacity: 1; }
 .composer-row { display: flex; align-items: flex-end; justify-content: space-between; gap: .75rem; padding: .5rem .625rem .625rem 1.125rem; }
 .composer-extra { flex: 1 1 auto; min-width: 0; font-size: .8125rem; color: var(--ink-3); }
 .send { flex: 0 0 auto; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 0; border-radius: 50%; background: var(--ink); color: var(--paper); cursor: pointer; }
 .send:disabled { opacity: .35; cursor: not-allowed; }
 .send svg { width: 1.125rem; height: 1.125rem; }
-.fields { display: flex; flex-wrap: wrap; gap: .625rem 1.5rem; }
-.field { min-width: 0; }
-.field .label { display: block; }
-.field input, .field select { min-width: 0; margin-top: .125rem; padding: .125rem 0; border: 0; border-bottom: 1px solid var(--line-2); border-radius: 0; background: transparent; font-size: 1rem; color: var(--ink); }
-.field input { width: 6rem; }
-.field:last-child { flex: 1 1 9rem; }
-.field:last-child input { width: 100%; }
-.money { display: flex; gap: .375rem; align-items: baseline; }
-.money input { width: 5rem; }
 .dock { position: sticky; bottom: 0; padding: .5rem 0 1rem; background: var(--paper); }
 
 /* One conversation */

@@ -5,15 +5,9 @@ import { Final } from "../components/Final";
 import { useFollow } from "../components/follow";
 import { Bot, Typed, typingMs, You } from "../components/Messages";
 import { Work } from "../components/Work";
-import { money, TOPICS } from "../format";
+import { TOPICS } from "../format";
 import { applyMove, waitingOn } from "../talk";
-import type { Example, Profile, Report, Status, Turn } from "../types";
-
-function about(profile: Profile): string {
-  const parts = [`Budget ${money(profile.budget, profile.currency)}`, `${profile.hours} ${profile.hours === 1 ? "hour" : "hours"} a week`];
-  if (profile.skills.trim()) parts.push(profile.skills.trim());
-  return parts.join(" · ");
-}
+import type { Example, Report, Status, Turn } from "../types";
 
 function Opening({ problem }: { problem: string | null }) {
   return (
@@ -75,8 +69,16 @@ function Turns({ turns, of, fresh }: { turns: Turn[]; of: number; fresh: Readonl
   );
 }
 
+/** The idea as it was typed, then one line on how the talk will go. */
 function Idea({ report }: { report: Report }) {
-  return <You meta={about(report.profile)}>{report.idea}</You>;
+  return (
+    <>
+      <You>{report.idea}</You>
+      <Bot tone="aside">
+        <p>Got it. A few questions, one at a time. Short and honest works best.</p>
+      </Bot>
+    </>
+  );
 }
 
 /** The verdict message. When it first shows, the page moves to its top line and stops following the thread. */

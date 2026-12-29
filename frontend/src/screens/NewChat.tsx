@@ -3,22 +3,8 @@ import { api, ApiError, say } from "../api";
 import { Composer } from "../components/Composer";
 import type { ExampleSummary, Status } from "../types";
 
-const KEPT = "ig-profile";
-type Kept = { budget?: string; currency?: string; hours?: string; skills?: string };
-
-// Budget, hours and skills are remembered on this device. The idea itself is not.
-function kept(): Kept {
-  try {
-    const found: unknown = JSON.parse(localStorage.getItem(KEPT) ?? "{}");
-    return found && typeof found === "object" ? (found as Kept) : {};
-  } catch {
-    return {};
-  }
-}
-
-function amount(text: string): number {
-  return text.trim() === "" ? Number.NaN : Number(text.replace(/,/g, ""));
-}
+// Earlier versions kept a budget, hours and skills on this device. Nothing asks for them now, so they are cleared.
+const OLD_KEPT = "ig-profile";
 
 const LEDE: Record<string, string> = {
   rules: "Say it the way you would tell a friend. You get five hard questions, a plain comment on each answer, and one small test to run.",
@@ -34,17 +20,10 @@ const FINE: Record<string, string> = {
 const FINE_AI = "Your idea goes to an AI service and becomes web searches, so leave out secrets.";
 
 export function NewChat({ status, examples }: { status: Status | null; examples: ExampleSummary[] }) {
-  const [before] = useState(kept);
   const [idea, setIdea] = useState("");
-  const [budget, setBudget] = useState(before.budget ?? "");
-  const [currency, setCurrency] = useState(before.currency ?? "PHP");
-  const [hours, setHours] = useState(before.hours ?? "");
-  const [skills, setSkills] = useState(before.skills ?? "");
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const box = useRef<HTMLTextAreaElement>(null);
-  const budgetBox = useRef<HTMLInputElement>(null);
-  const hoursBox = useRef<HTMLInputElement>(null);
 
   const blocked = status?.block ?? null;
   const off = busy || !status || blocked !== null;
@@ -54,38 +33,24 @@ export function NewChat({ status, examples }: { status: Status | null; examples:
     if (status && !blocked) box.current?.focus({ preventScroll: true });
   }, [status, blocked]);
 
-  // Each message says what is wrong and puts the cursor where it can be fixed.
-  function check(): string | null {
-    if (idea.trim().length < 3) {
-      box.current?.focus();
-      return "Type your idea first. One or two sentences is enough.";
+  useEffect(() => {
+    try {
+      localStorage.removeItem(OLD_KEPT);
+    } catch {
+      // A device that blocks storage never kept them.
     }
-    const money = amount(budget);
-    if (Number.isNaN(money) || money < 0) {
-      budgetBox.current?.focus();
-      return "Type a budget as a number. Zero is fine.";
-    }
-    const time = amount(hours);
-    if (Number.isNaN(time) || time <= 0 || time > 168) {
-      hoursBox.current?.focus();
-      return "Type how many hours a week you have, from 1 to 168.";
-    }
-    return null;
-  }
+  }, []);
 
   async function submit() {
     if (off) return;
-    const wrong = check();
-    if (wrong) return setProblem(wrong);
+    if (idea.trim().length < 3) {
+      box.current?.focus();
+      return setProblem("Type your idea first. One or two sentences is enough.");
+    }
     setBusy(true);
     setProblem(null);
     try {
-      localStorage.setItem(KEPT, JSON.stringify({ budget, currency, hours, skills }));
-    } catch {
-      // Nothing is lost if the device will not remember them.
-    }
-    try {
-      const move = await api.start({ idea, budget: amount(budget), currency, hours: amount(hours), skills });
+      const move = await api.start({ idea });
       window.location.hash = `#/run/${encodeURIComponent(move.run)}`;
     } catch (error) {
       // The run exists even when its first question failed, so it can carry on from its own page.
@@ -95,12 +60,10 @@ export function NewChat({ status, examples }: { status: Status | null; examples:
     }
   }
 
-  // Typing again clears the last message, so an old complaint never sits next to a corrected field.
-  function typed(set: (value: string) => void) {
-    return (value: string) => {
-      set(value);
-      setProblem(null);
-    };
+  // Typing again clears the last message, so an old complaint never sits under a corrected idea.
+  function typed(value: string) {
+    setIdea(value);
+    setProblem(null);
   }
 
   return (
@@ -112,41 +75,15 @@ export function NewChat({ status, examples }: { status: Status | null; examples:
         id="idea"
         label="Your idea"
         value={idea}
-        onChange={typed(setIdea)}
+        onChange={typed}
         onSend={() => void submit()}
-        placeholder="A project or a product, in a sentence or two"
+        placeholder="Something you want to make, start or change. A sentence or two is enough."
         max={2000}
         disabled={off}
         sendLabel={busy ? "Starting" : "Grill it"}
         box={box}
       >
-        <div className="fields">
-          <div className="field">
-            <label className="label" htmlFor="budget">
-              Budget
-            </label>
-            <span className="money">
-              <select aria-label="Currency" value={currency} disabled={off} onChange={(event) => typed(setCurrency)(event.target.value)}>
-                {(status?.currencies ?? [currency]).map((code) => (
-                  <option key={code}>{code}</option>
-                ))}
-              </select>
-              <input id="budget" ref={budgetBox} inputMode="decimal" autoComplete="off" placeholder="5,000" value={budget} disabled={off} onChange={(event) => typed(setBudget)(event.target.value)} />
-            </span>
-          </div>
-          <div className="field">
-            <label className="label" htmlFor="hours">
-              Hours a week
-            </label>
-            <input id="hours" ref={hoursBox} inputMode="decimal" autoComplete="off" placeholder="6" value={hours} disabled={off} onChange={(event) => typed(setHours)(event.target.value)} />
-          </div>
-          <div className="field">
-            <label className="label" htmlFor="skills">
-              Skills
-            </label>
-            <input id="skills" autoComplete="off" maxLength={300} placeholder="coding, writing" value={skills} disabled={off} onChange={(event) => typed(setSkills)(event.target.value)} />
-          </div>
-        </div>
+        <span className="hint">Enter sends. Shift and Enter makes a new line.</span>
       </Composer>
 
       {problem && (

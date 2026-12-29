@@ -1,4 +1,4 @@
-import type { Example, ExampleSummary, Move, Outcome, PastRun, Profile, Report, Status, StepEvent } from "./types";
+import type { Example, ExampleSummary, Move, Outcome, PastRun, Report, Status, StepEvent } from "./types";
 
 export class ApiError extends Error {
   constructor(message: string, readonly status: number, readonly run?: string) {
@@ -43,7 +43,7 @@ const id = encodeURIComponent;
 
 export const api = {
   status: () => call<Status>("/api/status"),
-  start: (body: Profile & { idea: string }) => call<Move>("/api/runs", body),
+  start: (body: { idea: string }) => call<Move>("/api/runs", body),
   next: (run: string) => call<Move>(`/api/runs/${id(run)}/next`, {}),
   answer: (run: string, text: string) => call<Move>(`/api/runs/${id(run)}/answer`, { text }),
   run: (run: string) => call<Report>(`/api/runs/${id(run)}`),
