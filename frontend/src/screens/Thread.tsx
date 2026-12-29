@@ -112,7 +112,7 @@ export function RunChat({ id, status, onChange }: { id: string; status: Status |
   const thread = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLTextAreaElement>(null);
   const follow = useFollow(thread, run ? id : null);
-  const url = useMemo(() => streams.run(id), [id]);
+  const source = useMemo(() => streams.run(id), [id]);
   const of = status?.limits.questions ?? 5;
   const here = `#/run/${encodeURIComponent(id)}`;
 
@@ -262,7 +262,7 @@ export function RunChat({ id, status, onChange }: { id: string; status: Status |
         {!grilling && (
           <Work
             key={round}
-            url={url}
+            source={source}
             searchLimit={status?.limits.searches ?? 10}
             costLimit={status?.limits.cost_report ?? 0.5}
             spendNote={run.mode === "fake" ? "none · scripted run" : run.mode === "pasted" ? "none · this app called no AI" : null}
@@ -314,7 +314,7 @@ export function ExampleChat({ slug, status }: { slug: string; status: Status | n
   const thread = useRef<HTMLDivElement>(null);
   const follow = useFollow(thread, example ? slug : null);
   // Skipping asks for the same steps again with no pauses, so the thread is whole when the verdict shows.
-  const url = useMemo(() => (skipped ? streams.exampleAtOnce(slug) : streams.example(slug)), [slug, skipped]);
+  const source = useMemo(() => (skipped ? streams.exampleAtOnce(slug) : streams.example(slug)), [slug, skipped]);
 
   useEffect(() => {
     let current = true;
@@ -344,7 +344,7 @@ export function ExampleChat({ slug, status }: { slug: string; status: Status | n
       <Turns turns={report.turns} of={status?.limits.questions ?? 5} fresh={new Set()} />
       <Work
         key={skipped ? "at once" : "paced"}
-        url={url}
+        source={source}
         searchLimit={status?.limits.searches ?? 10}
         costLimit={0}
         spendNote="none · saved example"

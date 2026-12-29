@@ -1,5 +1,5 @@
 import { useEffect, useReducer, useRef, useState } from "react";
-import { watch } from "../api";
+import { type Source, watch } from "../api";
 import { usd } from "../format";
 import { fold, start } from "../live";
 import type { Card } from "../types";
@@ -7,7 +7,7 @@ import { EvidenceCard } from "./EvidenceCard";
 import { Bot } from "./Messages";
 
 type Props = {
-  url: (after: number) => string;
+  source: Source;
   searchLimit: number;
   costLimit: number;
   /** Set when nothing was spent, for example on a saved example. Shown in place of the spend. */
@@ -39,7 +39,7 @@ function Column({ side, title, cards }: { side: "for" | "against"; title: string
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 /** The app's working message: what it is doing now, every step it took, and the cards as they come in. */
-export function Work({ url, searchLimit, costLimit, spendNote, onSkip, onEnd, noAi = false, pasted = false }: Props) {
+export function Work({ source, searchLimit, costLimit, spendNote, onSkip, onEnd, noAi = false, pasted = false }: Props) {
   const [live, add] = useReducer(fold, undefined, start);
   const [end, setEnd] = useState<string | null>(null);
   const [lost, setLost] = useState(false);
@@ -48,7 +48,7 @@ export function Work({ url, searchLimit, costLimit, spendNote, onSkip, onEnd, no
 
   useEffect(
     () =>
-      watch(url, {
+      watch(source, {
         step: add,
         end: (how) => {
           setEnd(how);
@@ -56,7 +56,7 @@ export function Work({ url, searchLimit, costLimit, spendNote, onSkip, onEnd, no
         },
         lost: () => setLost(true),
       }),
-    [url],
+    [source],
   );
   const side = (name: Card["side"]) => live.cards.filter((card) => card.side === name);
   const background = side("context");

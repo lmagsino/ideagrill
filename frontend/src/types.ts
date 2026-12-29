@@ -7,6 +7,8 @@ export type Status = {
   spent: { today: number; total: number };
   block: string | null;
   currencies: string[];
+  /** True on the public copy: no AI, nothing kept on the server, and the person's ideas stay in their browser. */
+  public: boolean;
 };
 
 export type Profile = { budget: number; currency: string; hours: number; skills: string };
