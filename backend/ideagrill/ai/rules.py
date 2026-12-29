@@ -106,11 +106,11 @@ _ENOUGH = {"who": 3, "now": 3, "smallest": 4, "why_you": 1}
 MAX_KEY_WORDS = 6
 SEARCH = "https://duckduckgo.com/?q="
 _QUERIES = {
-    "rivals": "{k} app OR tool pricing",
+    "rivals": "{k} alternatives cost",
     "complaints": "{k} reviews complaints",
     "signs": "{k} problem reddit",
-    "stopped": "{k} startup shut down OR failed",
-    "against": "{k} does not work OR waste of money",
+    "stopped": '{k} closed OR "shut down" OR "gave up"',
+    "against": '{k} "does not work" OR "not worth it"',
 }
 
 

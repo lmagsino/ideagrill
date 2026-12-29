@@ -226,3 +226,11 @@ def test_every_topic_still_has_a_question_a_push_and_three_comments():
     for topic in TOPICS:
         assert rules.QUESTIONS[topic].endswith((".", "?")) and rules.PUSHES[topic] and fake.QUESTIONS[topic]
         assert set(rules.COMMENTS[topic]) == {"fine", "wide", "unknown"}
+
+
+def test_the_searches_to_run_yourself_do_not_assume_a_business():
+    for link in lookups("A weekend repair corner in my neighbourhood"):
+        for word in (*BUSINESS_WORDS, "pricing", "app or tool"):
+            assert word not in link["query"].lower(), link["query"]
+        assert "weekend repair corner" in link["query"]
+
