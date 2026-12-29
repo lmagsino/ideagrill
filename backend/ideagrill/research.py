@@ -5,7 +5,7 @@ from urllib.parse import urlparse
 
 from . import smalltest
 from .ai.base import ANGLES, TAGS, Usage
-from .ctx import Ctx, profile_of, timed
+from .ctx import Ctx, profile_of
 from .grill import says_dont_know
 from .guard import gives_instructions, scores_or_predicts
 from .money import Meter, cost
@@ -123,7 +123,7 @@ def _run(ctx: Ctx, run_id: str) -> None:
         return ctx.record(run_id, kind, label, usage, ms, data)
 
     # 1. The plain brief. Nothing after this line is shown the person's own wording.
-    made, ms = timed(ai.brief, run_row["idea"], profile, turns)
+    made, ms = ctx.call(run_id, ai.brief, run_row["idea"], profile, turns)
     lines = [" ".join(line.split()) for line in made.must_be_true if line and line.strip() and not gives_instructions(line)]
     lines = lines[:MAX_LINES] or ["People have this problem."]
     brief = {
@@ -155,7 +155,7 @@ def _run(ctx: Ctx, run_id: str) -> None:
             note("limit", stop)
             break
         allowed = min(SEARCHES_PER_ANGLE, meter.searches_left())
-        found, ms = timed(ai.research, brief, angle, allowed)
+        found, ms = ctx.call(run_id, ai.research, brief, angle, allowed)
         note("angle", label, found.usage, ms, data={"angle": angle, "searches_allowed": allowed})
         next_call = max(next_call, priced(found.usage))
 
@@ -181,7 +181,7 @@ def _run(ctx: Ctx, run_id: str) -> None:
             if not source or not quote:
                 guess(claim, "no source")
                 continue
-            checked, ms = timed(ai.check, claim, quote)
+            checked, ms = ctx.call(run_id, ai.check, claim, quote)
             side = finding.side if finding.side in ("for", "against") else "context"
             line = finding.line if isinstance(finding.line, int) and 1 <= finding.line <= len(lines) else None
             if side != "context" and line is None:
@@ -215,7 +215,7 @@ def _run(ctx: Ctx, run_id: str) -> None:
     # 4. The judge points at cards; the table picks the verdict.
     by_number = {card["n"]: card for card in supported}
     for_judge = [{k: card[k] for k in ("n", "side", "tag", "line", "claim", "quote")} for card in supported]
-    judged, ms = timed(ai.judge, brief, profile, stands, for_judge)
+    judged, ms = ctx.call(run_id, ai.judge, brief, profile, stands, for_judge)
     note("judge", "Filled the checklist", judged.usage, ms)
 
     def real_cards(numbers) -> list[int]:
@@ -307,7 +307,7 @@ def _run(ctx: Ctx, run_id: str) -> None:
 
     plan, problems = None, []
     for _attempt in range(2):
-        draft, ms = timed(ai.write_test, brief, profile, weakest, today.isoformat(), last_day.isoformat(), problems)
+        draft, ms = ctx.call(run_id, ai.write_test, brief, profile, weakest, today.isoformat(), last_day.isoformat(), problems)
         note("test", "Wrote the test" if not problems else "Wrote the test again", draft.usage, ms)
         problems = faults(draft.plan)
         if not problems:

@@ -20,6 +20,7 @@ from .store import Store
 
 CURRENCIES = ("PHP", "USD", "EUR", "GBP", "AUD", "CAD", "SGD", "INR")
 NO_KEY = "No API key is set, so only the saved examples work. Put your key in .env to grill your own idea."
+AI_DOWN = "The AI service did not answer. Nothing was lost. Try again in a moment."
 _FIELD_HELP = {
     "idea": "Check the idea: it needs 3 to 2,000 characters.",
     "budget": "Check the budget: it must be zero or more.",
@@ -130,6 +131,15 @@ def create_app(settings: Settings | None = None, ai=None, mode: str | None = Non
             raise HTTPException(404, "That report does not exist.")
         return run
 
+    def with_ai(run_id: str, job):
+        try:
+            return job()
+        except (grill.NothingToAnswer, HTTPException):
+            raise
+        except Exception:
+            # The reply carries the run, so the page can offer "Try again" without losing the answers so far.
+            return JSONResponse(status_code=502, content={"message": AI_DOWN, "run": run_id})
+
     @app.get("/api/status")
     def status():
         return {
@@ -149,13 +159,22 @@ def create_app(settings: Settings | None = None, ai=None, mode: str | None = Non
         if stopped:
             raise HTTPException(409, stopped)
         profile = Profile(budget=body.budget, currency=body.currency, hours=body.hours, skills=body.skills)
-        return grill.start(ctx, body.idea, profile)
+        run_id = grill.create(ctx, body.idea, profile)
+        return with_ai(run_id, lambda: grill.resume(ctx, run_id))
+
+    @app.post("/api/runs/{run_id}/next")
+    def carry_on(run_id: str):
+        run_or_404(run_id)
+        try:
+            return with_ai(run_id, lambda: grill.resume(ctx, run_id))
+        except grill.NothingToAnswer as error:
+            raise HTTPException(409, str(error))
 
     @app.post("/api/runs/{run_id}/answer")
     def answer(run_id: str, body: Answer):
         run_or_404(run_id)
         try:
-            move = grill.answer(ctx, run_id, body.text)
+            move = with_ai(run_id, lambda: grill.answer(ctx, run_id, body.text))
         except grill.NothingToAnswer as error:
             raise HTTPException(409, str(error))
         if move["kind"] == "research":

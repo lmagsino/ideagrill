@@ -3,7 +3,7 @@
 import re
 
 from .ai.base import TOPICS
-from .ctx import Ctx, profile_of, timed
+from .ctx import Ctx, profile_of
 
 MAX_IDEA = 2000
 MAX_ANSWER = 1000
@@ -19,37 +19,53 @@ def says_dont_know(text: str) -> bool:
     return bool(_DONT_KNOW.match(text or ""))
 
 
-def start(ctx: Ctx, idea: str, profile) -> dict:
-    run_id = ctx.store.new_run(
+def create(ctx: Ctx, idea: str, profile) -> str:
+    return ctx.store.new_run(
         idea=idea.strip()[:MAX_IDEA], budget=profile.budget, currency=profile.currency, hours=profile.hours,
         skills=profile.skills.strip(), mode=ctx.mode, model=ctx.settings.model, at=ctx.now().isoformat(timespec="seconds"),
     )
+
+
+def start(ctx: Ctx, idea: str, profile) -> dict:
+    return resume(ctx, create(ctx, idea, profile))
+
+
+def resume(ctx: Ctx, run_id: str) -> dict:
+    """Ask the next question. Also the way back in after an AI call failed part-way."""
+    run = ctx.store.run(run_id)
+    turns = ctx.store.turns(run_id) if run else []
+    if not run or run["status"] != "grill" or (turns and _open(turns[-1])):
+        raise NothingToAnswer("There is nothing to continue.")
     return {"run": run_id, **_next(ctx, run_id)}
+
+
+def _open(turn: dict) -> bool:
+    return turn["answer"] is None or (turn["push"] is not None and turn["push_answer"] is None)
 
 
 def answer(ctx: Ctx, run_id: str, text: str) -> dict:
     run = ctx.store.run(run_id)
     turns = ctx.store.turns(run_id) if run else []
     waiting = turns[-1] if turns else None
-    if not run or run["status"] != "grill" or not waiting:
+    if not run or run["status"] != "grill" or not waiting or not _open(waiting):
         raise NothingToAnswer("No question is waiting for an answer.")
     text = text.strip()[:MAX_ANSWER]
     shown = {"n": waiting["n"], "of": ctx.settings.max_questions, "topic": waiting["topic"]}
 
     if waiting["answer"] is None:
-        ctx.store.set_turn(run_id, waiting["n"], answer=text)
+        push = ""
         if not says_dont_know(text):
-            review, ms = timed(ctx.ai.review, waiting["topic"], waiting["question"], text)
+            # The answer is stored only after it was read, so a failed call leaves the question open to answer again.
+            review, ms = ctx.call(run_id, ctx.ai.review, waiting["topic"], waiting["question"], text)
             ctx.record(run_id, "review", "Read the answer", review.usage, ms, data=shown)
-            if review.vague and review.push.strip():
-                push = review.push.strip()
-                ctx.store.set_turn(run_id, waiting["n"], push=push)
-                return {"run": run_id, "kind": "push", **shown, "text": push}
-    elif waiting["push"] is not None and waiting["push_answer"] is None:
+            push = review.push.strip() if review.vague else ""
+        if push:
+            ctx.store.set_turn(run_id, waiting["n"], answer=text, push=push)
+            return {"run": run_id, "kind": "push", **shown, "text": push}
+        ctx.store.set_turn(run_id, waiting["n"], answer=text)
+    else:
         # Whatever the second answer says, the round moves on: one push per question.
         ctx.store.set_turn(run_id, waiting["n"], push_answer=text)
-    else:
-        raise NothingToAnswer("No question is waiting for an answer.")
     return {"run": run_id, **_next(ctx, run_id)}
 
 
@@ -64,7 +80,7 @@ def _next(ctx: Ctx, run_id: str) -> dict:
         for topic in TOPICS:
             if topic in asked or topic in skipped:
                 continue
-            reply, ms = timed(ctx.ai.ask, run["idea"], profile_of(run), turns, topic)
+            reply, ms = ctx.call(run_id, ctx.ai.ask, run["idea"], profile_of(run), turns, topic)
             question = reply.question.strip()
             if reply.skip or not question:
                 skipped.append(topic)

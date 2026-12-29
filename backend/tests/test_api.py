@@ -220,3 +220,25 @@ def test_an_unknown_example_is_not_found(tmp_path):
     client = demo_client(tmp_path)
     assert client.get("/api/examples/nope").status_code == 404
     assert client.get("/api/examples/nope/stream").status_code == 404
+
+
+class DownOnce(FakeAI):
+    def __init__(self):
+        super().__init__()
+        self.down = True
+
+    def ask(self, *args):
+        if self.down:
+            self.down = False
+            raise RuntimeError("secret upstream detail")
+        return super().ask(*args)
+
+
+def test_when_the_ai_is_down_the_page_gets_a_plain_message_and_can_try_again(tmp_path):
+    client = client_for(tmp_path, ai=DownOnce())
+    failed = client.post("/api/runs", json=NEW_RUN)
+    assert failed.status_code == 502
+    assert "did not answer" in failed.json()["message"] and "secret" not in failed.text
+    again = client.post(f"/api/runs/{failed.json()['run']}/next")
+    assert again.status_code == 200 and again.json()["kind"] == "ask"
+    assert client.post(f"/api/runs/{failed.json()['run']}/next").status_code == 409

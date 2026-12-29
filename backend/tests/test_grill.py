@@ -101,3 +101,60 @@ def test_every_ai_call_in_the_round_leaves_a_step_with_tokens_and_cost(make_ctx,
     assert len(with_tokens) == len(ai.calls)
     assert all(s["cost"] > 0 for s in with_tokens)
     assert store.run(run_id)["cost"] == pytest.approx(sum(s["cost"] for s in with_tokens))
+
+
+class Flaky(FakeAI):
+    """Fails the first call to one job, the way a network error would."""
+
+    def __init__(self, job, usage=None):
+        super().__init__()
+        self._job, self._failed, self._cost = job, False, usage
+
+    def _maybe_fail(self, job):
+        if job == self._job and not self._failed:
+            self._failed = True
+            error = RuntimeError("network down")
+            if self._cost is not None:
+                error.usage = self._cost
+            raise error
+
+    def ask(self, *args):
+        self._maybe_fail("ask")
+        return super().ask(*args)
+
+    def review(self, *args):
+        self._maybe_fail("review")
+        return super().review(*args)
+
+
+def test_when_reading_an_answer_fails_the_question_stays_open(make_ctx, store):
+    ctx = make_ctx(Flaky("review"))
+    first = grill.start(ctx, IDEA, PROFILE)
+    with pytest.raises(RuntimeError):
+        grill.answer(ctx, first["run"], CLEAR)
+    assert store.turns(first["run"])[0]["answer"] is None
+    assert grill.answer(ctx, first["run"], CLEAR)["n"] == 2
+
+
+def test_when_the_next_question_fails_the_run_can_carry_on(make_ctx, store):
+    ai = Flaky("ask")
+    ctx = make_ctx(ai)
+    run_id = grill.create(ctx, IDEA, PROFILE)
+    with pytest.raises(RuntimeError):
+        grill.resume(ctx, run_id)
+    move = grill.resume(ctx, run_id)
+    assert (move["kind"], move["n"]) == ("ask", 1)
+    with pytest.raises(grill.NothingToAnswer):
+        grill.resume(ctx, run_id)
+
+
+def test_a_failed_call_that_was_billed_still_counts(make_ctx, store):
+    from ideagrill.ai.base import Usage
+
+    billed = Usage(input_tokens=5000, output_tokens=100)
+    ctx = make_ctx(Flaky("review", usage=billed))
+    first = grill.start(ctx, IDEA, PROFILE)
+    with pytest.raises(RuntimeError):
+        grill.answer(ctx, first["run"], CLEAR)
+    spent = [step for step in store.steps(first["run"]) if step["kind"] == "spent"]
+    assert len(spent) == 1 and spent[0]["input_tokens"] == 5000 and spent[0]["cost"] > 0

@@ -28,10 +28,17 @@ class Ctx:
         )
 
 
-def timed(call, *args):
-    started = time.perf_counter()
-    result = call(*args)
-    return result, int((time.perf_counter() - started) * 1000)
+    def call(self, run_id: str, job, *args):
+        """Run one AI job and time it. Returns (result, milliseconds)."""
+        started = time.perf_counter()
+        try:
+            return job(*args), int((time.perf_counter() - started) * 1000)
+        except Exception as error:
+            spent = getattr(error, "usage", None)
+            if spent is not None:
+                # A call can fail after it was billed. It still counts toward the limits.
+                self.record(run_id, "spent", "A call failed after it was billed", spent)
+            raise
 
 
 def profile_of(run: dict) -> Profile:
