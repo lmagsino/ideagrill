@@ -1,17 +1,22 @@
+import ipaddress
+import socket
+
 import httpx
 import pytest
 
 from ideagrill import pages
 
 PUBLIC, PRIVATE = "93.184.216.34", "127.0.0.1"
-NAMES = {"good.example": [PUBLIC], "mixed.example": [PUBLIC, PRIVATE], "inside.example": ["10.0.0.7"]}
+NAMES = {"good.example": [PUBLIC], "mixed.example": [PUBLIC, PRIVATE], "inside.example": ["10.0.0.7"], "localhost": [PRIVATE]}
 
 
 def resolve(host, port, **_):
-    if host in NAMES:
-        return [(None, None, None, "", (address, port)) for address in NAMES[host]]
-    import socket
-    return socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+    """Stands in for the name lookup, so no test asks the network. A written address is itself; "localhost" is this computer."""
+    try:
+        addresses = NAMES.get(host) or [str(ipaddress.ip_address(host))]
+    except ValueError:
+        raise socket.gaierror(f"unknown name: {host}") from None
+    return [(None, None, None, "", (address, port)) for address in addresses]
 
 
 @pytest.mark.parametrize("url", [
