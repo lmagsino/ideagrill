@@ -10,8 +10,12 @@ Each stage ends with a wait for the owner. Do not start the next one without the
 1. Research. Done on 29 Dec 2026.
 2. Name. Done: Idea Grill.
 3. Spec: `docs/SPEC.md`, two pages at most. Done on 29 Dec 2026.
-4. Build, smallest working version first. Built on 29 Dec 2026 against the scripted AI only. Then wait.
-5. Prove it: fake AI answers first, real ones only after the owner's OK.
+4. Build, smallest working version first. Built on 29 Dec 2026 against the scripted AI only.
+   The owner then asked for two things, also built on 29 Dec 2026: a mode that needs no AI
+   (`backend/ideagrill/ai/rules.py`, the default with no key) and a chat layout.
+5. Prove it. The owner said go on 29 Dec 2026. Scripted AI and the no-AI rules first, with the
+   expected results written before each run (`docs/PROOF.md`). Real AI answers still need the
+   owner's OK, with the estimated cost first.
 
 ## Git and GitHub
 
