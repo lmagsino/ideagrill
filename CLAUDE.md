@@ -9,8 +9,8 @@ Each stage ends with a wait for the owner. Do not start the next one without the
 
 1. Research. Done on 29 Dec 2026.
 2. Name. Done: Idea Grill.
-3. Spec: `docs/SPEC.md`, two pages at most. Then wait.
-4. Build, smallest working version first.
+3. Spec: `docs/SPEC.md`, two pages at most. Done on 29 Dec 2026.
+4. Build, smallest working version first. Built on 29 Dec 2026 against the scripted AI only. Then wait.
 5. Prove it: fake AI answers first, real ones only after the owner's OK.
 
 ## Git and GitHub
