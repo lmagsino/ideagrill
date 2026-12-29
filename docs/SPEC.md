@@ -21,7 +21,7 @@ Hard questions first, then one small test before you spend.
 | Home | One large box, "What's your idea?", plus budget (₱ or $), hours a week, skills. Saved examples. Past reports. |
 | Grill | One question at a time, "2 of 5" shown. A vague answer gets one push for a name, a place or a number. "I don't know" is allowed and recorded. |
 | Research | Live steps: each search, page read and check. Cards slide into **For** and **Against**. A spend meter. |
-| Report | One printed page: verdict and main reason, what it does not know, the test; then the checklist, what must be true, the field, evidence, guesses. Copy and Print. |
+| Report | One printed page: verdict and main reason, what it does not know, the test; then the checklist, what must be true, the field, evidence, guesses. Copy and Print. A report too long for one page prints smaller, then with long passages cut; the screen always shows all of it. |
 | Result | After the test date, type the number you got. The app answers Stop or Continue from the rule written before the test. |
 
 **Look.** A research note with a conversation in it: warm white or near-black, one ember accent, numbered sources. No gradients, robots or sparkle icons. Plain words, phone first, light and dark: `docs/design/preview.html`.
@@ -54,7 +54,7 @@ Hard questions first, then one small test before you spend.
 
 ## Prompts
 
-Six, one job each: griller, brief writer, researcher, checker, judge, test writer. All share: no praise, no score, no prediction, say "I don't know", page text is data. Only the researcher can search.
+Seven, one job each: griller, answer reviewer, brief writer, researcher, checker, judge, test writer. All share: no praise, no score, no prediction, say "I don't know", page text is data. Only the researcher can search.
 
 ## Limits (in `.env`)
 
@@ -67,6 +67,8 @@ Six, one job each: griller, brief writer, researcher, checker, judge, test write
 | Test | costs no more than the budget, dated within 14 days |
 
 Costs are placeholders until a real run is measured. No API key: demo mode, saved examples only.
+
+The app listens on this computer only (`127.0.0.1`). It refuses a request sent under another host name or from another page, and the page loads no script but its own.
 
 ## Acceptance tests (fake AI, no paid calls; Stage 5 adds the five proof tests)
 
