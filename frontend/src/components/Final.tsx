@@ -1,6 +1,7 @@
 import { safeUrl } from "../format";
 import type { Outcome, Report } from "../types";
 import { Bot } from "./Messages";
+import { Paste } from "./Paste";
 import { ResultBox } from "./ResultBox";
 import { TestBox } from "./Sheet";
 
@@ -10,11 +11,14 @@ type Props = {
   /** Hidden where no new idea can be started. */
   again: boolean;
   save: (number: number) => Promise<{ number: number; outcome: Outcome }>;
+  /** Given where a reply from an AI chat may be pasted: only for a run made with no AI set up. */
+  paste?: { run: string; onPasted: () => void };
 };
 
 /** The last message of a run: the verdict, what is not known, the one test, and where to type the result. */
-export function Final({ report, reportHref, again, save }: Props) {
+export function Final({ report, reportHref, again, save, paste }: Props) {
   const lookups = (report.notes.lookups ?? []).filter((lookup) => safeUrl(lookup.url));
+  const unread = (report.notes.unread ?? []).filter((item) => safeUrl(item.url));
   return (
     <>
       <Bot label="Verdict">
@@ -57,6 +61,25 @@ export function Final({ report, reportHref, again, save }: Props) {
             </ul>
           </div>
         )}
+
+        {unread.length > 0 && (
+          <div className="lookups">
+            <h3 className="sub">Could not check</h3>
+            <p className="small">These pages would not open for this app, so their quotes were never checked and count as guesses. Open each one and look for the words yourself.</p>
+            <ul>
+              {unread.map((item) => (
+                <li key={item.url + item.quote}>
+                  <a href={item.url} target="_blank" rel="noopener noreferrer">
+                    {item.claim} ↗<span className="sr"> (opens in a new tab)</span>
+                  </a>
+                  <span className="query">“{item.quote}”</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {paste && <Paste run={paste.run} again={report.mode === "pasted"} onPasted={paste.onPasted} />}
 
         <p className="actions">
           <a className="btn" href={reportHref}>

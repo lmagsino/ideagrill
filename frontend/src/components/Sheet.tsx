@@ -138,6 +138,9 @@ export function Sheet({ report, tight = false }: { report: Report; tight?: boole
   const all = [...report.cards.for, ...report.cards.against, ...report.cards.other];
   const cards: ByNumber = new Map(all.map((card) => [card.n, card]));
   const lookups = report.notes.lookups ?? [];
+  const unread = report.notes.unread ?? [];
+  // A pasted reply is not asked for a table of options, so an empty one would say nothing.
+  const showField = report.mode !== "pasted";
   const others = tight ? report.cards.other.slice(0, OTHERS_ON_PAPER) : report.cards.other;
   const field = report.field;
 
@@ -237,8 +240,8 @@ export function Sheet({ report, tight = false }: { report: Report; tight?: boole
         </>
       ) : (
         <>
-          <h2>The field</h2>
-          {field && field.options.length > 0 ? (
+          {showField && <h2>The field</h2>}
+          {!showField ? null : field && field.options.length > 0 ? (
             <table>
               <thead>
                 <tr>
@@ -286,6 +289,19 @@ export function Sheet({ report, tight = false }: { report: Report; tight?: boole
             <p className="aux">
               <span className="label">Guesses · no source</span>
               {report.guesses.map((guess) => cut(guess, PAPER.guess)).join(" ")}
+            </p>
+          )}
+          {unread.length > 0 && (
+            <p className="aux">
+              <span className="label">Not checked · the page would not open</span>
+              {unread.map((item, i) => (
+                <span key={item.url + item.quote}>
+                  {i > 0 && " · "}
+                  <Source url={item.url}>
+                    <Address url={item.url} />
+                  </Source>
+                </span>
+              ))}
             </p>
           )}
           {report.cards.other.length > 0 && (

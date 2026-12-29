@@ -61,6 +61,10 @@ export function reportText(report: Report): string {
   add(`EVIDENCE FOR · ${report.cards.for.length}`, ...report.cards.for.map(evidence), "");
   add(`EVIDENCE AGAINST · ${report.cards.against.length}`, ...report.cards.against.map(evidence), "");
   if (report.guesses.length) add("GUESSES (no source, so not evidence)", ...report.guesses.map((g) => `- ${g}`), "");
+  const unread = report.notes.unread ?? [];
+  if (unread.length) {
+    add("NOT CHECKED (the page would not open, so these count as guesses)", ...unread.map((item) => `- ${item.claim} Look for "${item.quote}" at ${item.url}`), "");
+  }
   if (report.cards.other.length) add("OTHER SOURCES", ...report.cards.other.map((card) => `[${card.n}] ${card.url}`), "");
 
   return out.join("\n").trim() + "\n";

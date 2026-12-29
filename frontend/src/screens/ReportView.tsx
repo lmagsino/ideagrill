@@ -17,6 +17,7 @@ function totals(report: Report): string {
   if (report.mode === "example") return "Saved example. No AI call was made and nothing was spent.";
   if (report.mode === "fake") return "Scripted run. No AI call was made and nothing was spent.";
   if (report.mode === "rules") return "No AI was used. Nothing was looked up and nothing was spent.";
+  if (report.mode === "pasted") return "This app called no AI and spent nothing. The evidence came from a reply you pasted; each quote shown was found on its page.";
   const { searches, ms, input_tokens, output_tokens, cost } = report.totals;
   return `${searches} searches · ${seconds(ms)} of AI time · ${(input_tokens + output_tokens).toLocaleString("en-US")} tokens · ${usd(cost)}`;
 }

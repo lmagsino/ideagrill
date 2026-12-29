@@ -1,4 +1,4 @@
-export type Mode = "demo" | "live" | "fake" | "rules" | "example";
+export type Mode = "demo" | "live" | "fake" | "rules" | "pasted" | "example";
 
 export type Status = {
   mode: Exclude<Mode, "example">;
@@ -79,7 +79,7 @@ export type Report = {
   guesses: string[];
   test: TestPlan | null;
   result: { number: number | null; outcome: Outcome | null };
-  notes: { limits: string[]; test_note: string | null; lookups?: Lookup[] };
+  notes: { limits: string[]; test_note: string | null; lookups?: Lookup[]; unread?: Unread[] };
   totals: { ms: number; input_tokens: number; output_tokens: number; searches: number; cost: number };
 };
 
@@ -102,3 +102,6 @@ export type StepEvent = {
   data: Record<string, unknown> | null;
   totals: { searches: number; cost: number };
 };
+
+/** A claim from a pasted reply whose page would not open, so its quote was never checked. */
+export type Unread = { claim: string; quote: string; url: string };

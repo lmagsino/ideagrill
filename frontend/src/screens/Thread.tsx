@@ -107,6 +107,7 @@ export function RunChat({ id, status, onChange }: { id: string; status: Status |
   const [missing, setMissing] = useState<string | null>(null);
   const [settled, setSettled] = useState(false);
   const [said, setSaid] = useState("");
+  const [round, setRound] = useState(0);
   const fresh = useRef(new Set<string>());
   const thread = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLTextAreaElement>(null);
@@ -218,6 +219,15 @@ export function RunChat({ id, status, onChange }: { id: string; status: Status |
     onChange();
   }
 
+  // A pasted reply throws the old research away on the server. Follow the new steps from the start.
+  function pasted() {
+    setSettled(false);
+    setRun((now) => (now ? { ...now, status: "research", mode: "pasted", verdict: null } : now));
+    setRound((n) => n + 1);
+    follow.current = true;
+    onChange();
+  }
+
   function submit() {
     const answer = text.trim();
     if (answer && waiting && !busy && !problem) void send(answer, waiting.n);
@@ -251,16 +261,24 @@ export function RunChat({ id, status, onChange }: { id: string; status: Status |
 
         {!grilling && (
           <Work
+            key={round}
             url={url}
             searchLimit={status?.limits.searches ?? 10}
             costLimit={status?.limits.cost_report ?? 0.5}
-            spendNote={run.mode === "fake" ? "none · scripted run" : null}
+            spendNote={run.mode === "fake" ? "none · scripted run" : run.mode === "pasted" ? "none · this app called no AI" : null}
             noAi={run.mode === "rules"}
+            pasted={run.mode === "pasted"}
             onEnd={ended}
           />
         )}
         <Last show={done && settled} follow={follow}>
-          <Final report={run} reportHref={`${here}/report`} again={status?.mode !== "demo"} save={(number) => api.result(id, number)} />
+          <Final
+            report={run}
+            reportHref={`${here}/report`}
+            again={status?.mode !== "demo"}
+            save={(number) => api.result(id, number)}
+            paste={status?.mode === "rules" && (run.mode === "rules" || run.mode === "pasted") ? { run: id, onPasted: pasted } : undefined}
+          />
         </Last>
       </div>
 

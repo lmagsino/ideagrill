@@ -168,6 +168,17 @@ section { padding: 3.5rem 0 0; }
 .lookups ul, .looks { margin-top: .625rem; border-top: 1px solid var(--line); }
 .lookups li, .looks li { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: .125rem 1rem; align-items: baseline; padding: .5rem 0; border-bottom: 1px solid var(--line); font-size: .9375rem; }
 .query { font: 500 .75rem/1.7 var(--mono); color: var(--ink-3); overflow-wrap: anywhere; }
+.paste { margin-top: 1.5rem; padding-top: .25rem; border-top: 1px solid var(--line); }
+.paste ol { display: grid; gap: .875rem; margin: .875rem 0 0; padding-left: 1.375rem; font-size: .9375rem; list-style: decimal; }
+.paste li::marker { color: var(--ink-3); font-size: .8125rem; }
+.paste li > .small { display: inline; margin-left: .625rem; }
+.paste label { display: block; }
+.paste textarea { display: block; width: 100%; margin: .375rem 0 .625rem; padding: .625rem .75rem; border: 1px solid var(--line-2); border-radius: 8px; background: var(--surface); color: var(--ink); font: 500 .8125rem/1.6 var(--mono); resize: vertical; }
+.paste textarea:focus { border-color: var(--ink); outline: none; box-shadow: 0 0 0 1px var(--ink); }
+.paste details { margin-top: .5rem; }
+.paste summary { cursor: pointer; }
+.paste pre { max-height: 14rem; margin: .5rem 0 0; padding: .625rem .75rem; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font: 500 .75rem/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; overflow-y: auto; overscroll-behavior: contain; }
+.paste > .small { margin-top: .875rem; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.5rem; }
 .thread .result-wrap { max-width: none; margin: 0 0 1.5rem; padding: 0 0 0 2.5rem; }
 

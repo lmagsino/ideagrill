@@ -17,6 +17,8 @@ type Props = {
   onEnd: (how: string) => void;
   /** True for a run with no AI: there are no searches and no spend to show. */
   noAi?: boolean;
+  /** True when the evidence comes from a reply the person pasted: pages are opened, nothing is searched. */
+  pasted?: boolean;
 };
 
 function Column({ side, title, cards }: { side: "for" | "against"; title: string; cards: Card[] }) {
@@ -37,7 +39,7 @@ function Column({ side, title, cards }: { side: "for" | "against"; title: string
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
 /** The app's working message: what it is doing now, every step it took, and the cards as they come in. */
-export function Work({ url, searchLimit, costLimit, spendNote, onSkip, onEnd, noAi = false }: Props) {
+export function Work({ url, searchLimit, costLimit, spendNote, onSkip, onEnd, noAi = false, pasted = false }: Props) {
   const [live, add] = useReducer(fold, undefined, start);
   const [end, setEnd] = useState<string | null>(null);
   const [lost, setLost] = useState(false);
@@ -61,10 +63,12 @@ export function Work({ url, searchLimit, costLimit, spendNote, onSkip, onEnd, no
   const running = end === null && !lost;
   const failed = end !== null && end !== "done";
   const manual = noAi || live.manual;
-  const found = `${count(live.searches, "search", "searches")}, ${count(live.cards.length, "card", "cards")}, ${count(live.guesses.length, "guess", "guesses")}.`;
+  const found = pasted
+    ? `${count(live.cards.length, "quote", "quotes")} found on ${live.cards.length === 1 ? "its page" : "their pages"}, ${count(live.guesses.length, "guess", "guesses")}.`
+    : `${count(live.searches, "search", "searches")}, ${count(live.cards.length, "card", "cards")}, ${count(live.guesses.length, "guess", "guesses")}.`;
 
   return (
-    <Bot label={manual ? "No AI" : "Looking it up"}>
+    <Bot label={manual ? "No AI" : pasted ? "Checking the reply" : "Looking it up"}>
       {running ? (
         <p className="now" role="status">
           <span className="pulse" aria-hidden="true" />
@@ -77,9 +81,11 @@ export function Work({ url, searchLimit, costLimit, spendNote, onSkip, onEnd, no
       <p className="meterline">
         {!manual && (
           <>
-            <span>
-              Searches {live.searches} of {searchLimit}
-            </span>
+            {!pasted && (
+              <span>
+                Searches {live.searches} of {searchLimit}
+              </span>
+            )}
             <span>Spend {spendNote ?? `${usd(live.cost)} of ${costLimit.toFixed(2)}`}</span>
           </>
         )}

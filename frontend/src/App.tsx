@@ -169,7 +169,7 @@ export function App() {
         {down && <Banner label="Not connected" text="The app's server did not answer. Start it, then reload this page." />}
         {status?.mode === "demo" && status.block && <Banner label="Examples only" text={status.block} />}
         {status?.mode === "rules" && (
-          <Banner label="No AI" text="The questions and comments come from fixed rules, not from an AI. Nothing is looked up on the web, so a verdict here rests on your answers only." />
+          <Banner label="No AI" text="The questions and comments come from fixed rules, not from an AI, and the app looks nothing up itself. After the questions you can paste a reply from an AI chat you already use. The app then checks its quotes." />
         )}
         {status?.mode === "fake" && (
           <Banner label="Scripted test run" text="Nothing here was researched. The answers come from a script, so the app can be tried without an AI service." />

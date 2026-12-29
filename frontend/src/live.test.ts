@@ -79,3 +79,11 @@ describe("live steps", () => {
     expect(run([step(1, "search", "a query")]).manual).toBe(false);
   });
 });
+
+describe("live steps of a pasted reply", () => {
+  it("names the pages step and the pages that would not open in plain words", () => {
+    const live = run([step(1, "pages", "Opened the pages your pasted reply names"), step(2, "unread", "1 claims could not be checked")]);
+    expect(live.rail.map((line) => line.key)).toEqual(["Pages", "Not opened"]);
+    expect(live.rail[1].tone).toBe("warn");
+  });
+});

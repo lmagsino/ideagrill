@@ -23,7 +23,7 @@ export type Live = {
 const KEYS: Record<string, string> = {
   brief: "Brief", angle: "Angle", search: "Search", read: "Read", card: "Card", guess: "Guess", check: "Check",
   blocked: "Blocked", limit: "Limit", judge: "Judge", test: "Test", verdict: "Verdict", done: "Done", error: "Stopped",
-  spent: "Cost", manual: "No AI",
+  spent: "Cost", manual: "No AI", pages: "Pages", unread: "Not opened",
 };
 // The questions have their own screen. "now" only feeds the line that says what is happening.
 const NOT_IN_LOG = new Set(["ask", "review", "skip", "now"]);
@@ -65,6 +65,9 @@ export function fold(state: Live, step: StepEvent): Live {
       break;
     case "manual":
       next.manual = true;
+      tone = "warn";
+      break;
+    case "unread":
       tone = "warn";
       break;
     case "blocked":

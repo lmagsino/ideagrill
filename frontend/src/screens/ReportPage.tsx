@@ -24,6 +24,10 @@ function Waiting({ problem }: { problem: string | null }) {
 }
 
 const SCRIPTED = { label: "Scripted test run", text: "Nothing here was researched. The answers came from a script." };
+const PASTED = {
+  label: "Pasted reply",
+  text: "The evidence came from an AI chat's reply that you pasted. This app opened each page and kept only the quotes it found there. Whether a quote proves its claim is yours to judge.",
+};
 const NO_AI = { label: "No AI", text: "Nothing was looked up. This report rests on your own answers only." };
 
 function useLoaded<T>(load: () => Promise<T>, key: string): { found: T | null; problem: string | null } {
@@ -59,6 +63,7 @@ export function RunReport({ id, status }: { id: string; status: Status | null })
   if (!found || found.status !== "done") return <Waiting problem={problem} />;
   let note = null;
   if (found.mode === "rules") note = NO_AI;
+  else if (found.mode === "pasted") note = PASTED;
   else if (found.mode === "fake" && status?.mode !== "fake") note = SCRIPTED;
   return <ReportView report={found} note={note} backHref={here} save={(number) => api.result(id, number)} />;
 }

@@ -52,3 +52,17 @@ describe("the report as plain text", () => {
     expect(text).not.toContain("LOOK IT UP YOURSELF");
   });
 });
+
+describe("a report rebuilt from a pasted reply", () => {
+  const unread = [{ claim: "A blogger says repair events build trust.", quote: "repair events build real trust", url: "https://walled.example.org/post" }];
+  const pasted = reportText({ ...saved.report, mode: "pasted", notes: { ...saved.report.notes, unread } });
+
+  it("lists what could not be checked, with the link and the words to look for", () => {
+    expect(pasted).toContain("NOT CHECKED (the page would not open, so these count as guesses)");
+    expect(pasted).toContain('- A blogger says repair events build trust. Look for "repair events build real trust" at https://walled.example.org/post');
+  });
+
+  it("says nothing about unchecked pages when every page opened", () => {
+    expect(text).not.toContain("NOT CHECKED");
+  });
+});
