@@ -35,6 +35,8 @@ Hard questions first, then one small test before you spend.
 6. **Verdict.** The AI fills a five-line checklist, each line pointing at an answer or a card. Code picks the verdict from the table, so the same checklist always gives the same verdict.
 7. **Test.** One test aimed at the weakest "must be true" line. It costs nothing, because no budget is asked for.
 
+**With no AI set up, a pasted reply stands in for steps 3 and 4.** The app writes a prompt from the idea, the answers and the "must be true" lines. The person pastes it into an AI chat they already use and pastes the reply back. Rule 3 cannot hold here, because that AI typed the links and quotes. So the app opens each page itself, never a private address, and makes a card only when the quote is on the page. A quote that is missing, or a page that will not open, makes a guess. Nothing checks that a quote proves its claim, and the report says so. The checklist, the verdict table and the test are the same code.
+
 | The checklist says | Verdict |
 |---|---|
 | No specific person or group is named. Or nothing supports the problem and something contradicts it. | **Don't spend yet** |

@@ -16,6 +16,10 @@ Each stage ends with a wait for the owner. Do not start the next one without the
    On 29 Dec 2026 the owner also asked for the idea to come first: no budget, hours or skills
    are asked for, the wording fits any idea and not only a business, and a test costs nothing.
    The API still accepts a budget and hours from a caller that sends them.
+   On 29 Dec 2026 the owner asked how to have AI with no AI integration. Built that day: in the
+   no-AI mode a prompt is written for an AI chat the owner already uses, and the pasted reply is
+   treated as untrusted (`backend/ideagrill/bridge.py`, `pages.py`, `ai/pasted.py`). The page
+   reader names itself honestly and never opens a private address. Keep both.
 5. Prove it. The owner said go on 29 Dec 2026. The part that costs nothing ran that day on the
    no-AI rules and the scripted AI: cases in `backend/ideagrill/proof/cases.py`, expected
    results written before the run and results after it in `docs/PROOF.md`. Do not edit the

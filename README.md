@@ -19,6 +19,13 @@ Version 1 is built and runs on your own computer.
   verdict rests on your answers only, and the report says so. It still ends with one small test,
   and it gives you five web searches to run yourself. The rules match words. They do not
   understand your idea.
+- **With no key you can still bring an AI's findings in by hand.** Under the verdict the app
+  writes a prompt for an AI chat you already use, one that can search the web. You paste the
+  prompt there and paste the reply back. The app opens each page the reply names and keeps a
+  quote only when it finds those words on the page. Everything else is listed as a guess. The
+  app calls no AI and spends nothing. It checks that a quote is on its page. It cannot check that
+  the quote proves its claim, and a page that refuses the app is listed as not checked. This has
+  been tried once, with a reply written by hand: no real AI chat's reply has been through it yet.
 - **The AI part** (web research, evidence cards, a verdict from that evidence) has only ever run
   with saved examples and a scripted stand-in. No real AI call has been made yet, so nothing here
   shows how good the real answers are.
@@ -49,11 +56,12 @@ cd ../backend
 
 Then open <http://127.0.0.1:8787>. The app answers only on this computer.
 
-## Four ways it runs
+## Five ways it runs
 
 | Mode | How | What it does |
 |---|---|---|
 | No AI | No key set. This is the default. | Fixed questions, rule-based pushes and comments, a rule-written test, five searches to run yourself. Nothing leaves your computer. No cost. |
+| No AI, with a pasted reply | In the no-AI mode, use the block under the verdict. | You carry a prompt to an AI chat you already use and paste its reply back. The app opens the pages the reply names, from your computer, and keeps only the quotes it finds there. No key. No cost. |
 | Live | Copy `.env.example` to `.env` and put your Anthropic API key in it | Real questions and real web searches. This costs money. The limits are in `.env`. |
 | Examples only | Start with `IDEAGRILL_AI=demo` | Opens three saved example reports. Nothing can be started. |
 | Scripted | Start with `IDEAGRILL_AI=fake` | Runs the whole flow on your own idea with scripted answers. Nothing is researched. For trying the app and for tests. |
