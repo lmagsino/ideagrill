@@ -36,4 +36,18 @@ describe("the report as plain text", () => {
     expect(text).toContain("WHAT THIS REPORT DOES NOT KNOW");
     for (const unknown of saved.report.unknowns) expect(text).toContain(unknown);
   });
+
+  it("lists the searches to run yourself when nothing was looked up", () => {
+    const lookups = [
+      { angle: "rivals", label: "Who already does this", query: "idea tester alternatives", url: "https://duckduckgo.com/?q=idea+tester+alternatives" },
+      { angle: "against", label: "Why it might fail", query: "idea tester failed", url: "https://duckduckgo.com/?q=idea+tester+failed" },
+    ];
+    const bare = { ...saved.report, field: null, guesses: [], cards: { for: [], against: [], other: [], more: 0 }, notes: { ...saved.report.notes, lookups } };
+    const plain = reportText(bare);
+    expect(plain).toContain("LOOK IT UP YOURSELF (nothing was looked up for this report)");
+    expect(plain).toContain("- Who already does this: https://duckduckgo.com/?q=idea+tester+alternatives");
+    expect(plain).toContain("- Why it might fail: https://duckduckgo.com/?q=idea+tester+failed");
+    expect(plain).not.toContain("EVIDENCE FOR");
+    expect(text).not.toContain("LOOK IT UP YOURSELF");
+  });
 });

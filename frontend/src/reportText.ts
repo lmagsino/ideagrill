@@ -42,6 +42,12 @@ export function reportText(report: Report): string {
   }
   add("");
 
+  const lookups = report.notes.lookups ?? [];
+  if (lookups.length) {
+    add("LOOK IT UP YOURSELF (nothing was looked up for this report)", ...lookups.map((lookup) => `- ${lookup.label}: ${lookup.url}`), "");
+    return out.join("\n").trim() + "\n";
+  }
+
   if (report.field && (report.field.options.length || report.field.findings.length)) {
     add("THE FIELD");
     for (const option of report.field.options) {
