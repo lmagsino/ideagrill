@@ -2,10 +2,11 @@
 
 Hard questions first, then one small test before you spend.
 
-Idea Grill is a web app for one person with an idea or a project, little money and no team.
-It looks and works like a chat. You type the idea. It asks up to five hard questions, looks on the
-web for evidence on both sides, and ends with one cheap real-world test: what to do, the most to
-spend, a date, and a number that means stop or continue.
+Idea Grill is a web app for one person with an idea: something to make, start, write or change.
+It does not have to be a business. It looks and works like a chat. You type the idea and nothing
+else: no budget, no form. It asks up to five hard questions, looks on the web for evidence on
+both sides, and ends with one small real-world test that costs nothing: what to do, a date, and a
+number that means stop or continue.
 
 It never gives a score and it never predicts success.
 

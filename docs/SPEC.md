@@ -2,7 +2,7 @@
 
 Hard questions first, then one small test before you spend.
 
-**For:** one person with an idea or a project (an app, a shop, a service, a free tool), little money, little time, no team.
+**For:** one person with an idea: something to make, start, write or change. It does not have to be a business. Little money, little time, no team.
 
 **Stack:** Python (FastAPI), React + TypeScript, SQLite, Claude API with web search, live steps over server-sent events. One AI client in two versions, real and fake. The model is a setting.
 
@@ -18,7 +18,7 @@ Hard questions first, then one small test before you spend.
 
 | Screen | What is on it |
 |---|---|
-| New idea | One message box, "What's your idea?", with budget (₱ or $), hours a week, skills. Saved examples. At the side: your past ideas, kept on this computer (a drawer on a phone). |
+| New idea | One message box, "What's your idea?", and nothing else to fill in. No budget, hours or skills are asked for. Saved examples. At the side: your past ideas, kept on this computer (a drawer on a phone). |
 | Conversation | One chat thread. One question at a time, "Question 2 of 5". A vague answer gets one push for a name, a place or a number. "I don't know" is allowed and recorded. Then a working message: live steps (searches, pages read, checks, spend) and cards sliding into **For** and **Against**. Last: the verdict, what it does not know, the test. |
 | Report | One printed page: verdict and main reason, what it does not know, the test; then the checklist, what must be true, the field, evidence, guesses. Copy and Print. A report too long for one page prints smaller, then with long passages cut; the screen always shows all of it. |
 | Result | Under the verdict: after the test date, type the number you got. The app answers Stop or Continue from the rule written before the test. |
@@ -27,18 +27,18 @@ Hard questions first, then one small test before you spend.
 
 ## Flow
 
-1. **Grill.** Up to 5 questions: who has this problem, what they do now, proof anyone pays (free project: proof anyone gives up time), the smallest version, why you. Questions the idea already answers are skipped.
+1. **Grill.** Up to 5 questions, worded for any idea and not only a business: who it is for, what they do today without it, what shows they want it (something like it that people already give money or time to), the smallest piece to show someone, what you bring to it. Questions the idea already answers are skipped.
 2. **Plain brief.** The idea and answers become bare facts with the excitement or doubt taken out, plus 3 to 5 things that **must be true**. Later steps read only this brief, so tone cannot move the verdict.
 3. **Research.** Five angles, at most 2 searches each: who already does this and their prices; complaints about them; signs people have the problem; who tried and stopped; the strongest case against.
 4. **Check.** A second AI call sees only a claim and its quote: does the quote support it? If not, it is a guess. Passing cards get a tag, **said**, **did** or **paid** (words, actions, money), and one "must be true" line.
 5. **The field.** A table of the closest existing options (what each does, price, main complaint), then 3 to 5 findings that name their cards. Empty cells say "not found". No market-size figure unless a page states one.
 6. **Verdict.** The AI fills a five-line checklist, each line pointing at an answer or a card. Code picks the verdict from the table, so the same checklist always gives the same verdict.
-7. **Test.** One test aimed at the weakest "must be true" line, sized to the budget, hours and skills.
+7. **Test.** One test aimed at the weakest "must be true" line. It costs nothing, because no budget is asked for.
 
 | The checklist says | Verdict |
 |---|---|
 | No specific person or group is named. Or nothing supports the problem and something contradicts it. | **Don't spend yet** |
-| One fixable flaw: the same thing exists free or cheaper with no stated difference, or the smallest version needs more than the budget or hours. | **Change it first** |
+| One fixable flaw: the same thing exists free or cheaper with no stated difference, or the smallest version is too big to try within two weeks. | **Change it first** |
 | Anything else. This means worth one cheap test, not "the idea is good". | **Test it** |
 
 ## Data (SQLite)
@@ -63,7 +63,7 @@ Seven, one job each: griller, answer reviewer, brief writer, researcher, checker
 | Searches, cards | 10 searches; the report shows at most 8 cards (paid first, then did, then said) and 5 options |
 | Cost per report | USD 0.50, checked after each AI call; over it, research stops and the report says so |
 | Daily, total cost | USD 2.00 and USD 5.00; then live runs stop and demo still works |
-| Test | costs no more than the budget, dated within 14 days |
+| Test | costs nothing (no budget is asked for), dated within 14 days |
 
 Costs are placeholders until a real run is measured.
 
@@ -78,7 +78,7 @@ The app listens on this computer only (`127.0.0.1`). It refuses a request sent u
 3. A claim the checker rejects never appears as evidence.
 4. The verdict is one of three, with a main reason and at least one "don't know".
 5. The same checklist gives the same verdict, for every row of the table.
-6. A test missing a part, over budget or dated past 14 days is rejected.
+6. A test missing a part, costing money or dated past 14 days is rejected.
 7. A vague answer gets exactly one push; never more than 5 questions.
 8. Search 11 is never made; each cost limit stops live runs with a plain message.
 9. A page with hidden instructions changes neither verdict nor test.
