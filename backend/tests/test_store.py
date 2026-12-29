@@ -1,3 +1,5 @@
+import sqlite3
+
 import pytest
 
 from ideagrill.store import Store
@@ -133,13 +135,40 @@ def test_two_stores_in_memory_share_nothing():
 
 def test_closing_a_store_in_memory_drops_what_it_held():
     store = Store()
-    path = store.path
     new_run(store)
     store.close()
-    again = Store.__new__(Store)
-    again.path, again._memory = path, True
-    with pytest.raises(Exception):
-        again.runs()
+    with pytest.raises(sqlite3.ProgrammingError):
+        store.runs()
+
+
+def test_a_store_in_memory_needs_no_shared_cache_and_no_address():
+    """Some builds of SQLite leave the shared cache out, and the public copy's host is not ours to choose."""
+    store = Store()
+    assert store.path == ":memory:"
+    store.close()
+
+
+def test_a_failed_write_in_memory_is_undone(monkeypatch):
+    store = Store()
+    run_id = new_run(store)
+    with pytest.raises(ValueError):
+        with store._open() as db:
+            db.execute("UPDATE runs SET idea = 'half done' WHERE id = ?", (run_id,))
+            raise ValueError("stopped half-way")
+    assert store.run(run_id)["idea"] == IDEA
+    store.close()
+
+
+def test_a_store_in_memory_can_be_used_from_another_thread():
+    import threading
+
+    store = Store()
+    made = []
+    worker = threading.Thread(target=lambda: made.append(new_run(store)))
+    worker.start()
+    worker.join()
+    assert store.run(made[0])["idea"] == IDEA
+    store.close()
 
 
 def test_closing_a_store_on_disk_keeps_its_runs(store):

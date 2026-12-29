@@ -3,6 +3,7 @@
 import json
 import secrets
 import sqlite3
+import threading
 from contextlib import contextmanager
 from pathlib import Path
 
@@ -50,9 +51,11 @@ class Store:
         """With no path the store lives in memory and is gone on close(): the public copy keeps nothing."""
         self._memory = path is None
         if self._memory:
-            self.path = f"file:ideagrill-{secrets.token_hex(8)}?mode=memory&cache=shared"
-            # A shared database in memory is dropped when its last connection closes, so one is held open.
-            self._held = sqlite3.connect(self.path, uri=True, check_same_thread=False)
+            self.path = ":memory:"
+            # A database in memory belongs to its connection, so this one is kept open and every call shares it.
+            self._held = sqlite3.connect(self.path, check_same_thread=False)
+            self._held.row_factory = sqlite3.Row
+            self._turn = threading.RLock()
         else:
             self.path = str(path)
             Path(self.path).parent.mkdir(parents=True, exist_ok=True)
@@ -63,10 +66,19 @@ class Store:
         if self._memory:
             self._held.close()
 
-    # One short-lived connection per call: the research thread and the web requests share the file, not a connection.
+    # On disk, one short-lived connection per call: the research thread and the web requests share the file, not a connection.
     @contextmanager
     def _open(self):
-        db = sqlite3.connect(self.path, timeout=10, uri=self._memory)
+        if self._memory:
+            with self._turn:
+                try:
+                    yield self._held
+                    self._held.commit()
+                except BaseException:
+                    self._held.rollback()
+                    raise
+            return
+        db = sqlite3.connect(self.path, timeout=10)
         db.row_factory = sqlite3.Row
         db.execute("PRAGMA journal_mode=WAL")
         try:
