@@ -11,7 +11,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field, field_validator
 
-from . import grill, report, research, smalltest
+from . import demo, grill, report, research, smalltest
 from .ai.base import Profile
 from .config import ROOT, Settings, load
 from .ctx import Ctx
@@ -30,6 +30,9 @@ _FIELD_HELP = {
     "number": "Check the number: it must be a whole number, zero or more.",
 }
 _STREAM_POLL = 0.25
+# Seconds to wait before showing each kind of step when a saved example is replayed.
+_REPLAY_PAUSE = {"search": 0.6, "read": 0.3, "card": 0.7, "guess": 0.4}
+_REPLAY_DEFAULT_PAUSE = 0.45
 # A live research call with web search can take minutes; past this with no new step the run is treated as stalled.
 _STREAM_IDLE_LIMIT = 300
 
@@ -75,6 +78,9 @@ def _in_thread(job) -> None:
 
 def _choose_ai(settings: Settings):
     if settings.ai == "fake":
+        sources = demo.read_sources()
+        if sources:
+            return demo.scripted_ai(sources[0], react_to_answers=True), "fake"
         from .ai.fake import FakeAI
         return FakeAI(), "fake"
     if settings.live:
@@ -90,6 +96,7 @@ def create_app(settings: Settings | None = None, ai=None, mode: str | None = Non
         ai, mode = _choose_ai(settings)
     store = Store(settings.db_path)
     ctx = Ctx(store=store, ai=ai, settings=settings, mode=mode, now=now)
+    examples = demo.load(examples_dir or demo.EXAMPLES)
 
     app = FastAPI(title="Idea Grill", docs_url=None, redoc_url=None, openapi_url=None)
     app.state.store = store
@@ -209,5 +216,44 @@ def create_app(settings: Settings | None = None, ai=None, mode: str | None = Non
     @app.get("/api/runs")
     def past():
         return [{k: run[k] for k in ("id", "created_at", "mode", "status", "idea", "verdict", "result_outcome")} for run in store.runs()]
+
+    def example_or_404(slug: str) -> dict:
+        if slug not in examples:
+            raise HTTPException(404, "That example does not exist.")
+        return examples[slug]
+
+    @app.get("/api/examples")
+    def list_examples():
+        return [demo.summary(example) for example in examples.values()]
+
+    @app.get("/api/examples/{slug}")
+    def read_example(slug: str):
+        example = example_or_404(slug)
+        return {key: example[key] for key in ("slug", "title", "built", "note", "report")}
+
+    @app.get("/api/examples/{slug}/stream")
+    def replay_example(slug: str, fast: bool = False):
+        steps = demo.research_steps(example_or_404(slug))
+
+        def events():
+            searches = 0
+            for step in steps:
+                if not fast:
+                    time.sleep(_REPLAY_PAUSE.get(step["kind"], _REPLAY_DEFAULT_PAUSE))
+                searches += step["searches"]
+                yield _sse("step", {"n": step["n"], "kind": step["kind"], "label": step["label"], "data": step["data"],
+                                    "totals": {"searches": searches, "cost": 0.0}}, step["n"])
+            yield _sse("end", {"status": "done"})
+
+        return StreamingResponse(events(), media_type="text/event-stream",
+                                 headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+    @app.post("/api/examples/{slug}/result")
+    def example_result(slug: str, body: Result):
+        test = example_or_404(slug)["report"]["test"]
+        if test.get("out_of") and body.number > test["out_of"]:
+            raise HTTPException(422, f"The test counts out of {test['out_of']}, so the number can be at most {test['out_of']}.")
+        # Nothing is saved: an example belongs to everyone who opens it.
+        return {"number": body.number, "outcome": smalltest.outcome(stop_below=test["stop_below"], number=body.number)}
 
     return app

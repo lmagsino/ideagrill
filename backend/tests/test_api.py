@@ -6,6 +6,7 @@ from shared import IDEA, NOW
 
 from ideagrill.ai.fake import FakeAI
 from ideagrill.config import Settings
+from ideagrill.demo import EXAMPLES
 from ideagrill.main import create_app
 from ideagrill.verdict import VERDICTS
 
@@ -21,11 +22,16 @@ class NeverCalled:
         raise AssertionError(f"the AI was called: {name}")
 
 
-def client_for(tmp_path, mode="fake", ai=None, **settings):
+def client_for(tmp_path, mode="fake", ai=None, examples_dir=None, **settings):
     settings = Settings(db_path=str(tmp_path / "runs.db"), **settings)
     app = create_app(settings=settings, ai=ai if ai is not None else FakeAI(), mode=mode, now=lambda: NOW,
-                     spawn=lambda job: job(), examples_dir=tmp_path / "no-examples")
+                     spawn=lambda job: job(), examples_dir=examples_dir or tmp_path / "no-examples")
     return TestClient(app)
+
+
+def demo_client(tmp_path):
+    """No key: only the saved examples, and any AI call fails the test."""
+    return client_for(tmp_path, mode="demo", ai=NeverCalled(), examples_dir=EXAMPLES)
 
 
 def grill_to_the_end(client):
@@ -178,3 +184,39 @@ def test_scripted_runs_are_never_stopped_by_money_limits(tmp_path):
     run_id = grill_to_the_end(client)
     client.app.state.store.add_step(run_id, "search", "pretend spend", cost=99.0)
     assert client.post("/api/runs", json=NEW_RUN).status_code == 200
+
+
+def test_with_no_key_the_saved_examples_open_without_any_ai_call(tmp_path):
+    client = demo_client(tmp_path)
+    listed = client.get("/api/examples").json()
+    assert [example["slug"] for example in listed] == ["idea-tester", "clinic-reminders", "ai-productivity-app"]
+    assert {example["verdict"] for example in listed} == set(VERDICTS)
+    for example in listed:
+        opened = client.get(f"/api/examples/{example['slug']}").json()
+        assert opened["report"]["verdict"] == example["verdict"]
+        assert "Built by hand" in opened["note"]
+
+
+def test_an_example_replays_its_research_steps(tmp_path):
+    client = demo_client(tmp_path)
+    events = read_stream(client, "/api/examples/clinic-reminders/stream?fast=1")
+    steps = [data for name, data in events if name == "step"]
+    assert steps[0]["kind"] == "brief" and steps[-1]["kind"] == "done"
+    assert [step["kind"] for step in steps].count("card") == 8
+    assert steps[-1]["totals"] == {"searches": 6, "cost": 0.0}
+    assert events[-1] == ("end", {"status": "done"})
+
+
+def test_an_example_answers_stop_or_continue_and_saves_nothing(tmp_path):
+    client = demo_client(tmp_path)
+    assert client.post("/api/examples/idea-tester/result", json={"number": 2}).json() == {"number": 2, "outcome": "Stop"}
+    assert client.post("/api/examples/idea-tester/result", json={"number": 4}).json() == {"number": 4, "outcome": "Continue"}
+    assert client.post("/api/examples/idea-tester/result", json={"number": 11}).status_code == 422
+    assert client.get("/api/examples/idea-tester").json()["report"]["result"] == {"number": None, "outcome": None}
+    assert client.get("/api/runs").json() == []
+
+
+def test_an_unknown_example_is_not_found(tmp_path):
+    client = demo_client(tmp_path)
+    assert client.get("/api/examples/nope").status_code == 404
+    assert client.get("/api/examples/nope/stream").status_code == 404
