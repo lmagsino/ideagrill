@@ -17,6 +17,7 @@ from .config import ROOT, Settings, load
 from .ctx import Ctx
 from .money import Meter
 from .store import Store
+from .web import WEB, Guard, add_page
 
 CURRENCIES = ("PHP", "USD", "EUR", "GBP", "AUD", "CAD", "SGD", "INR")
 NO_KEY = "No API key is set, so only the saved examples work. Put your key in .env to grill your own idea."
@@ -91,7 +92,7 @@ def _choose_ai(settings: Settings):
 
 
 def create_app(settings: Settings | None = None, ai=None, mode: str | None = None, now=datetime.now,
-               spawn=_in_thread, examples_dir: Path | None = None) -> FastAPI:
+               spawn=_in_thread, examples_dir: Path | None = None, web_dir: Path | None = None) -> FastAPI:
     settings = settings or load()
     if mode is None:
         ai, mode = _choose_ai(settings)
@@ -100,6 +101,7 @@ def create_app(settings: Settings | None = None, ai=None, mode: str | None = Non
     examples = demo.load(examples_dir or demo.EXAMPLES)
 
     app = FastAPI(title="Idea Grill", docs_url=None, redoc_url=None, openapi_url=None)
+    app.add_middleware(Guard)
     app.state.store = store
 
     @app.exception_handler(RequestValidationError)
@@ -278,4 +280,5 @@ def create_app(settings: Settings | None = None, ai=None, mode: str | None = Non
         # Nothing is saved: an example belongs to everyone who opens it.
         return {"number": body.number, "outcome": smalltest.outcome(stop_below=test["stop_below"], number=body.number)}
 
+    add_page(app, web_dir or WEB)
     return app
