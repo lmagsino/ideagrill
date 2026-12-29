@@ -319,7 +319,11 @@ def _run(ctx: Ctx, run_id: str) -> None:
         found = smalltest.problems(plan, budget=profile.budget, currency=profile.currency, today=today, window_days=settings.window_days)
         if isinstance(plan, dict) and not found:
             for part in ("do", "measure"):
-                if scores_or_predicts(plan[part]) or gives_instructions(plan[part]):
+                written = " ".join(plan[part].split())
+                if brief["person"]:
+                    # A test quotes who it is for. "grade 7 students" there is the person's wording, not a score.
+                    written = written.replace(brief["person"], " ")
+                if scores_or_predicts(written) or gives_instructions(written):
                     found.append(f"{part} must not score, predict or give instructions")
         return found
 

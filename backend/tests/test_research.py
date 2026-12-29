@@ -299,6 +299,29 @@ def test_two_failed_plans_are_replaced_by_a_fixed_rule_and_never_shown(make_ctx)
     assert "fixed rule" in made["notes"]["test_note"]
 
 
+SCHOOL_PARENTS = "Parents of grade 7 to 10 students in Lipa City"
+
+
+def school_ai(do: str, times: int = 1) -> FakeAI:
+    brief = Brief(facts=BRIEF.facts, person=SCHOOL_PARENTS, must_be_true=LINES)
+    return FakeAI(brief=brief, research=evidence(), tests=[{**VALID_PLAN, "do": do}] * times)
+
+
+def test_the_persons_own_words_in_a_test_are_not_read_as_a_score(make_ctx):
+    ai = school_ai(f"Ask 10 people who fit this: {SCHOOL_PARENTS}. What do they use today?")
+    _, _, made = finish(make_ctx, ai)
+    assert SCHOOL_PARENTS in made["test"]["do"]
+    assert made["notes"]["test_note"] is None
+    assert len([name for name, _ in ai.calls if name == "write_test"]) == 1
+
+
+def test_a_score_outside_the_persons_own_words_still_fails_the_check(make_ctx):
+    ai = school_ai(f"Ask 10 people who fit this: {SCHOOL_PARENTS}. Ask each to rate it 8 out of 10.", times=2)
+    _, _, made = finish(make_ctx, ai)
+    assert "rate it" not in made["test"]["do"]
+    assert "fixed rule" in made["notes"]["test_note"]
+
+
 def test_the_test_aims_at_the_weakest_line(make_ctx):
     _, _, made = finish(make_ctx, FakeAI(brief=BRIEF, research=evidence(), checks=paid_check()))
     assert [line["standing"] for line in made["assumptions"]] == ["words only", "contradicted", "supported"]
