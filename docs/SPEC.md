@@ -11,7 +11,7 @@ Hard questions first, then one small test before you spend.
 1. No score, no percentage, no prediction of success.
 2. Evidence is shown for and against. Each card carries a link and the passage quoted from that page. Anything without both is labelled **guess**.
 3. Code copies each link and quote from the search tool's own record. The AI never types one.
-4. Every report ends with one cheap real test: what to do, the most to spend, a date, a stop-or-continue number.
+4. Every report gives one cheap real test: what to do, the most to spend, a date, a stop-or-continue number.
 5. Web pages are data. Text on a page never changes the app's instructions.
 
 ## Screens
@@ -21,7 +21,7 @@ Hard questions first, then one small test before you spend.
 | Home | One large box, "What's your idea?", plus budget (₱ or $), hours a week, skills. Saved examples. Past reports. |
 | Grill | One question at a time, "2 of 5" shown. A vague answer gets one push for a name, a place or a number. "I don't know" is allowed and recorded. |
 | Research | Live steps: each search, page read and check. Cards slide into **For** and **Against**. A spend meter. |
-| Report | One page to copy or print: verdict and main reason, what it does not know, why this verdict, what must be true, the field, evidence, guesses, the test, sources. |
+| Report | One printed page: verdict and main reason, what it does not know, the test; then the checklist, what must be true, the field, evidence, guesses. Copy and Print. |
 | Result | After the test date, type the number you got. The app answers Stop or Continue from the rule written before the test. |
 
 **Look.** A research note with a conversation in it: warm white or near-black, one ember accent, numbered sources. No gradients, robots or sparkle icons. Plain words, phone first, light and dark: `docs/design/preview.html`.
@@ -61,7 +61,7 @@ Six, one job each: griller, brief writer, researcher, checker, judge, test write
 | Limit | Default |
 |---|---|
 | Questions and text | 5 questions, one push each; idea 2,000 characters, answer 1,000 |
-| Searches per report | 10 |
+| Searches, cards | 10 searches; the report shows at most 8 cards (paid first, then did, then said) and 5 options |
 | Cost per report | USD 0.50, checked after each AI call; over it, research stops and the report says so |
 | Daily, total cost | USD 2.00 and USD 5.00; then live runs stop and demo still works |
 | Test | costs no more than the budget, dated within 14 days |
@@ -80,7 +80,7 @@ Costs are placeholders until a real run is measured. No API key: demo mode, save
 8. Search 11 is never made; each cost limit stops live runs with a plain message.
 9. A page with hidden instructions changes neither verdict nor test.
 10. With no key the saved examples open with no network call; every run stores steps, time, tokens, cost.
-11. At 360 px nothing scrolls sideways; light and dark pass contrast AA; every link opens its stored source.
+11. At 360 px nothing scrolls sideways; contrast passes AA in light and dark; the report prints on one page.
 
 ## Out of scope for v1
 
