@@ -16,7 +16,8 @@ MAX_HOPS = 4
 TIMEOUT = 15.0
 MIN_QUOTE = 12
 _REDIRECT = (301, 302, 303, 307, 308)
-_BROWSER = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36"
+# Says what it is. A site that refuses a program is left alone: its quote is then reported as not checked.
+_AGENT = "IdeaGrill/0.1 (a personal tool that opens a page once to check a quote)"
 _SAME = (("’", "'"), ("‘", "'"), ("“", '"'), ("”", '"'), ("–", "-"), ("—", "-"), ("\u00a0", " "))
 
 
@@ -69,7 +70,7 @@ def find(page_text: str, quote: str) -> str:
 def read(url: str, client: httpx.Client | None = None, resolve=socket.getaddrinfo) -> str | None:
     """The page as plain text, or None when it would not open as text. Redirects are followed by hand, each one checked."""
     own = client is None
-    client = client or httpx.Client(timeout=TIMEOUT, headers={"User-Agent": _BROWSER, "Accept": "text/html,*/*;q=0.5"})
+    client = client or httpx.Client(timeout=TIMEOUT, headers={"User-Agent": _AGENT, "Accept": "text/html,*/*;q=0.5"})
     try:
         for _hop in range(MAX_HOPS):
             if not is_public(url, resolve):

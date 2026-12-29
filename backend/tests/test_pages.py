@@ -119,3 +119,7 @@ def test_a_huge_page_is_cut_not_loaded_whole():
     big = "<p>start here.</p>" + "x" * (pages.MAX_BYTES * 2)
     got = pages.read("https://good.example/a", client(lambda request: html(big)), resolve)
     assert got.startswith("start here.") and len(got) <= pages.MAX_BYTES
+
+
+def test_the_reader_says_what_it_is_and_does_not_pose_as_a_browser():
+    assert "IdeaGrill" in pages._AGENT and "Mozilla" not in pages._AGENT
