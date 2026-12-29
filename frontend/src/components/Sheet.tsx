@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { brief, daysBetween, fullDate, money, numbers, safeUrl, shortDay, sourceLabel, standing, stopRule } from "../format";
+import { brief, daysBetween, fullDate, numbers, safeUrl, shortDay, sourceLabel, spendLimit, standing, stopRule } from "../format";
 import type { Card, Cell, Report } from "../types";
 
 type ByNumber = Map<number, Card>;
@@ -96,6 +96,7 @@ export function TestBox({ report, cut = (text) => text }: { report: Report; cut?
   const test = report.test;
   if (!test) return null;
   const rule = stopRule({ ...test, measure: cut(test.measure, PAPER.measure) });
+  const limit = spendLimit(test.max_cost, test.currency, report.profile.budget);
   return (
     <div className="test">
       <div className="test-head">
@@ -110,8 +111,8 @@ export function TestBox({ report, cut = (text) => text }: { report: Report; cut?
         <div className="test-grid">
           <div>
             <span className="label">Spend at most</span>
-            <span className="big">{money(test.max_cost, test.currency)}</span>
-            <span className="small">of your {money(report.profile.budget, report.profile.currency)}</span>
+            <span className="big">{limit.big}</span>
+            <span className="small">{limit.small}</span>
           </div>
           <div>
             <span className="label">By</span>

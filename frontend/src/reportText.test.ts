@@ -11,7 +11,8 @@ describe("the report as plain text", () => {
     expect(text).toContain("VERDICT: Change it first.");
     expect(text).toContain(saved.report.reason as string);
     expect(text.indexOf("THE ONE TEST")).toBeLessThan(text.indexOf("WHY THIS VERDICT"));
-    expect(text).toContain("Spend at most: ₱0 of your ₱5,000");
+    expect(text).toContain("Spend at most: nothing (it costs only your time)");
+    expect(text).not.toContain("of your");
     expect(text).toContain("By: Tue 12 Jan 2027");
     expect(text).toContain("Stop if: fewer than 3 of the 10 ask to run their own idea. Continue at 3 or more.");
   });

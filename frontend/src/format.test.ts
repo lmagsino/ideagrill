@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { brief, daysBetween, fullDate, money, numbers, safeUrl, shortDay, sourceLabel, standing, stopRule, usd } from "./format";
+import { brief, daysBetween, fullDate, money, numbers, safeUrl, shortDay, sourceLabel, spendLimit, standing, stopRule, usd } from "./format";
 
 describe("money", () => {
   it("writes pesos and dollars with their sign and other currencies with their code", () => {
@@ -80,5 +80,17 @@ describe("the stop rule after a cut", () => {
   it("does not put a full stop after the mark of a cut", () => {
     const rule = stopRule({ measure: "say they would pay for…", stop_below: 3, out_of: 10 });
     expect(rule.small).toBe("of the 10 say they would pay for… Continue at 3 or more.");
+  });
+});
+
+describe("what the test may cost", () => {
+  it("says a free test costs nothing, with no currency and no budget", () => {
+    expect(spendLimit(0, "PHP", 0)).toEqual({ big: "Nothing", small: "it costs only your time" });
+    expect(spendLimit(0, "PHP", 5000)).toEqual({ big: "Nothing", small: "it costs only your time" });
+  });
+
+  it("names the budget only when one was given", () => {
+    expect(spendLimit(500, "PHP", 8000)).toEqual({ big: "₱500", small: "of your ₱8,000" });
+    expect(spendLimit(500, "PHP", 0)).toEqual({ big: "₱500", small: "and no more" });
   });
 });

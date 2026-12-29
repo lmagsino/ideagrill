@@ -1,4 +1,4 @@
-import { fullDate, money, numbers, shortDay, standing, stopRule } from "./format";
+import { fullDate, numbers, shortDay, spendLimit, standing, stopRule } from "./format";
 import type { Card, Cell, Report } from "./types";
 
 function cell(value: Cell): string {
@@ -24,7 +24,8 @@ export function reportText(report: Report): string {
     const rule = stopRule(test);
     add(`THE ONE TEST (aims at line ${test.aims_at}: ${test.aims_at_text})`);
     add(`Do this: ${test.do}`);
-    add(`Spend at most: ${money(test.max_cost, test.currency)} of your ${money(report.profile.budget, report.profile.currency)}`);
+    const limit = spendLimit(test.max_cost, test.currency, report.profile.budget);
+    add(test.max_cost > 0 ? `Spend at most: ${limit.big} ${limit.small}` : `Spend at most: nothing (${limit.small})`);
     add(`By: ${shortDay(test.by)} ${test.by.slice(0, 4)}`);
     add(`Stop if: ${rule.big} ${rule.small}`);
     if (report.notes.test_note) add(report.notes.test_note);
