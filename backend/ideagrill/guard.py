@@ -5,7 +5,9 @@ import re
 _SCORE_OR_PREDICTION = [
     r"\b\d{1,3}\s*/\s*(?:10|100)\b",
     r"\b\d{1,3}\s+out of\s+(?:10|100)\b",
-    r"\b(?:score|rating|grade)\s*(?:of|is|:)?\s*\d",
+    r"\b(?:score|rating)\s*(?:of|is|:)?\s*\d",
+    # "grade 7" is a school year far more often than a mark, so a grade needs "of", "is" or a colon.
+    r"\bgrade\s*(?:of|is|:)\s*\d",
     r"\brate\s+(?:it|this|the idea)\b[^.]{0,20}\d",
     r"\b\d{1,3}(?:\.\d+)?\s?%\s*(?:chance|likelihood|probability|likely|odds)\b",
     r"\b(?:chance|chances|likelihood|probability|odds)\s+of\s+(?:success|succeeding|failure|failing|working)\b",

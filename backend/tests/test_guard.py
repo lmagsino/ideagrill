@@ -7,6 +7,8 @@ SCORES_AND_PREDICTIONS = [
     "I would rate it 8 out of 10.",
     "Overall score: 65",
     "A rating of 4 fits here.",
+    "I give it a grade of 7.",
+    "Grade: 8.",
     "There is a 70% chance this works.",
     "The probability of success is high.",
     "Your odds of succeeding are good.",
@@ -24,6 +26,7 @@ PLAIN_STATEMENTS = [
     "Stop if fewer than 3 of the 10 ask to run their own idea.",
     "It charges $39 for a report.",
     "Whether anyone would pay is not known.",
+    "Ask 10 parents of grade 7 to 10 students in Lipa City.",
 ]
 
 
