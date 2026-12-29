@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Idea Grill: look preview</title>
+<script>
+  // ?theme=dark|light wins, then the saved choice, then the system setting. ?still=1 turns motion off.
+  (function () {
+    var p = new URLSearchParams(location.search), saved = null;
+    try { saved = localStorage.getItem('ig-theme'); } catch (e) {}
+    var root = document.documentElement;
+    root.dataset.theme = p.get('theme') || saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    if (!p.get('still')) root.classList.add('motion');
+  })();
+</script>
+<style>
+  :root {
+    --paper: #FAF8F4; --surface: #FFFFFF; --sunk: #F3F0E9;
+    --ink: #17150F; --ink-2: #55504A; --ink-3: #6F695D;
+    --line: #E6E1D6; --line-2: #D3CCBE;
+    --ember: #B5390F; --ember-soft: #F9EDE6;
+    --pine: #1C6654; --pine-soft: #EAF3EF;
+    --shadow: 0 1px 2px rgba(23, 21, 15, .04), 0 10px 28px -14px rgba(23, 21, 15, .14);
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  @media screen {
+  [data-theme="dark"] {
+    --paper: #100F0D; --surface: #181714; --sunk: #141310;
+    --ink: #F1EEE7; --ink-2: #BDB7AB; --ink-3: #958F83;
+    --line: #2A2823; --line-2: #3B382F;
+    --ember: #F0733F; --ember-soft: #26170F;
+    --pine: #6FC2B0; --pine-soft: #13201D;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 14px 34px -16px rgba(0, 0, 0, .7);
+  }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4, p, ul, ol, blockquote, table { margin: 0; padding: 0; }
+  ul, ol { list-style: none; }
+  a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  :focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; border-radius: 4px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  .wrap { max-width: 70rem; margin: 0 auto; padding-inline: 1.25rem; }
+  .narrow { max-width: 46rem; }
+  .label { font: 500 .6875rem/1.4 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); }
+  section { padding: 3.5rem 0 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding-bottom: .75rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+
+  /* Top bar */
+  .bar { display: flex; align-items: center; justify-content: space-between; padding-top: 1.25rem; padding-bottom: 1.25rem; }
+  .brand { display: flex; align-items: center; gap: .5rem; font: 400 1.25rem/1 var(--serif); letter-spacing: -.01em; }
+  .brand svg { width: 1.375rem; height: 1.375rem; color: var(--ember); }
+  .bar-right { display: flex; align-items: center; gap: .75rem; }
+  .btn { font: 500 .875rem/1 var(--sans); padding: .75rem 1rem; border-radius: 8px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); cursor: pointer; white-space: nowrap; }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line-2); padding: .5rem .75rem; font-size: .8125rem; }
+  .btn.ghost:hover { border-color: var(--ink); }
+  .note { background: var(--sunk); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .note p { padding: .625rem 0; font-size: .8125rem; color: var(--ink-2); }
+  .note .label { margin-right: .5rem; color: var(--ember); }
+
+  /* 1. The idea */
+  .hero { padding-top: 4.5rem; }
+  h1 { font: 400 clamp(2.5rem, 8vw, 4rem)/1.04 var(--serif); letter-spacing: -.022em; margin: .75rem 0 1rem; }
+  .lede { font-size: 1.0625rem; color: var(--ink-2); max-width: 34rem; }
+  .prompt { margin-top: 2rem; background: var(--surface); border: 1px solid var(--line-2); border-radius: 14px; box-shadow: var(--shadow); }
+  .prompt-text { padding: 1.25rem 1.25rem 1.5rem; font-size: 1.125rem; line-height: 1.5; min-height: 6.5rem; }
+  .caret { display: inline-block; width: 2px; height: 1.2em; margin-left: 2px; vertical-align: -.2em; background: var(--ember); }
+  .motion .caret { animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .prompt-row { display: flex; align-items: stretch; border-top: 1px solid var(--line); }
+  .field { flex: 1 1 0; padding: .75rem 1.25rem; border-right: 1px solid var(--line); min-width: 0; }
+  .field .val { display: block; margin-top: .125rem; font-size: .9375rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .go { display: flex; align-items: center; padding: .625rem .75rem; }
+  .fine { margin-top: 1rem; font-size: .8125rem; color: var(--ink-3); }
+
+  /* 2. The grill */
+  .q { font: 400 1.375rem/1.35 var(--serif); letter-spacing: -.005em; max-width: 36rem; }
+  .push { padding-left: 1rem; border-left: 2px solid var(--ember); }
+  .push .label { display: block; color: var(--ember); margin-bottom: .25rem; }
+  .a { margin: 1rem 0 1.5rem auto; max-width: 30rem; padding: .875rem 1rem; background: var(--sunk); border: 1px solid var(--line); border-radius: 10px; }
+  .a .label { display: block; margin-bottom: .25rem; }
+  .aside { font-size: .8125rem; color: var(--ink-3); margin: -.5rem 0 2rem; }
+  .q-count { margin: 2rem 0 .75rem; }
+
+  /* 3. Looking it up */
+  .research { display: grid; grid-template-columns: 17.5rem minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+  .rail { position: sticky; top: 1rem; }
+  .meter { display: grid; gap: .75rem; padding-bottom: 1.25rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
+  .meter-row { display: flex; justify-content: space-between; font: 500 .75rem/1.4 var(--mono); color: var(--ink-2); }
+  .track { height: 3px; margin-top: .375rem; background: var(--line); border-radius: 2px; overflow: hidden; }
+  .track i { display: block; height: 100%; background: var(--ink); }
+  .steps summary { cursor: pointer; margin-bottom: .75rem; }
+  .steps li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: .5rem; padding: .3125rem 0; font-size: .8125rem; color: var(--ink-2); }
+  .steps .k { font: 500 .6875rem/1.7 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+  .steps .search { color: var(--ink); }
+  .steps .search .k, .steps .check .k { color: var(--ember); }
+  .steps .none { font-style: italic; }
+  .board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+  .col-head { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: .5rem; margin-bottom: 1rem; border-bottom: 2px solid var(--side); }
+  .col-head h3 { font: 400 1.5rem/1.2 var(--serif); }
+  .for { --side: var(--pine); --soft: var(--pine-soft); }
+  .against { --side: var(--ember); --soft: var(--ember-soft); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.125rem 1.125rem; margin-bottom: 1rem; }
+  .card-top { display: flex; align-items: center; gap: .5rem; margin-bottom: .75rem; }
+  .num { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; border: 1px solid var(--line-2); border-radius: 50%; font: 500 .6875rem/1 var(--mono); color: var(--ink-2); }
+  .tag { font: 600 .625rem/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; padding: .3125rem .4375rem; border-radius: 4px; color: var(--side); background: var(--soft); }
+  .bears { margin-left: auto; }
+  .card h4 { font: 600 1rem/1.4 var(--sans); }
+  .card blockquote { margin: .75rem 0; padding-left: .875rem; border-left: 2px solid var(--side); font: italic 400 1.0625rem/1.5 var(--serif); color: var(--ink-2); }
+  .card-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .75rem; font-size: .8125rem; color: var(--ink-3); }
+  .card-foot a { color: var(--ink); }
+  .legend { margin: 0 0 1.5rem; font-size: .8125rem; color: var(--ink-3); }
+  .legend b { font-weight: 600; color: var(--ink-2); }
+  .guesses { grid-column: 1 / -1; padding: 1rem 1.125rem; border: 1px dashed var(--line-2); border-radius: 10px; }
+  .guesses li { padding-top: .5rem; font-size: .9375rem; color: var(--ink-2); }
+
+  /* 4. The report */
+  .sheet { background: var(--surface); border: 1px solid var(--line-2); border-top: 3px solid var(--ink); border-radius: 4px 4px 12px 12px; box-shadow: var(--shadow); padding: 2rem 2rem 2.25rem; }
+  .idea-line { margin-top: .5rem; font-size: .9375rem; color: var(--ink-2); max-width: 34rem; }
+  .verdict { margin: 2rem 0; padding: 1.5rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .verdict-text { font: 400 clamp(2.25rem, 7vw, 3.25rem)/1.05 var(--serif); letter-spacing: -.02em; margin: .5rem 0 .875rem; }
+  .reason { font-size: 1.0625rem; max-width: 34rem; }
+  .sheet h3 { font: 400 1.375rem/1.3 var(--serif); margin: 2rem 0 .75rem; }
+  .plain li { position: relative; padding: .25rem 0 .25rem 1rem; color: var(--ink-2); }
+  .plain li::before { content: ""; position: absolute; left: 0; top: .875rem; width: .375rem; height: 1px; background: var(--ink-3); }
+  .checks li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr) auto; gap: .75rem; align-items: baseline; padding: .5rem 0; border-bottom: 1px solid var(--line); }
+  .mark { font: 600 1rem/1 var(--mono); }
+  .yes .mark { color: var(--pine); }
+  .no .mark { color: var(--ember); }
+  .no { font-weight: 600; }
+  .ref { font: 500 .6875rem/1.4 var(--mono); letter-spacing: .04em; color: var(--ink-3); text-align: right; font-weight: 500; }
+  table { width: 100%; border-collapse: collapse; font-size: .9375rem; }
+  th { text-align: left; padding: 0 .75rem .5rem 0; border-bottom: 1px solid var(--line-2); }
+  td { padding: .625rem .75rem .625rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td:last-child, th:last-child { padding-right: 0; }
+  sup a { font: 500 .625rem/1 var(--mono); text-decoration: none; color: var(--ink-3); padding: 0 .125rem; }
+  .stand { font: 600 .6875rem/1.6 var(--mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+  .stand.up { color: var(--pine); }
+  .stand.down { color: var(--ember); }
+  .stand.mid, .missing { color: var(--ink-3); }
+  .test { margin-top: 2rem; border: 1px solid var(--ink); border-radius: 10px; overflow: hidden; }
+  .test-head { display: flex; justify-content: space-between; gap: 1rem; padding: .75rem 1.25rem; background: var(--ink); }
+  .test-head .label { color: var(--paper); }
+  .test-do { padding: 1.25rem; font: 400 1.25rem/1.4 var(--serif); border-bottom: 1px solid var(--line); }
+  .test-do .label { display: block; margin-bottom: .375rem; }
+  .test-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .test-grid > div { padding: 1rem 1.25rem 1.25rem; border-right: 1px solid var(--line); }
+  .test-grid > div:last-child { border-right: 0; }
+  .big { display: block; margin-top: .25rem; font: 400 1.75rem/1.15 var(--serif); letter-spacing: -.01em; }
+  .stop .big { color: var(--ember); }
+  .small { display: block; margin-top: .25rem; font-size: .8125rem; color: var(--ink-2); }
+  .findings { margin-top: 1rem; }
+  .ev-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.5rem; }
+  .ev-head { display: block; padding-bottom: .375rem; border-bottom: 2px solid var(--side); color: var(--side); }
+  .ev li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); padding: .5rem 0; border-bottom: 1px solid var(--line); font-size: .875rem; color: var(--ink-2); }
+  .ev .n { font: 500 .6875rem/1.9 var(--mono); color: var(--ink-3); }
+  .ev b { font-weight: 600; color: var(--ink); }
+  .ev q { font-family: var(--serif); font-style: italic; font-size: .9375rem; }
+  .ev a { white-space: nowrap; }
+  .ev .tag { margin-right: .25rem; }
+  .aux { margin-top: .875rem; font-size: .875rem; color: var(--ink-2); }
+  .aux .label { margin-right: .5rem; }
+  .aux a { overflow-wrap: anywhere; }
+  .sheet-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; }
+
+  /* 5. The result */
+  .result { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem; align-items: center; padding: 1.25rem 1.5rem; background: var(--surface); border: 1px solid var(--line-2); border-radius: 12px; }
+  .result .q { font-size: 1.25rem; }
+  .answer { display: flex; align-items: center; gap: .75rem; }
+  .box { display: inline-grid; place-items: center; min-width: 3.25rem; height: 3rem; border: 1px solid var(--ink); border-radius: 8px; font: 400 1.5rem/1 var(--serif); }
+  .outcome { font: 400 1.5rem/1.2 var(--serif); color: var(--pine); }
+  footer { padding: 3.5rem 0 3rem; }
+  footer p { padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: .8125rem; color: var(--ink-3); }
+
+  .motion .reveal { opacity: 0; transform: translateY(10px); transition: opacity .55s ease, transform .55s ease; }
+  .motion .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .motion .reveal { opacity: 1; transform: none; transition: none; }
+    .motion .caret { animation: none; }
+  }
+
+  @media (max-width: 56rem) {
+    .research { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    .rail { position: static; }
+  }
+  @media (max-width: 40rem) {
+    section { padding-top: 2.75rem; }
+    .hero { padding-top: 2.5rem; }
+    .board { grid-template-columns: minmax(0, 1fr); }
+    .ev-grid { grid-template-columns: minmax(0, 1fr); gap: 1.25rem 0; }
+    .prompt-row { flex-wrap: wrap; }
+    .field { flex: 1 1 40%; padding: .625rem 1.25rem; }
+    .field:nth-child(2) { border-right: 0; }
+    .field:nth-child(3) { flex: 1 1 100%; border-right: 0; border-top: 1px solid var(--line); }
+    .go { flex: 1 1 100%; border-top: 1px solid var(--line); padding: .75rem; }
+    .go .btn { width: 100%; }
+    .q { font-size: 1.25rem; }
+    .sheet { padding: 1.5rem 1.125rem 1.75rem; }
+    .checks li { grid-template-columns: 1.5rem minmax(0, 1fr); }
+    .checks .ref { grid-column: 2; text-align: left; }
+    .test-grid { grid-template-columns: minmax(0, 1fr); }
+    .test-grid > div { border-right: 0; border-bottom: 1px solid var(--line); }
+    .test-grid > div:last-child { border-bottom: 0; }
+    .result { grid-template-columns: minmax(0, 1fr); }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    tr { display: block; padding: .75rem 0; border-bottom: 1px solid var(--line); }
+    td { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: .5rem; padding: .1875rem 0; border: 0; }
+    td::before { content: attr(data-label); font: 500 .6875rem/1.9 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+  }
+  @page { margin: 10mm; }
+  @media print {
+    html { font-size: 10.5px; }
+    body { background: #fff; }
+    .bar, .note, .hero, .grill, .looking, .result-wrap, footer, .report .sec-head { display: none; }
+    section { padding-top: 0; }
+    .wrap, .narrow { max-width: none; padding-inline: 0; }
+    .sheet { border: 0; box-shadow: none; padding: 0; }
+    .idea-line, .reason { max-width: none; }
+    .verdict { margin: .625rem 0; padding: .625rem 0; }
+    .verdict-text { font-size: 2.5rem; margin: .25rem 0 .5rem; }
+    .sheet h3 { margin: .875rem 0 .25rem; font-size: 1.25rem; }
+    .plain li { padding-top: .125rem; padding-bottom: .125rem; }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; }
+    .checks li, td { padding-top: .3125rem; padding-bottom: .3125rem; }
+    .test { margin-top: .875rem; break-inside: avoid; }
+    .test-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+    .test-do { padding: .75rem 1rem; font-size: 1.125rem; border-bottom: 0; border-right: 1px solid var(--line); }
+    .test-grid > div { padding: .75rem .875rem; }
+    .big { font-size: 1.375rem; }
+    .ev li { padding: .25rem 0; break-inside: avoid; }
+    .findings { margin-top: .375rem; }
+    .aux { margin-top: .5rem; }
+    .test-head, .tag { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap bar">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4.5 16.5 14.5 4.5"/><path d="M9 19.5 19.5 7"/><path d="M14 21.5 21.5 12.5"/></g></svg>
+    Idea Grill
+  </div>
+  <div class="bar-right">
+    <button class="btn ghost" id="theme" type="button" aria-label="Switch between light and dark">Dark</button>
+  </div>
+</header>
+
+<div class="note"><div class="wrap"><p><span class="label">Look preview</span>A still page, so nothing here runs. The answers and the figures are examples. The quotes and the links are real.</p></div></div>
+
+<main>
+
+<section class="wrap narrow hero">
+  <p class="label">Step 1 · The idea</p>
+  <h1>What's your idea?</h1>
+  <p class="lede">Say it the way you would tell a friend. You get hard questions, both sides from the web, and one small test to run.</p>
+  <div class="prompt">
+    <p class="prompt-text" aria-label="Your idea">A web page that asks hard questions about your idea, checks the web for both sides, and ends with one small test.<span class="caret" aria-hidden="true"></span></p>
+    <div class="prompt-row">
+      <div class="field"><span class="label">Budget</span><span class="val">₱5,000</span></div>
+      <div class="field"><span class="label">Hours a week</span><span class="val">6</span></div>
+      <div class="field"><span class="label">Skills</span><span class="val">coding, writing</span></div>
+      <div class="go"><button class="btn" type="button">Grill it <span aria-hidden="true">→</span></button></div>
+    </div>
+  </div>
+  <p class="fine">No score. No promises. Your idea goes to an AI service and becomes web searches, so leave out secrets.</p>
+</section>
+
+<section class="wrap narrow grill">
+  <div class="sec-head"><h2 class="label">Step 2 · The grill</h2><span class="label">Up to 5 questions</span></div>
+
+  <p class="label q-count">1 of 5 · Who</p>
+  <p class="q reveal">Who has this problem? Name one kind of person.</p>
+  <div class="a reveal"><span class="label">You</span>One person with little money, little time and no team.</div>
+  <div class="push reveal"><span class="label">One push</span><p class="q">That is still millions of people. Give me a job, a place or a number. Who could you message today?</p></div>
+  <div class="a reveal"><span class="label">You</span>Developers with a day job and an idea they have not started.</div>
+  <p class="aside reveal">Specific enough to search for. Next question.</p>
+
+  <p class="label q-count">3 of 5 · Money</p>
+  <p class="q reveal">Has anyone paid for something like this? Give me a product and a price.</p>
+  <div class="a reveal"><span class="label">You</span>DimeADozen sold idea reports for $39.</div>
+  <p class="aside reveal">Noted as your claim. The web check comes next.</p>
+</section>
+
+<section class="looking">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="label">Step 3 · Looking it up</h2><span class="label">7 cards · 2 guesses</span></div>
+    <div class="research">
+
+      <aside class="rail">
+        <div class="meter">
+          <div><div class="meter-row"><span>Searches</span><span>5 of 10</span></div><div class="track"><i style="width:50%"></i></div></div>
+          <div><div class="meter-row"><span>Spend</span><span>US$0.31 of 0.50</span></div><div class="track"><i style="width:62%"></i></div></div>
+        </div>
+        <details class="steps" open>
+          <summary class="label">Every step, in order</summary>
+          <ol>
+            <li class="search"><span class="k">Search</span><span>who already does this, and what they charge</span></li>
+            <li><span class="k">Read</span><span>github.com · garrytan/gstack</span></li>
+            <li><span class="k">Read</span><span>validatorai.com · FAQ</span></li>
+            <li><span class="k">Read</span><span>cnbc.com · 16 Oct 2023</span></li>
+            <li class="search"><span class="k">Search</span><span>complaints about idea tools</span></li>
+            <li><span class="k">Read</span><span>news.ycombinator.com · 12 Aug 2025</span></li>
+            <li class="search"><span class="k">Search</span><span>signs people have this problem</span></li>
+            <li><span class="k">Read</span><span>news.ycombinator.com · 10 Feb 2025</span></li>
+            <li class="search"><span class="k">Search</span><span>who tried this and stopped</span></li>
+            <li class="none"><span class="k">Read</span><span>nothing usable found</span></li>
+            <li class="search"><span class="k">Search</span><span>the strongest case against</span></li>
+            <li><span class="k">Read</span><span>arxiv.org · 7 May 2026</span></li>
+            <li><span class="k">Read</span><span>news.ycombinator.com · 27 Jan 2026</span></li>
+            <li class="check"><span class="k">Check</span><span>7 quotes support their claims. 2 claims had no source and became guesses.</span></li>
+          </ol>
+        </details>
+      </aside>
+
+      <div>
+        <p class="legend"><b>Said</b> is words. <b>Did</b> is an action or a measurement. <b>Paid</b> is money that moved. The line number shows which "must be true" line a card bears on.</p>
+        <div class="board">
+          <div class="for">
+            <div class="col-head"><h3>For</h3><span class="label">3 cards</span></div>
+
+            <article class="card reveal">
+              <div class="card-top"><span class="num">1</span><span class="tag">Paid</span><span class="label bears">Line 5</span></div>
+              <h4>A tool that sells idea reports has taken in real money.</h4>
+              <blockquote>“brought in more than $66,000”</blockquote>
+              <div class="card-foot"><a href="https://www.cnbc.com/2023/10/16/how-inexpensive-ai-side-hustle-dimeadozen-sold-for-thousands.html" target="_blank" rel="noopener noreferrer">cnbc.com ↗</a><span>16 Oct 2023 · quote checked</span></div>
+            </article>
+
+            <article class="card reveal">
+              <div class="card-top"><span class="num">2</span><span class="tag">Said</span><span class="label bears">Line 1</span></div>
+              <h4>A side-project builder reports almost no traction and no income.</h4>
+              <blockquote>“Yet I gained very little traction, and made a big fat 0 dollars.”</blockquote>
+              <div class="card-foot"><a href="https://news.ycombinator.com/item?id=43004507" target="_blank" rel="noopener noreferrer">news.ycombinator.com ↗</a><span>10 Feb 2025 · quote checked</span></div>
+            </article>
+
+            <article class="card reveal">
+              <div class="card-top"><span class="num">3</span><span class="tag">Said</span><span class="label bears">Line 2</span></div>
+              <h4>A user caught an idea tool praising a joke idea.</h4>
+              <blockquote>“This tool thinks my intentionally dumb idea (Like Uber, except for beekeepers) has "good potential"”</blockquote>
+              <div class="card-foot"><a href="https://news.ycombinator.com/item?id=44882518" target="_blank" rel="noopener noreferrer">news.ycombinator.com ↗</a><span>12 Aug 2025 · quote checked</span></div>
+            </article>
+          </div>
+
+          <div class="against">
+            <div class="col-head"><h3>Against</h3><span class="label">4 cards</span></div>
+
+            <article class="card reveal">
+              <div class="card-top"><span class="num">4</span><span class="tag">Did</span><span class="label bears">Line 3</span></div>
+              <h4>An existing tool already asks about your idea one question at a time.</h4>
+              <blockquote>“It asks about your idea one question at a time”</blockquote>
+              <div class="card-foot"><a href="https://github.com/garrytan/gstack" target="_blank" rel="noopener noreferrer">github.com ↗</a><span>read 29 Dec 2026 · quote checked</span></div>
+            </article>
+
+            <article class="card reveal">
+              <div class="card-top"><span class="num">5</span><span class="tag">Said</span><span class="label bears">Line 3</span></div>
+              <h4>Another tool already says it: no score, a test.</h4>
+              <blockquote>“Your startup idea does not need a score. It needs a test.”</blockquote>
+              <div class="card-foot"><a href="https://www.aistartupideavalidator.com/" target="_blank" rel="noopener noreferrer">aistartupideavalidator.com ↗</a><span>read 29 Dec 2026 · quote checked</span></div>
+            </article>
+
+            <article class="card reveal">
+              <div class="card-top"><span class="num">6</span><span class="tag">Did</span><span class="label bears">Line 4</span></div>
+              <h4>AI research tools often link to pages that do not back the claim.</h4>
+              <blockquote>“only 39-77% factual accuracy”</blockquote>
+              <div class="card-foot"><a href="https://arxiv.org/abs/2605.06635" target="_blank" rel="noopener noreferrer">arxiv.org ↗</a><span>7 May 2026 · quote checked</span></div>
+            </article>
+
+            <article class="card reveal">
+              <div class="card-top"><span class="num">7</span><span class="tag">Said</span><span class="label bears">Line 4</span></div>
+              <h4>A founder who had AI judge an idea says to ask real people.</h4>
+              <blockquote>“Beware of AI reviewing AI. Always talk to real people to validate.”</blockquote>
+              <div class="card-foot"><a href="https://news.ycombinator.com/item?id=46784499" target="_blank" rel="noopener noreferrer">news.ycombinator.com ↗</a><span>27 Jan 2026 · quote checked</span></div>
+            </article>
+          </div>
+
+          <div class="guesses reveal">
+            <p class="label">Guesses · no source, so not evidence</p>
+            <ul>
+              <li>People outside software would use a tool like this.</li>
+              <li>A web page is easier to start with than a tool that runs inside a code editor.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap narrow report">
+  <div class="sec-head"><h2 class="label">Step 4 · The report</h2><span><button class="btn ghost" id="copy" type="button">Copy</button> <button class="btn ghost" id="print" type="button">Print</button></span></div>
+
+  <article class="sheet" id="sheet">
+    <p class="label sheet-top"><span>Idea Grill report · 29 Dec 2026</span><span>No score · no prediction</span></p>
+    <p class="idea-line">A web page that asks hard questions about your idea, checks the web for both sides, and ends with one small test.</p>
+
+    <div class="verdict">
+      <p class="label">Verdict</p>
+      <p class="verdict-text">Change it first.</p>
+      <p class="reason">A free tool already asks the hard questions, and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.</p>
+    </div>
+
+    <h3>What this report does not know</h3>
+    <ul class="plain">
+      <li>Whether people outside software would use it. No page found either way.</li>
+      <li>Whether anyone would pay for your version. The one payment found was for a different product, in 2023.</li>
+    </ul>
+
+    <div class="test">
+      <div class="test-head"><span class="label">The one test</span><span class="label">Aims at line 3</span></div>
+      <div class="test-body">
+        <p class="test-do"><span class="label">Do this</span>Send this report to 10 developers who have an idea they have not started. Ask one thing: do you want to run yours?</p>
+        <div class="test-grid">
+          <div><span class="label">Spend at most</span><span class="big">₱0</span><span class="small">of your ₱5,000</span></div>
+          <div><span class="label">By</span><span class="big">Tue 12 Jan</span><span class="small">2027, 14 days from today</span></div>
+          <div class="stop"><span class="label">Stop if</span><span class="big">fewer than 3</span><span class="small">of the 10 ask to run their own idea. Continue at 3 or more.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pair">
+      <div>
+        <h3>Why this verdict</h3>
+        <ul class="checks">
+          <li class="yes"><span class="mark" aria-hidden="true">✓</span><span><span class="sr">Yes: </span>A specific person has the problem</span><span class="ref">answer 1</span></li>
+          <li class="yes"><span class="mark" aria-hidden="true">✓</span><span><span class="sr">Yes: </span>Something shows people have the problem</span><span class="ref">cards 2, 3</span></li>
+          <li class="no"><span class="mark" aria-hidden="true">✕</span><span><span class="sr">No: </span>It differs from what already exists</span><span class="ref">cards 4, 5</span></li>
+          <li class="yes"><span class="mark" aria-hidden="true">✓</span><span><span class="sr">Yes: </span>Someone has paid for this kind of thing</span><span class="ref">card 1</span></li>
+          <li class="yes"><span class="mark" aria-hidden="true">✓</span><span><span class="sr">Yes: </span>The smallest version fits ₱5,000 and 6 hours a week</span><span class="ref">answer 4</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>What must be true</h3>
+        <table>
+          <thead><tr><th class="label">Line</th><th class="label">For this idea to work</th><th class="label">Where it stands</th><th class="label">Cards</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Line"><span>1</span></td><td data-label="Must be true"><span>People lose time building what nobody wants.</span></td><td data-label="Stands"><span class="stand mid">Words only</span></td><td data-label="Cards"><span>2</span></td></tr>
+            <tr><td data-label="Line"><span>2</span></td><td data-label="Must be true"><span>Existing idea tools say yes too easily.</span></td><td data-label="Stands"><span class="stand mid">Words only</span></td><td data-label="Cards"><span>3</span></td></tr>
+            <tr><td data-label="Line"><span>3</span></td><td data-label="Must be true"><span>People cannot already get this free.</span></td><td data-label="Stands"><span class="stand down">Contradicted</span></td><td data-label="Cards"><span>4, 5</span></td></tr>
+            <tr><td data-label="Line"><span>4</span></td><td data-label="Must be true"><span>An AI's read of the web can be trusted.</span></td><td data-label="Stands"><span class="stand down">Contradicted</span></td><td data-label="Cards"><span>6, 7</span></td></tr>
+            <tr><td data-label="Line"><span>5</span></td><td data-label="Must be true"><span>Someone will give money or time for it.</span></td><td data-label="Stands"><span class="stand up">Supported</span></td><td data-label="Cards"><span>1</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3>The field</h3>
+    <table>
+      <thead><tr><th class="label">Option</th><th class="label">What it does</th><th class="label">Price</th><th class="label">Main complaint</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Option"><span>gstack /office-hours</span></td><td data-label="Does"><span>Asks about your idea one question at a time<sup><a href="#s4">4</a></sup></span></td><td data-label="Price"><span>Free<sup><a href="#s4">4</a></sup></span></td><td data-label="Complaint" class="missing"><span>Not found</span></td></tr>
+        <tr><td data-label="Option"><span>ValidatorAI</span></td><td data-label="Does"><span>Scores an idea from 0 to 100<sup><a href="#s8">8</a></sup></span></td><td data-label="Price"><span>Free<sup><a href="#s8">8</a></sup></span></td><td data-label="Complaint" class="missing"><span>Not found</span></td></tr>
+        <tr><td data-label="Option"><span>Validationly<sup><a href="#s9">9</a></sup></span></td><td data-label="Does"><span>Rates an idea's potential<sup><a href="#s3">3</a></sup></span></td><td data-label="Price" class="missing"><span>Not found</span></td><td data-label="Complaint"><span>Praised a joke idea<sup><a href="#s3">3</a></sup></span></td></tr>
+        <tr><td data-label="Option"><span>DimeADozen</span></td><td data-label="Does"><span>Sells written idea reports<sup><a href="#s1">1</a></sup></span></td><td data-label="Price"><span>$39 a report in 2023<sup><a href="#s1">1</a></sup></span></td><td data-label="Complaint" class="missing"><span>Not found</span></td></tr>
+      </tbody>
+    </table>
+    <ul class="plain findings">
+      <li>People have paid for idea reports, at a low price. <span class="ref">card 1</span></li>
+      <li>The hard-questions part already exists and costs nothing. <span class="ref">card 4</span></li>
+      <li>A link beside a claim does not make the claim true. <span class="ref">card 6</span></li>
+    </ul>
+
+    <h3>Evidence</h3>
+    <div class="ev-grid">
+      <div class="for">
+        <p class="label ev-head">For · 3</p>
+        <ol class="ev">
+          <li id="s1"><span class="n">1</span><div><span class="tag">Paid</span> <b>A tool that sells idea reports has taken in real money.</b> <q>brought in more than $66,000</q> <a href="https://www.cnbc.com/2023/10/16/how-inexpensive-ai-side-hustle-dimeadozen-sold-for-thousands.html" target="_blank" rel="noopener noreferrer">cnbc.com ↗</a></div></li>
+          <li id="s2"><span class="n">2</span><div><span class="tag">Said</span> <b>A side-project builder reports almost no traction and no income.</b> <q>Yet I gained very little traction, and made a big fat 0 dollars.</q> <a href="https://news.ycombinator.com/item?id=43004507" target="_blank" rel="noopener noreferrer">news.ycombinator.com ↗</a></div></li>
+          <li id="s3"><span class="n">3</span><div><span class="tag">Said</span> <b>A user caught an idea tool praising a joke idea.</b> <q>This tool thinks my intentionally dumb idea (Like Uber, except for beekeepers) has "good potential"</q> <a href="https://news.ycombinator.com/item?id=44882518" target="_blank" rel="noopener noreferrer">news.ycombinator.com ↗</a></div></li>
+        </ol>
+      </div>
+      <div class="against">
+        <p class="label ev-head">Against · 4</p>
+        <ol class="ev">
+          <li id="s4"><span class="n">4</span><div><span class="tag">Did</span> <b>An existing tool already asks about your idea one question at a time.</b> <q>It asks about your idea one question at a time</q> <a href="https://github.com/garrytan/gstack" target="_blank" rel="noopener noreferrer">github.com ↗</a></div></li>
+          <li id="s5"><span class="n">5</span><div><span class="tag">Said</span> <b>Another tool already says it: no score, a test.</b> <q>Your startup idea does not need a score. It needs a test.</q> <a href="https://www.aistartupideavalidator.com/" target="_blank" rel="noopener noreferrer">aistartupideavalidator.com ↗</a></div></li>
+          <li id="s6"><span class="n">6</span><div><span class="tag">Did</span> <b>AI research tools often link to pages that do not back the claim.</b> <q>only 39-77% factual accuracy</q> <a href="https://arxiv.org/abs/2605.06635" target="_blank" rel="noopener noreferrer">arxiv.org ↗</a></div></li>
+          <li id="s7"><span class="n">7</span><div><span class="tag">Said</span> <b>A founder who had AI judge an idea says to ask real people.</b> <q>Beware of AI reviewing AI. Always talk to real people to validate.</q> <a href="https://news.ycombinator.com/item?id=46784499" target="_blank" rel="noopener noreferrer">news.ycombinator.com ↗</a></div></li>
+        </ol>
+      </div>
+    </div>
+    <p class="aux"><span class="label">Guesses · no source</span>People outside software would use a tool like this. A web page is easier to start with than a tool that runs inside a code editor.</p>
+    <p class="aux"><span class="label">Other sources</span><span id="s8">8 <a href="https://validatorai.com/faq" target="_blank" rel="noopener noreferrer">validatorai.com/faq</a></span> · <span id="s9">9 <a href="https://news.ycombinator.com/item?id=44881440" target="_blank" rel="noopener noreferrer">news.ycombinator.com/item?id=44881440</a></span></p>
+
+  </article>
+</section>
+
+<section class="wrap narrow result-wrap">
+  <div class="sec-head"><h2 class="label">Step 5 · The result</h2><span class="label">On or after 12 Jan 2027</span></div>
+  <div class="result reveal">
+    <p class="q">How many of the 10 asked to run their own idea?</p>
+    <div class="answer"><span class="box">4</span><span class="outcome">Continue.</span></div>
+  </div>
+  <p class="fine">The rule was written before the test: stop if fewer than 3. 4 is not fewer than 3.</p>
+</section>
+
+</main>
+
+<footer class="wrap narrow"><p>Idea Grill never gives a score and never predicts success.</p></footer>
+
+<script>
+  (function () {
+    var root = document.documentElement, themeBtn = document.getElementById('theme');
+    function paint() { themeBtn.textContent = root.dataset.theme === 'dark' ? 'Light' : 'Dark'; }
+    themeBtn.addEventListener('click', function () {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('ig-theme', root.dataset.theme); } catch (e) {}
+      paint();
+    });
+    paint();
+
+    document.getElementById('print').addEventListener('click', function () { window.print(); });
+    document.getElementById('copy').addEventListener('click', function () {
+      var btn = this, text = document.getElementById('sheet').innerText;
+      if (!navigator.clipboard) { btn.textContent = 'Select the text to copy'; return; }
+      navigator.clipboard.writeText(text).then(function () { btn.textContent = 'Copied'; }, function () { btn.textContent = 'Could not copy'; });
+    });
+
+    var steps = document.querySelector('.steps');
+    if (matchMedia('(max-width: 56rem)').matches) steps.open = false;
+
+    var items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window) || !root.classList.contains('motion')) {
+      items.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (el) { seen.observe(el); });
+  })();
+</script>
+</body>
+</html>
