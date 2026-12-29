@@ -1,0 +1,26 @@
+# Secrets: the API key lives in .env and never goes into git
+.env
+.env.*
+!.env.example
+
+# Scratch files and screenshots (never use /tmp on this Mac)
+tmp/
+
+# Local notes that must stay off GitHub
+CLAUDE.local.md
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+
+# Local data
+*.db
+*.sqlite3
+
+.DS_Store
