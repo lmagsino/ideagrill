@@ -1,0 +1,270 @@
+{
+  "order": 2,
+  "slug": "clinic-reminders",
+  "title": "Text reminders for small dental clinics",
+  "built": "2026-12-29",
+  "idea": "A text reminder service for small dental clinics in my city. I set it up and run it for them, so patients get a text the day before their visit. ₱1,500 a month per clinic.",
+  "profile": {
+    "budget": 8000,
+    "currency": "PHP",
+    "hours": 8,
+    "skills": "basic coding, talking to people"
+  },
+  "questions": {
+    "now": "What do those clinics do about missed visits today?",
+    "pays": "Has anyone paid for something like this? Give me a product and a price."
+  },
+  "pushes": {
+    "who": "Which ones? A chain with a front desk and software is not one dentist with a notebook."
+  },
+  "answers": {
+    "who": [
+      "Dental clinics.",
+      "Clinics with one or two dentists that book by phone and keep a paper appointment book."
+    ],
+    "now": [
+      "The assistant phones or texts patients by hand when there is time. Often there is none."
+    ],
+    "pays": [
+      "I don't know."
+    ],
+    "smallest": [
+      "Me with a prepaid SIM and a spreadsheet. Each evening I copy tomorrow's bookings and send the texts myself."
+    ],
+    "why_you": [
+      "My aunt runs a two-chair clinic. I have watched her lose mornings to empty slots."
+    ]
+  },
+  "brief": {
+    "person": "Dental clinics with one or two dentists that book by phone and keep a paper appointment book",
+    "facts": [
+      "A done-for-you service that texts a clinic's patients the day before a visit.",
+      "For dental clinics with one or two dentists that book by phone and keep a paper appointment book.",
+      "Today an assistant phones or texts by hand when there is time.",
+      "No paid product like it was named.",
+      "Smallest version: one person, a prepaid SIM and a spreadsheet.",
+      "Planned price ₱1,500 a month per clinic. Budget ₱8,000 and 8 hours a week. Skills: basic coding, talking to people."
+    ],
+    "must_be_true": [
+      "Small dental clinics lose visits because patients forget.",
+      "A text the day before brings more patients in.",
+      "A clinic cannot already get this without new software or extra work.",
+      "A clinic owner will pay a monthly fee for it."
+    ]
+  },
+  "research": {
+    "rivals": {
+      "queries": [
+        "appointment reminder text service price per month",
+        "patient messaging software for small practices revenue"
+      ],
+      "sources": [
+        {
+          "url": "https://www.goreminders.com/pricing",
+          "title": "GoReminders Pricing",
+          "page_age": "read 29 Dec 2026"
+        },
+        {
+          "url": "https://last10k.com/sec-filings/weav/0001609151-26-000005.htm",
+          "title": "Weave Communications, Inc. 8-K earnings release, Feb 2026",
+          "page_age": "Feb 2026"
+        }
+      ],
+      "findings": [
+        {
+          "id": "go_does",
+          "claim": "A ready-made tool already sends text reminders for appointments.",
+          "quote": "Text message and email appointment reminders",
+          "url": "https://www.goreminders.com/pricing",
+          "side": "against",
+          "line": 3,
+          "tag": "did"
+        },
+        {
+          "id": "go_price",
+          "claim": "Its solo plan lists at $18 a month, less for the first three months.",
+          "quote": "$18 $12.60 per month, paid monthly",
+          "url": "https://www.goreminders.com/pricing",
+          "side": "context",
+          "line": null,
+          "tag": "did"
+        },
+        {
+          "id": "weave_does",
+          "claim": "One seller makes patient messaging software for small health practices.",
+          "quote": "patient communications and engagement platform purpose-built for small and medium-sized healthcare practices",
+          "url": "https://last10k.com/sec-filings/weav/0001609151-26-000005.htm",
+          "side": "context",
+          "line": null,
+          "tag": "did"
+        },
+        {
+          "id": "weave_paid",
+          "claim": "Practices already pay for it: that seller took in $239.0 million in 2025.",
+          "quote": "Total revenue was $239.0 million",
+          "url": "https://last10k.com/sec-filings/weav/0001609151-26-000005.htm",
+          "side": "for",
+          "line": 4,
+          "tag": "paid"
+        }
+      ]
+    },
+    "complaints": {
+      "queries": [
+        "why patients miss dental appointments survey"
+      ],
+      "sources": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6102432/",
+          "title": "Pediatric Dental Appointments No-show: Rates and Reasons",
+          "page_age": "Jun 2018"
+        }
+      ],
+      "findings": [
+        {
+          "id": "missed_half",
+          "claim": "At one children's dental clinic, about half the families surveyed had missed a visit.",
+          "quote": "Of the 294 surveyed sample, 52.0% stated that they have missed an appointment.",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6102432/",
+          "side": "for",
+          "line": 1,
+          "tag": "did"
+        },
+        {
+          "id": "memory",
+          "claim": "About half relied on memory alone to keep the date.",
+          "quote": "52.0% relied on their memory to remember their appointments",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6102432/",
+          "side": "for",
+          "line": 1,
+          "tag": "did"
+        }
+      ]
+    },
+    "signs": {
+      "queries": [
+        "do text message reminders reduce missed appointments"
+      ],
+      "sources": [
+        {
+          "url": "https://www.cochrane.org/CD007458/COMMUN_mobile-phone-messaging-reminders-attendance-healthcare-appointments",
+          "title": "Mobile phone messaging reminders for attendance at healthcare appointments (Cochrane)",
+          "page_age": "Dec 2013"
+        }
+      ],
+      "findings": [
+        {
+          "id": "texts_work",
+          "claim": "Across the trials reviewed, more people came when they got a text than when they got nothing.",
+          "quote": "67.8% for the no reminders group, 78.6% for the mobile phone messaging reminders group",
+          "url": "https://www.cochrane.org/CD007458/COMMUN_mobile-phone-messaging-reminders-attendance-healthcare-appointments",
+          "side": "for",
+          "line": 2,
+          "tag": "did"
+        }
+      ]
+    },
+    "stopped": {
+      "queries": [
+        "appointment reminder service closed down"
+      ],
+      "sources": [],
+      "findings": []
+    },
+    "against": {
+      "queries": [
+        "text reminders compared with phone call reminders"
+      ],
+      "sources": [
+        {
+          "url": "https://www.cochrane.org/CD007458/COMMUN_mobile-phone-messaging-reminders-attendance-healthcare-appointments",
+          "title": "Mobile phone messaging reminders for attendance at healthcare appointments (Cochrane)",
+          "page_age": "Dec 2013"
+        }
+      ],
+      "findings": [
+        {
+          "id": "calls_equal",
+          "claim": "A phone call reminder works as well as a text.",
+          "quote": "have the same impact on attendance as phone call reminders",
+          "url": "https://www.cochrane.org/CD007458/COMMUN_mobile-phone-messaging-reminders-attendance-healthcare-appointments",
+          "side": "against",
+          "line": 3,
+          "tag": "did"
+        }
+      ],
+      "guesses": [
+        "Clinics in your city lose enough visits to care about this.",
+        "An owner would rather pay a person than learn new software."
+      ]
+    }
+  },
+  "judgement": {
+    "existing": [
+      "go_does"
+    ],
+    "difference": "You set it up and run it, and the clinic keeps its paper book.",
+    "fits": true,
+    "detail": "A ready-made tool costs less than your price, so the test has to show that owners want it done for them.",
+    "unknowns": [
+      "Whether clinics in your city lose enough visits to care. The survey found is from one clinic in India.",
+      "Whether an owner would pay ₱1,500 a month. The payments found are from the United States."
+    ],
+    "options": [
+      {
+        "name": "GoReminders",
+        "does": [
+          "Sends text and email reminders",
+          "go_does"
+        ],
+        "price": [
+          "$18 a month, less at the start",
+          "go_price"
+        ]
+      },
+      {
+        "name": "Weave",
+        "does": [
+          "Patient messaging for small health practices",
+          "weave_does"
+        ]
+      },
+      {
+        "name": "A phone call from the clinic",
+        "does": [
+          "Works as well as a text",
+          "calls_equal"
+        ]
+      }
+    ],
+    "findings": [
+      {
+        "text": "Reminders bring more people in, and a text does no better than a phone call.",
+        "cards": [
+          "texts_work",
+          "calls_equal"
+        ]
+      },
+      {
+        "text": "Practices already pay for this kind of software.",
+        "cards": [
+          "weave_paid"
+        ]
+      },
+      {
+        "text": "A ready-made tool costs less than your planned price.",
+        "cards": [
+          "go_price"
+        ]
+      }
+    ]
+  },
+  "test": {
+    "do": "Offer 10 small dental clinics two free weeks: each evening you text tomorrow's patients from their appointment book. Ask each owner for a yes or a no.",
+    "max_cost": 500,
+    "by": "2027-01-12",
+    "measure": "say yes to the two free weeks",
+    "stop_below": 2,
+    "out_of": 10
+  }
+}

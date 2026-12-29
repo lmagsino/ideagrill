@@ -1,0 +1,348 @@
+{
+  "order": 1,
+  "slug": "idea-tester",
+  "title": "A web page that tests an idea",
+  "built": "2026-12-29",
+  "idea": "A web page that asks hard questions about your idea, checks the web for both sides, and ends with one small test.",
+  "profile": {
+    "budget": 5000,
+    "currency": "PHP",
+    "hours": 6,
+    "skills": "coding, writing"
+  },
+  "questions": {
+    "pays": "Has anyone paid for something like this? Give me a product and a price."
+  },
+  "pushes": {
+    "who": "That is still millions of people. Give me a job, a place or a number. Who could you message today?"
+  },
+  "answers": {
+    "who": [
+      "One person with little money, little time and no team.",
+      "Developers with a day job and an idea they have not started."
+    ],
+    "now": [
+      "They ask a chat assistant, or they just start building."
+    ],
+    "pays": [
+      "DimeADozen sold idea reports for $39."
+    ],
+    "smallest": [
+      "One page: type an idea, answer five questions, get a report with links and one test."
+    ],
+    "why_you": [
+      "I build web apps for a living, and I have three unfinished side projects of my own."
+    ]
+  },
+  "brief": {
+    "person": "Developers with a day job and an idea they have not started",
+    "facts": [
+      "A web page that questions an idea, searches the web for both sides and ends with one small test.",
+      "For developers with a day job and an idea they have not started.",
+      "Today they ask a chat assistant, or they start building.",
+      "Claimed, not yet checked: DimeADozen sold idea reports for $39.",
+      "Smallest version: one page, five questions, a report with links and one test.",
+      "Budget ₱5,000 and 6 hours a week. Skills: coding, writing."
+    ],
+    "must_be_true": [
+      "People lose time building what nobody wants.",
+      "Existing idea tools say yes too easily.",
+      "People cannot already get this free.",
+      "An AI's read of the web can be trusted.",
+      "Someone will give money or time for it."
+    ]
+  },
+  "research": {
+    "rivals": {
+      "queries": [
+        "tools that question a startup idea before you build",
+        "idea report tool price and sales"
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/garrytan/gstack",
+          "title": "garrytan/gstack on GitHub",
+          "page_age": "read 29 Dec 2026"
+        },
+        {
+          "url": "https://validatorai.com/faq",
+          "title": "ValidatorAI FAQ (Scores, Data, Tools)",
+          "page_age": "read 29 Dec 2026"
+        },
+        {
+          "url": "https://www.cnbc.com/2023/10/16/how-inexpensive-ai-side-hustle-dimeadozen-sold-for-thousands.html",
+          "title": "How inexpensive AI side hustle DimeADozen sold for thousands",
+          "page_age": "16 Oct 2023"
+        }
+      ],
+      "findings": [
+        {
+          "id": "gstack_asks",
+          "claim": "An existing tool already asks about your idea one question at a time.",
+          "quote": "It asks about your idea one question at a time",
+          "url": "https://github.com/garrytan/gstack",
+          "side": "against",
+          "line": 3,
+          "tag": "did"
+        },
+        {
+          "id": "gstack_free",
+          "claim": "That tool is free.",
+          "quote": "MIT licensed. Free forever.",
+          "url": "https://github.com/garrytan/gstack",
+          "side": "context",
+          "line": null,
+          "tag": "did"
+        },
+        {
+          "id": "validator_score",
+          "claim": "ValidatorAI scores an idea from 0 to 100.",
+          "quote": "score from 0–100",
+          "url": "https://validatorai.com/faq",
+          "side": "context",
+          "line": null,
+          "tag": "did"
+        },
+        {
+          "id": "validator_free",
+          "claim": "ValidatorAI is free.",
+          "quote": "completely free",
+          "url": "https://validatorai.com/faq",
+          "side": "context",
+          "line": null,
+          "tag": "did"
+        },
+        {
+          "id": "dime_paid",
+          "claim": "A tool that sells idea reports has taken in real money.",
+          "quote": "brought in more than $66,000",
+          "url": "https://www.cnbc.com/2023/10/16/how-inexpensive-ai-side-hustle-dimeadozen-sold-for-thousands.html",
+          "side": "for",
+          "line": 5,
+          "tag": "paid"
+        },
+        {
+          "id": "dime_price",
+          "claim": "It charged $39 a report in 2023.",
+          "quote": "It charges $39 for a comprehensive report",
+          "url": "https://www.cnbc.com/2023/10/16/how-inexpensive-ai-side-hustle-dimeadozen-sold-for-thousands.html",
+          "side": "context",
+          "line": null,
+          "tag": "did"
+        }
+      ]
+    },
+    "complaints": {
+      "queries": [
+        "complaints about startup idea validators"
+      ],
+      "sources": [
+        {
+          "url": "https://news.ycombinator.com/item?id=44881440",
+          "title": "Show HN: I accidentally built a startup idea validation tool",
+          "page_age": "12 Aug 2025"
+        },
+        {
+          "url": "https://news.ycombinator.com/item?id=44882518",
+          "title": "Comment on that Show HN post",
+          "page_age": "12 Aug 2025"
+        }
+      ],
+      "findings": [
+        {
+          "id": "joke_idea",
+          "claim": "A user caught an idea tool praising a joke idea.",
+          "quote": "This tool thinks my intentionally dumb idea (Like Uber, except for beekeepers) has \"good potential\"",
+          "url": "https://news.ycombinator.com/item?id=44882518",
+          "side": "for",
+          "line": 2,
+          "tag": "said"
+        },
+        {
+          "id": "validationly",
+          "claim": "The tool in that post is Validationly, launched as an idea validation tool.",
+          "quote": "Show HN: I accidentally built a startup idea validation tool",
+          "url": "https://news.ycombinator.com/item?id=44881440",
+          "side": "context",
+          "line": null,
+          "tag": "said"
+        }
+      ]
+    },
+    "signs": {
+      "queries": [
+        "built a side project and nobody wanted it"
+      ],
+      "sources": [
+        {
+          "url": "https://news.ycombinator.com/item?id=43004507",
+          "title": "Ask HN: Wantrepreneur who's run out of energy/ideas. What now?",
+          "page_age": "10 Feb 2025"
+        }
+      ],
+      "findings": [
+        {
+          "id": "zero_dollars",
+          "claim": "A side-project builder reports almost no traction and no income.",
+          "quote": "Yet I gained very little traction, and made a big fat 0 dollars.",
+          "url": "https://news.ycombinator.com/item?id=43004507",
+          "side": "for",
+          "line": 1,
+          "tag": "said"
+        }
+      ]
+    },
+    "stopped": {
+      "queries": [
+        "idea validation tool shut down"
+      ],
+      "sources": [],
+      "findings": []
+    },
+    "against": {
+      "queries": [
+        "how often do AI research tools cite pages that do not back the claim",
+        "AI judging a startup idea versus asking real people"
+      ],
+      "sources": [
+        {
+          "url": "https://www.aistartupideavalidator.com/",
+          "title": "AI Startup Idea Validator",
+          "page_age": "read 29 Dec 2026"
+        },
+        {
+          "url": "https://arxiv.org/abs/2605.06635",
+          "title": "Cited but Not Verified: Parsing and Evaluating Source Attribution in LLM Deep Research Agents",
+          "page_age": "7 May 2026"
+        },
+        {
+          "url": "https://news.ycombinator.com/item?id=46784499",
+          "title": "Hacker News comment",
+          "page_age": "27 Jan 2026"
+        }
+      ],
+      "findings": [
+        {
+          "id": "no_score_rival",
+          "claim": "Another tool already says it: no score, a test.",
+          "quote": "Your startup idea does not need a score. It needs a test.",
+          "url": "https://www.aistartupideavalidator.com/",
+          "side": "against",
+          "line": 3,
+          "tag": "said"
+        },
+        {
+          "id": "accuracy",
+          "claim": "AI research tools often link to pages that do not back the claim.",
+          "quote": "only 39-77% factual accuracy",
+          "url": "https://arxiv.org/abs/2605.06635",
+          "side": "against",
+          "line": 4,
+          "tag": "did"
+        },
+        {
+          "id": "real_people",
+          "claim": "A founder who had AI judge an idea says to ask real people.",
+          "quote": "Beware of AI reviewing AI. Always talk to real people to validate.",
+          "url": "https://news.ycombinator.com/item?id=46784499",
+          "side": "against",
+          "line": 4,
+          "tag": "said"
+        }
+      ],
+      "guesses": [
+        "People outside software would use a tool like this.",
+        "A web page is easier to start with than a tool that runs inside a code editor."
+      ]
+    }
+  },
+  "judgement": {
+    "existing": [
+      "gstack_asks",
+      "no_score_rival"
+    ],
+    "difference": "",
+    "fits": true,
+    "detail": "The part you would add, evidence from the web, is where AI tools are shown to slip.",
+    "unknowns": [
+      "Whether people outside software would use it. No page found either way.",
+      "Whether anyone would pay for your version. The one payment found was for a different product, in 2023."
+    ],
+    "options": [
+      {
+        "name": "gstack /office-hours",
+        "does": [
+          "Asks about your idea one question at a time",
+          "gstack_asks"
+        ],
+        "price": [
+          "Free",
+          "gstack_free"
+        ]
+      },
+      {
+        "name": "ValidatorAI",
+        "does": [
+          "Scores an idea from 0 to 100",
+          "validator_score"
+        ],
+        "price": [
+          "Free",
+          "validator_free"
+        ]
+      },
+      {
+        "name": "Validationly",
+        "does": [
+          "Launched as an idea validation tool",
+          "validationly"
+        ],
+        "complaint": [
+          "Praised a joke idea",
+          "joke_idea"
+        ]
+      },
+      {
+        "name": "DimeADozen",
+        "does": [
+          "Sells written idea reports",
+          "dime_price"
+        ],
+        "price": [
+          "$39 a report in 2023",
+          "dime_price"
+        ]
+      }
+    ],
+    "findings": [
+      {
+        "text": "People have paid for idea reports, at a low price.",
+        "cards": [
+          "dime_paid",
+          "dime_price"
+        ]
+      },
+      {
+        "text": "The hard-questions part already exists and costs nothing.",
+        "cards": [
+          "gstack_asks",
+          "gstack_free"
+        ]
+      },
+      {
+        "text": "A link beside a claim does not make the claim true.",
+        "cards": [
+          "accuracy"
+        ]
+      }
+    ]
+  },
+  "test": {
+    "do": "Send this report to 10 developers who have an idea they have not started. Ask one thing: do you want to run yours?",
+    "max_cost": 0,
+    "by": "2027-01-12",
+    "measure": "ask to run their own idea",
+    "stop_below": 3,
+    "out_of": 10
+  }
+}

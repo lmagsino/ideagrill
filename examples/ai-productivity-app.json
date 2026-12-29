@@ -1,0 +1,798 @@
+{
+  "slug": "ai-productivity-app",
+  "title": "An AI app that makes people productive",
+  "built": "2026-12-29",
+  "note": "Built by hand from real pages on 29 Dec 2026. The AI did not write this one.",
+  "report": {
+    "id": "ai-productivity-app",
+    "created_at": "2026-12-29T09:00:00",
+    "mode": "example",
+    "status": "done",
+    "idea": "An app that uses AI to make people more productive.",
+    "profile": {
+      "budget": 10000.0,
+      "currency": "PHP",
+      "hours": 5.0,
+      "skills": "learning to code"
+    },
+    "turns": [
+      {
+        "n": 1,
+        "topic": "who",
+        "question": "Who has this problem? Name one kind of person.",
+        "answer": "Everyone who is busy.",
+        "push": "Everyone is nobody you can find. Name one kind of person, and where you would meet five of them.",
+        "push_answer": "Anyone really. Students, workers, parents."
+      },
+      {
+        "n": 2,
+        "topic": "now",
+        "question": "What do they do about it today?",
+        "answer": "They use to-do apps and ChatGPT.",
+        "push": null,
+        "push_answer": null
+      },
+      {
+        "n": 3,
+        "topic": "pays",
+        "question": "Has anyone paid for something like this? Give me a product and a price.",
+        "answer": "People pay for ChatGPT, so they would pay for this.",
+        "push": "That is a different product. Name one thing like yours, and its price.",
+        "push_answer": "I don't know."
+      },
+      {
+        "n": 4,
+        "topic": "smallest",
+        "question": "What is the smallest version you could show someone within two weeks?",
+        "answer": "A full app with AI planning, reminders and a chat.",
+        "push": "That is the whole thing. Which one part could you show in two weeks?",
+        "push_answer": "Maybe only the part that plans your day."
+      },
+      {
+        "n": 5,
+        "topic": "why_you",
+        "question": "Why are you the one to do this?",
+        "answer": "I have tried a lot of productivity apps.",
+        "push": null,
+        "push_answer": null
+      }
+    ],
+    "brief": {
+      "facts": [
+        "An app that uses AI to plan a person's day.",
+        "No specific person named. Students, workers and parents were all given.",
+        "Today they use to-do apps and ChatGPT.",
+        "No product like it, or its price, was named.",
+        "Smallest version: the part that plans your day.",
+        "Budget ₱10,000 and 5 hours a week. Skills: learning to code."
+      ],
+      "person": "",
+      "must_be_true": [
+        "Busy people want another tool to plan their day.",
+        "To-do apps and AI assistants do not already do this.",
+        "Someone will pay for it."
+      ]
+    },
+    "verdict": "Don't spend yet",
+    "reason": "No specific person or group is named yet, so there is nobody to test this with. The tools you named already plan a day, and the people quoted went back to paper.",
+    "unknowns": [
+      "Who has this problem badly enough to try one more app. Nobody was named, so nobody could be searched for.",
+      "How your version would differ from Motion or Todoist. No difference was given."
+    ],
+    "checklist": [
+      {
+        "key": "person",
+        "text": "A specific person has the problem",
+        "yes": false,
+        "ref": "answer 1",
+        "cards": []
+      },
+      {
+        "key": "problem",
+        "text": "Something shows people have the problem",
+        "yes": false,
+        "ref": "cards 6 and 7",
+        "cards": [
+          6,
+          7
+        ]
+      },
+      {
+        "key": "differs",
+        "text": "It differs from what already exists",
+        "yes": false,
+        "ref": "card 1",
+        "cards": [
+          1
+        ]
+      },
+      {
+        "key": "paid",
+        "text": "Someone has paid for this kind of thing",
+        "yes": true,
+        "ref": "card 5",
+        "cards": [
+          5
+        ]
+      },
+      {
+        "key": "fits",
+        "text": "The smallest version fits ₱10,000 and 5 hours a week",
+        "yes": false,
+        "ref": "answer 4",
+        "cards": []
+      }
+    ],
+    "assumptions": [
+      {
+        "n": 1,
+        "text": "Busy people want another tool to plan their day.",
+        "standing": "contradicted"
+      },
+      {
+        "n": 2,
+        "text": "To-do apps and AI assistants do not already do this.",
+        "standing": "contradicted"
+      },
+      {
+        "n": 3,
+        "text": "Someone will pay for it.",
+        "standing": "supported"
+      }
+    ],
+    "field": {
+      "options": [
+        {
+          "name": "Motion",
+          "does": {
+            "text": "Plans your day and schedules meetings",
+            "card": 1
+          },
+          "price": {
+            "text": "Not found",
+            "card": null
+          },
+          "complaint": {
+            "text": "Not found",
+            "card": null
+          }
+        },
+        {
+          "name": "Todoist",
+          "does": {
+            "text": "Task list that connects to AI assistants",
+            "card": 2
+          },
+          "price": {
+            "text": "$5 a month, billed yearly",
+            "card": 4
+          },
+          "complaint": {
+            "text": "Not found",
+            "card": null
+          }
+        },
+        {
+          "name": "Pen and paper",
+          "does": {
+            "text": "What one person went back to",
+            "card": 6
+          },
+          "price": {
+            "text": "Not found",
+            "card": null
+          },
+          "complaint": {
+            "text": "Not found",
+            "card": null
+          }
+        }
+      ],
+      "findings": [
+        {
+          "text": "AI day planners already exist, and a well-known to-do app has a free plan.",
+          "cards": [
+            1,
+            3
+          ]
+        },
+        {
+          "text": "People do pay for a to-do app, at about $5 a month.",
+          "cards": [
+            4,
+            5
+          ]
+        },
+        {
+          "text": "Some people who tried many apps went back to paper.",
+          "cards": [
+            6,
+            7
+          ]
+        }
+      ]
+    },
+    "cards": {
+      "for": [
+        {
+          "n": 5,
+          "side": "for",
+          "tag": "paid",
+          "line": 3,
+          "claim": "More than a million people pay for that plan.",
+          "quote": "1+ million Pro users",
+          "url": "https://www.todoist.com/",
+          "domain": "todoist.com",
+          "title": "Todoist | A To-Do List to Organize Your Work & Life",
+          "page_age": "read 29 Dec 2026"
+        }
+      ],
+      "against": [
+        {
+          "n": 1,
+          "side": "against",
+          "tag": "did",
+          "line": 2,
+          "claim": "An AI app that plans your day already exists.",
+          "quote": "Plans your day for you and schedules meetings automatically",
+          "url": "https://www.usemotion.com/",
+          "domain": "usemotion.com",
+          "title": "The AI Powered SuperApp for Work | Motion",
+          "page_age": "read 29 Dec 2026"
+        },
+        {
+          "n": 2,
+          "side": "against",
+          "tag": "did",
+          "line": 2,
+          "claim": "A well-known to-do app already connects to AI assistants.",
+          "quote": "Integrations, including ChatGPT, Claude, calendar, and email",
+          "url": "https://www.todoist.com/pricing",
+          "domain": "todoist.com",
+          "title": "Pricing | Todoist",
+          "page_age": "read 29 Dec 2026"
+        },
+        {
+          "n": 6,
+          "side": "against",
+          "tag": "said",
+          "line": 1,
+          "claim": "A person who cycled through many to-do apps ended up on pen and paper.",
+          "quote": "I also have cycled through many todo apps and tried to make my own. I ended up using pen and paper.",
+          "url": "https://news.ycombinator.com/item?id=30881496",
+          "domain": "news.ycombinator.com",
+          "title": "Hacker News comment",
+          "page_age": "1 Apr 2022"
+        },
+        {
+          "n": 7,
+          "side": "against",
+          "tag": "said",
+          "line": 1,
+          "claim": "Another says nobody needs one more productivity app.",
+          "quote": "you don't need another productivity app - you just need a basic tool and discipline",
+          "url": "https://news.ycombinator.com/item?id=39438278",
+          "domain": "news.ycombinator.com",
+          "title": "Hacker News comment",
+          "page_age": "20 Feb 2024"
+        }
+      ],
+      "other": [
+        {
+          "n": 3,
+          "side": "context",
+          "tag": "did",
+          "line": null,
+          "claim": "That app has a free plan.",
+          "quote": "Get things out of your head for free",
+          "url": "https://www.todoist.com/pricing",
+          "domain": "todoist.com",
+          "title": "Pricing | Todoist",
+          "page_age": "read 29 Dec 2026"
+        },
+        {
+          "n": 4,
+          "side": "context",
+          "tag": "did",
+          "line": null,
+          "claim": "Its paid plan is $5 a month when billed yearly.",
+          "quote": "US $5 per month $60 billed yearly",
+          "url": "https://www.todoist.com/pricing",
+          "domain": "todoist.com",
+          "title": "Pricing | Todoist",
+          "page_age": "read 29 Dec 2026"
+        }
+      ],
+      "more": 0
+    },
+    "guesses": [
+      "Students would use it more than workers.",
+      "People would let an AI plan their day."
+    ],
+    "test": {
+      "do": "Ask 10 busy people you know how they planned last week and what went wrong. Write each answer down in their words.",
+      "max_cost": 0,
+      "currency": "PHP",
+      "by": "2027-01-12",
+      "measure": "describe the same unsolved problem",
+      "stop_below": 3,
+      "out_of": 10,
+      "aims_at": 1,
+      "aims_at_text": "Busy people want another tool to plan their day."
+    },
+    "result": {
+      "number": null,
+      "outcome": null
+    },
+    "notes": {
+      "limits": [],
+      "test_note": null
+    },
+    "totals": {
+      "ms": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "searches": 5,
+      "cost": 0.0
+    }
+  },
+  "steps": [
+    {
+      "n": 1,
+      "kind": "ask",
+      "label": "Who has this problem? Name one kind of person.",
+      "data": {
+        "n": 1,
+        "topic": "who"
+      },
+      "searches": 0
+    },
+    {
+      "n": 2,
+      "kind": "review",
+      "label": "Read the answer",
+      "data": {
+        "n": 1,
+        "of": 5,
+        "topic": "who"
+      },
+      "searches": 0
+    },
+    {
+      "n": 3,
+      "kind": "ask",
+      "label": "What do they do about it today?",
+      "data": {
+        "n": 2,
+        "topic": "now"
+      },
+      "searches": 0
+    },
+    {
+      "n": 4,
+      "kind": "review",
+      "label": "Read the answer",
+      "data": {
+        "n": 2,
+        "of": 5,
+        "topic": "now"
+      },
+      "searches": 0
+    },
+    {
+      "n": 5,
+      "kind": "ask",
+      "label": "Has anyone paid for something like this? Give me a product and a price.",
+      "data": {
+        "n": 3,
+        "topic": "pays"
+      },
+      "searches": 0
+    },
+    {
+      "n": 6,
+      "kind": "review",
+      "label": "Read the answer",
+      "data": {
+        "n": 3,
+        "of": 5,
+        "topic": "pays"
+      },
+      "searches": 0
+    },
+    {
+      "n": 7,
+      "kind": "ask",
+      "label": "What is the smallest version you could show someone within two weeks?",
+      "data": {
+        "n": 4,
+        "topic": "smallest"
+      },
+      "searches": 0
+    },
+    {
+      "n": 8,
+      "kind": "review",
+      "label": "Read the answer",
+      "data": {
+        "n": 4,
+        "of": 5,
+        "topic": "smallest"
+      },
+      "searches": 0
+    },
+    {
+      "n": 9,
+      "kind": "ask",
+      "label": "Why are you the one to do this?",
+      "data": {
+        "n": 5,
+        "topic": "why_you"
+      },
+      "searches": 0
+    },
+    {
+      "n": 10,
+      "kind": "review",
+      "label": "Read the answer",
+      "data": {
+        "n": 5,
+        "of": 5,
+        "topic": "why_you"
+      },
+      "searches": 0
+    },
+    {
+      "n": 11,
+      "kind": "brief",
+      "label": "Wrote the plain brief",
+      "data": {
+        "facts": [
+          "An app that uses AI to plan a person's day.",
+          "No specific person named. Students, workers and parents were all given.",
+          "Today they use to-do apps and ChatGPT.",
+          "No product like it, or its price, was named.",
+          "Smallest version: the part that plans your day.",
+          "Budget ₱10,000 and 5 hours a week. Skills: learning to code."
+        ],
+        "person": "",
+        "must_be_true": [
+          "Busy people want another tool to plan their day.",
+          "To-do apps and AI assistants do not already do this.",
+          "Someone will pay for it."
+        ]
+      },
+      "searches": 0
+    },
+    {
+      "n": 12,
+      "kind": "angle",
+      "label": "who already does this, and what they charge",
+      "data": {
+        "angle": "rivals",
+        "searches_allowed": 2
+      },
+      "searches": 2
+    },
+    {
+      "n": 13,
+      "kind": "search",
+      "label": "AI app that plans your day",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 14,
+      "kind": "search",
+      "label": "to-do app free plan and price",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 15,
+      "kind": "read",
+      "label": "usemotion.com · read 29 Dec 2026",
+      "data": {
+        "n": 1,
+        "url": "https://www.usemotion.com/",
+        "title": "The AI Powered SuperApp for Work | Motion",
+        "page_age": "read 29 Dec 2026"
+      },
+      "searches": 0
+    },
+    {
+      "n": 16,
+      "kind": "read",
+      "label": "todoist.com · read 29 Dec 2026",
+      "data": {
+        "n": 2,
+        "url": "https://www.todoist.com/pricing",
+        "title": "Pricing | Todoist",
+        "page_age": "read 29 Dec 2026"
+      },
+      "searches": 0
+    },
+    {
+      "n": 17,
+      "kind": "read",
+      "label": "todoist.com · read 29 Dec 2026",
+      "data": {
+        "n": 3,
+        "url": "https://www.todoist.com/",
+        "title": "Todoist | A To-Do List to Organize Your Work & Life",
+        "page_age": "read 29 Dec 2026"
+      },
+      "searches": 0
+    },
+    {
+      "n": 18,
+      "kind": "card",
+      "label": "An AI app that plans your day already exists.",
+      "data": {
+        "n": 1,
+        "side": "against",
+        "tag": "did",
+        "line": 2,
+        "claim": "An AI app that plans your day already exists.",
+        "quote": "Plans your day for you and schedules meetings automatically",
+        "url": "https://www.usemotion.com/",
+        "domain": "usemotion.com",
+        "title": "The AI Powered SuperApp for Work | Motion",
+        "page_age": "read 29 Dec 2026"
+      },
+      "searches": 0
+    },
+    {
+      "n": 19,
+      "kind": "card",
+      "label": "A well-known to-do app already connects to AI assistants.",
+      "data": {
+        "n": 2,
+        "side": "against",
+        "tag": "did",
+        "line": 2,
+        "claim": "A well-known to-do app already connects to AI assistants.",
+        "quote": "Integrations, including ChatGPT, Claude, calendar, and email",
+        "url": "https://www.todoist.com/pricing",
+        "domain": "todoist.com",
+        "title": "Pricing | Todoist",
+        "page_age": "read 29 Dec 2026"
+      },
+      "searches": 0
+    },
+    {
+      "n": 20,
+      "kind": "card",
+      "label": "That app has a free plan.",
+      "data": {
+        "n": 3,
+        "side": "context",
+        "tag": "did",
+        "line": null,
+        "claim": "That app has a free plan.",
+        "quote": "Get things out of your head for free",
+        "url": "https://www.todoist.com/pricing",
+        "domain": "todoist.com",
+        "title": "Pricing | Todoist",
+        "page_age": "read 29 Dec 2026"
+      },
+      "searches": 0
+    },
+    {
+      "n": 21,
+      "kind": "card",
+      "label": "Its paid plan is $5 a month when billed yearly.",
+      "data": {
+        "n": 4,
+        "side": "context",
+        "tag": "did",
+        "line": null,
+        "claim": "Its paid plan is $5 a month when billed yearly.",
+        "quote": "US $5 per month $60 billed yearly",
+        "url": "https://www.todoist.com/pricing",
+        "domain": "todoist.com",
+        "title": "Pricing | Todoist",
+        "page_age": "read 29 Dec 2026"
+      },
+      "searches": 0
+    },
+    {
+      "n": 22,
+      "kind": "card",
+      "label": "More than a million people pay for that plan.",
+      "data": {
+        "n": 5,
+        "side": "for",
+        "tag": "paid",
+        "line": 3,
+        "claim": "More than a million people pay for that plan.",
+        "quote": "1+ million Pro users",
+        "url": "https://www.todoist.com/",
+        "domain": "todoist.com",
+        "title": "Todoist | A To-Do List to Organize Your Work & Life",
+        "page_age": "read 29 Dec 2026"
+      },
+      "searches": 0
+    },
+    {
+      "n": 23,
+      "kind": "angle",
+      "label": "complaints about the existing options",
+      "data": {
+        "angle": "complaints",
+        "searches_allowed": 2
+      },
+      "searches": 1
+    },
+    {
+      "n": 24,
+      "kind": "search",
+      "label": "tried many to-do apps and went back to paper",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 25,
+      "kind": "read",
+      "label": "news.ycombinator.com · 1 Apr 2022",
+      "data": {
+        "n": 4,
+        "url": "https://news.ycombinator.com/item?id=30881496",
+        "title": "Hacker News comment",
+        "page_age": "1 Apr 2022"
+      },
+      "searches": 0
+    },
+    {
+      "n": 26,
+      "kind": "read",
+      "label": "news.ycombinator.com · 20 Feb 2024",
+      "data": {
+        "n": 5,
+        "url": "https://news.ycombinator.com/item?id=39438278",
+        "title": "Hacker News comment",
+        "page_age": "20 Feb 2024"
+      },
+      "searches": 0
+    },
+    {
+      "n": 27,
+      "kind": "card",
+      "label": "A person who cycled through many to-do apps ended up on pen and paper.",
+      "data": {
+        "n": 6,
+        "side": "against",
+        "tag": "said",
+        "line": 1,
+        "claim": "A person who cycled through many to-do apps ended up on pen and paper.",
+        "quote": "I also have cycled through many todo apps and tried to make my own. I ended up using pen and paper.",
+        "url": "https://news.ycombinator.com/item?id=30881496",
+        "domain": "news.ycombinator.com",
+        "title": "Hacker News comment",
+        "page_age": "1 Apr 2022"
+      },
+      "searches": 0
+    },
+    {
+      "n": 28,
+      "kind": "card",
+      "label": "Another says nobody needs one more productivity app.",
+      "data": {
+        "n": 7,
+        "side": "against",
+        "tag": "said",
+        "line": 1,
+        "claim": "Another says nobody needs one more productivity app.",
+        "quote": "you don't need another productivity app - you just need a basic tool and discipline",
+        "url": "https://news.ycombinator.com/item?id=39438278",
+        "domain": "news.ycombinator.com",
+        "title": "Hacker News comment",
+        "page_age": "20 Feb 2024"
+      },
+      "searches": 0
+    },
+    {
+      "n": 29,
+      "kind": "angle",
+      "label": "signs people have this problem",
+      "data": {
+        "angle": "signs",
+        "searches_allowed": 2
+      },
+      "searches": 1
+    },
+    {
+      "n": 30,
+      "kind": "search",
+      "label": "who has trouble planning their day",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 31,
+      "kind": "angle",
+      "label": "who tried this and stopped",
+      "data": {
+        "angle": "stopped",
+        "searches_allowed": 2
+      },
+      "searches": 1
+    },
+    {
+      "n": 32,
+      "kind": "search",
+      "label": "AI planner app shut down",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 33,
+      "kind": "angle",
+      "label": "the strongest case against",
+      "data": {
+        "angle": "against",
+        "searches_allowed": 2
+      },
+      "searches": 0
+    },
+    {
+      "n": 34,
+      "kind": "guess",
+      "label": "Students would use it more than workers.",
+      "data": {
+        "why": "no source"
+      },
+      "searches": 0
+    },
+    {
+      "n": 35,
+      "kind": "guess",
+      "label": "People would let an AI plan their day.",
+      "data": {
+        "why": "no source"
+      },
+      "searches": 0
+    },
+    {
+      "n": 36,
+      "kind": "check",
+      "label": "7 quotes support their claims. 2 claims became guesses.",
+      "data": {
+        "supported": 7,
+        "rejected": 0,
+        "guesses": 2
+      },
+      "searches": 0
+    },
+    {
+      "n": 37,
+      "kind": "judge",
+      "label": "Filled the checklist",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 38,
+      "kind": "test",
+      "label": "Wrote the test",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 39,
+      "kind": "verdict",
+      "label": "Don't spend yet",
+      "data": {
+        "reason": "No specific person or group is named yet, so there is nobody to test this with. The tools you named already plan a day, and the people quoted went back to paper."
+      },
+      "searches": 0
+    },
+    {
+      "n": 40,
+      "kind": "done",
+      "label": "Report ready",
+      "data": null,
+      "searches": 0
+    }
+  ]
+}
