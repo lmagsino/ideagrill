@@ -36,3 +36,25 @@ describe("the conversation", () => {
     expect(before[0].answer).toBeNull();
   });
 });
+
+describe("comments on answers", () => {
+  const asked: Turn[] = [{ n: 1, topic: "who", question: "Who?", answer: null, push: null, push_answer: null }];
+
+  it("puts the comment on the answer it is about, not on the next question", () => {
+    const after = applyMove(asked, "Dentists in Cebu", { run: "r", kind: "ask", n: 2, of: 5, topic: "now", text: "What now?", comment: "Noted." });
+    expect(after[0].comment).toBe("Noted.");
+    expect(after[1].comment ?? null).toBeNull();
+  });
+
+  it("keeps the comment when the answer ends the questions", () => {
+    const after = applyMove(asked, "Dentists in Cebu", { run: "r", kind: "research", comment: "Noted." });
+    expect(after[0].comment).toBe("Noted.");
+  });
+
+  it("gives a pushed answer its comment only after the second answer", () => {
+    const pushed = applyMove(asked, "everyone", { run: "r", kind: "push", n: 1, of: 5, topic: "who", text: "Too wide." });
+    expect(pushed[0].comment ?? null).toBeNull();
+    const after = applyMove(pushed, "anyone", { run: "r", kind: "research", comment: "Still wide." });
+    expect(after[0].comment).toBe("Still wide.");
+  });
+});

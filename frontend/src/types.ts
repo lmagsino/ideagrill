@@ -1,4 +1,4 @@
-export type Mode = "demo" | "live" | "fake" | "example";
+export type Mode = "demo" | "live" | "fake" | "rules" | "example";
 
 export type Status = {
   mode: Exclude<Mode, "example">;
@@ -18,11 +18,16 @@ export type Turn = {
   answer: string | null;
   push: string | null;
   push_answer: string | null;
+  /** One plain line on the final answer. Only the no-AI rules write these. */
+  comment?: string | null;
 };
 
 export type Move =
-  | { run: string; kind: "ask" | "push"; n: number; of: number; topic: string; text: string }
-  | { run: string; kind: "research" };
+  | { run: string; kind: "ask" | "push"; n: number; of: number; topic: string; text: string; comment?: string }
+  | { run: string; kind: "research"; comment?: string };
+
+/** A web search the person can run themselves. It is a search page, not a source. */
+export type Lookup = { angle: string; label: string; query: string; url: string };
 
 export type Side = "for" | "against" | "context";
 
@@ -74,7 +79,7 @@ export type Report = {
   guesses: string[];
   test: TestPlan | null;
   result: { number: number | null; outcome: Outcome | null };
-  notes: { limits: string[]; test_note: string | null };
+  notes: { limits: string[]; test_note: string | null; lookups?: Lookup[] };
   totals: { ms: number; input_tokens: number; output_tokens: number; searches: number; cost: number };
 };
 
