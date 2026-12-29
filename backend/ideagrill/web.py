@@ -1,10 +1,12 @@
 """Serving the built page, and answering only this computer's own page."""
 
+import hashlib
+import mimetypes
 from pathlib import Path
 from urllib.parse import urlsplit
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse
+from fastapi.responses import FileResponse, JSONResponse, PlainTextResponse, Response
 from starlette.datastructures import Headers, MutableHeaders
 
 from .config import ROOT
@@ -85,12 +87,29 @@ class Guard:
         await self.app(scope, receive, with_safety)
 
 
-def _file(folder: Path, name: str) -> FileResponse:
+def _path(folder: Path, name: str) -> Path:
     path = folder / name
     # A bare file name only, so a request cannot climb out of the folder.
     if Path(name).name != name or name.startswith(".") or not path.is_file():
         raise HTTPException(404, "Not found.")
-    return FileResponse(path)
+    return path
+
+
+def _file(folder: Path, name: str) -> FileResponse:
+    return FileResponse(_path(folder, name))
+
+
+def _fresh(path: Path) -> Response:
+    """A file that keeps its name from one build to the next: the browser asks each time whether it changed.
+
+    The tag is made from the content on purpose. FileResponse makes it from the file's date and size, and a host
+    can give every file one date: two builds of the page are the same size, so the old page would pass as current
+    while pointing at files the new build no longer has.
+    """
+    said = path.read_bytes()
+    kind = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
+    tag = hashlib.sha256(said).hexdigest()[:32]
+    return Response(said, media_type=kind, headers={"Cache-Control": "no-cache", "ETag": f'"{tag}"'})
 
 
 def add_page(app: FastAPI, web: Path) -> None:
@@ -99,7 +118,7 @@ def add_page(app: FastAPI, web: Path) -> None:
         index = web / "index.html"
         if not index.is_file():
             return PlainTextResponse(NOT_BUILT, status_code=503)
-        return FileResponse(index, headers={"Cache-Control": "no-cache"})
+        return _fresh(index)
 
     @app.get("/assets/{name}")
     def asset(name: str):
@@ -109,4 +128,4 @@ def add_page(app: FastAPI, web: Path) -> None:
     def root_file(name: str):
         if name not in _ROOT_FILES:
             raise HTTPException(404, "Not found.")
-        return _file(web, name)
+        return _fresh(_path(web, name))

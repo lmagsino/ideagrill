@@ -88,3 +88,34 @@ def test_a_post_that_is_not_json_is_refused_and_starts_nothing(tmp_path):
         reply = client.post("/api/runs", content=json.dumps(NEW_RUN), headers={"content-type": kind})
         assert reply.status_code == 415, kind
     assert client.get("/api/runs").json() == []
+
+
+def test_a_new_version_of_the_page_is_never_mistaken_for_the_old_one(tmp_path):
+    """A host can give every file the same date. Two builds of the page are the same length, so only what they say differs."""
+    import os
+
+    client = web_client(tmp_path)
+    dist = tmp_path / "dist"
+    same_date = (1_540_000_000, 1_540_000_000)
+    tags = {}
+    for name, path in (("index.html", "/"), ("theme.js", "/theme.js")):
+        file = dist / name
+        first = file.read_text(encoding="utf-8")
+        os.utime(file, same_date)
+        before = client.get(path)
+        file.write_text(first[:-1] + ("X" if first[-1] != "X" else "Y"), encoding="utf-8")
+        os.utime(file, same_date)
+        after = client.get(path)
+        assert before.headers["etag"] != after.headers["etag"], name
+        assert after.text != before.text, name
+        for reply in (before, after):
+            assert "last-modified" not in reply.headers, name
+            assert reply.headers["cache-control"] == "no-cache", name
+        tags[name] = after.headers["etag"]
+    assert all(tag.startswith('"') and tag.endswith('"') for tag in tags.values())
+
+
+def test_the_page_and_its_first_script_keep_their_types(tmp_path):
+    client = web_client(tmp_path)
+    assert client.get("/").headers["content-type"].startswith("text/html")
+    assert client.get("/theme.js").headers["content-type"].split(";")[0] in ("text/javascript", "application/javascript")
