@@ -140,6 +140,18 @@ def create_app(settings: Settings | None = None, ai=None, mode: str | None = Non
             # The reply carries the run, so the page can offer "Try again" without losing the answers so far.
             return JSONResponse(status_code=502, content={"message": AI_DOWN, "run": run_id})
 
+    def then_research(run_id: str, move):
+        """Start the research in the background once the questions are over. A failed call (not a dict) starts nothing."""
+        if isinstance(move, dict) and move.get("kind") == "research":
+            def job():
+                try:
+                    research.run(ctx, run_id)
+                except Exception:
+                    # research.run has already stored a plain error step and marked the run failed.
+                    pass
+            spawn(job)
+        return move
+
     @app.get("/api/status")
     def status():
         return {
@@ -160,13 +172,13 @@ def create_app(settings: Settings | None = None, ai=None, mode: str | None = Non
             raise HTTPException(409, stopped)
         profile = Profile(budget=body.budget, currency=body.currency, hours=body.hours, skills=body.skills)
         run_id = grill.create(ctx, body.idea, profile)
-        return with_ai(run_id, lambda: grill.resume(ctx, run_id))
+        return then_research(run_id, with_ai(run_id, lambda: grill.resume(ctx, run_id)))
 
     @app.post("/api/runs/{run_id}/next")
     def carry_on(run_id: str):
         run_or_404(run_id)
         try:
-            return with_ai(run_id, lambda: grill.resume(ctx, run_id))
+            return then_research(run_id, with_ai(run_id, lambda: grill.resume(ctx, run_id)))
         except grill.NothingToAnswer as error:
             raise HTTPException(409, str(error))
 
@@ -174,18 +186,9 @@ def create_app(settings: Settings | None = None, ai=None, mode: str | None = Non
     def answer(run_id: str, body: Answer):
         run_or_404(run_id)
         try:
-            move = with_ai(run_id, lambda: grill.answer(ctx, run_id, body.text))
+            return then_research(run_id, with_ai(run_id, lambda: grill.answer(ctx, run_id, body.text)))
         except grill.NothingToAnswer as error:
             raise HTTPException(409, str(error))
-        if move["kind"] == "research":
-            def job():
-                try:
-                    research.run(ctx, run_id)
-                except Exception:
-                    # research.run has already stored a plain error step and marked the run failed.
-                    pass
-            spawn(job)
-        return move
 
     @app.get("/api/runs/{run_id}/stream")
     def stream(run_id: str, after: int = 0):

@@ -13,6 +13,7 @@ from ideagrill.verdict import VERDICTS
 ANSWER = "Developers with a day job who have 3 unfinished side projects"
 NEW_RUN = {"idea": IDEA, "budget": 5000, "currency": "PHP", "hours": 6, "skills": "coding"}
 DAY_LIMIT = 2.00
+HERE = "http://127.0.0.1:8787"
 
 
 class NeverCalled:
@@ -26,7 +27,7 @@ def client_for(tmp_path, mode="fake", ai=None, examples_dir=None, **settings):
     settings = Settings(db_path=str(tmp_path / "runs.db"), **settings)
     app = create_app(settings=settings, ai=ai if ai is not None else FakeAI(), mode=mode, now=lambda: NOW,
                      spawn=lambda job: job(), examples_dir=examples_dir or tmp_path / "no-examples")
-    return TestClient(app)
+    return TestClient(app, base_url=HERE)
 
 
 def demo_client(tmp_path):
@@ -239,6 +240,35 @@ def test_when_the_ai_is_down_the_page_gets_a_plain_message_and_can_try_again(tmp
     failed = client.post("/api/runs", json=NEW_RUN)
     assert failed.status_code == 502
     assert "did not answer" in failed.json()["message"] and "secret" not in failed.text
-    again = client.post(f"/api/runs/{failed.json()['run']}/next")
+    again = client.post(f"/api/runs/{failed.json()['run']}/next", json={})
     assert again.status_code == 200 and again.json()["kind"] == "ask"
-    assert client.post(f"/api/runs/{failed.json()['run']}/next").status_code == 409
+    assert client.post(f"/api/runs/{failed.json()['run']}/next", json={}).status_code == 409
+
+
+class DownOnSecondAsk(FakeAI):
+    """Every later topic is already answered, and the first try at saying so fails."""
+
+    def __init__(self):
+        super().__init__(skip=("now", "pays", "smallest", "why_you"))
+        self.asks = 0
+
+    def ask(self, *args):
+        self.asks += 1
+        if self.asks == 2:
+            raise RuntimeError("down")
+        return super().ask(*args)
+
+
+def test_carrying_on_starts_the_research_when_no_question_is_left(tmp_path):
+    client = client_for(tmp_path, ai=DownOnSecondAsk())
+    run_id = client.post("/api/runs", json=NEW_RUN).json()["run"]
+    assert client.post(f"/api/runs/{run_id}/answer", json={"text": ANSWER}).status_code == 502
+    assert client.post(f"/api/runs/{run_id}/next", json={}).json()["kind"] == "research"
+    assert client.get(f"/api/runs/{run_id}").json()["status"] == "done"
+
+
+def test_an_idea_that_needs_no_questions_goes_straight_to_research(tmp_path):
+    client = client_for(tmp_path, ai=FakeAI(skip=("who", "now", "pays", "smallest", "why_you")))
+    move = client.post("/api/runs", json=NEW_RUN).json()
+    assert move["kind"] == "research"
+    assert client.get(f"/api/runs/{move['run']}").json()["status"] == "done"
