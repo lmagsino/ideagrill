@@ -197,3 +197,20 @@ def test_the_public_copy_sends_the_same_safety_headers(tmp_path):
     headers = site(tmp_path).get("/api/status").headers
     assert "default-src 'self'" in headers["content-security-policy"]
     assert headers["x-content-type-options"] == "nosniff"
+
+
+def test_a_host_that_passes_the_site_name_along_is_understood(tmp_path):
+    """A host can put its own inner name in Host and the name the visitor used in X-Forwarded-Host."""
+    client = site(tmp_path, base_url="http://inner-name.internal")
+    body = {"idea": IDEA, "answers": []}
+    behind = {"origin": SITE, "x-forwarded-host": "ideagrill.example"}
+    assert client.post("/api/play", json=body, headers=behind).status_code == 200
+    assert client.post("/api/play", json=body, headers={"origin": SITE}).status_code == 403
+    assert client.post("/api/play", json=body, headers={**behind, "origin": "https://evil.example"}).status_code == 403
+
+
+def test_the_copy_on_one_computer_does_not_trust_a_passed_along_name(tmp_path):
+    app = create_app(settings=Settings(db_path=str(tmp_path / "runs.db")), examples_dir=tmp_path / "none", web_dir=tmp_path / "no-page")
+    local = TestClient(app, base_url="http://127.0.0.1:8787")
+    passed = {"origin": "https://evil.example", "x-forwarded-host": "evil.example"}
+    assert local.post("/api/runs", json={"idea": IDEA}, headers=passed).status_code == 403

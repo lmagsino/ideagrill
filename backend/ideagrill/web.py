@@ -40,8 +40,14 @@ def refusal(method: str, headers: Headers, public: bool = False) -> tuple[int, s
     origin = headers.get("origin")
     if origin is not None:
         sender = _name(origin, has_scheme=True)
-        # The public copy has no fixed name, so a post must come from a page served under the name it was sent to.
-        if (sender is None or sender != host) if public else (sender not in OWN_NAMES):
+        if public:
+            # The public copy has no fixed name, so a post must come from a page served under the name it was sent to.
+            # A host may keep that name in X-Forwarded-Host. A page on another site cannot set that header.
+            served_as = {host, _name(headers.get("x-forwarded-host", ""), has_scheme=False)} - {None}
+            refused = sender not in served_as
+        else:
+            refused = sender not in OWN_NAMES
+        if refused:
             return 403, "This request came from another site, so it was refused."
     # A plain form on another site can post without asking first, but it cannot send JSON.
     if not headers.get("content-type", "").lower().startswith("application/json"):
