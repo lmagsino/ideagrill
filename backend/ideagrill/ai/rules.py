@@ -153,7 +153,7 @@ def lookups(idea: str) -> list[dict]:
     made = []
     for angle, label in ANGLES:
         query = _QUERIES[angle].format(k=k)
-        made.append({"angle": angle, "label": label, "query": query, "url": SEARCH + quote_plus(query)})
+        made.append({"angle": angle, "label": label[:1].upper() + label[1:], "query": query, "url": SEARCH + quote_plus(query)})
     return made
 
 

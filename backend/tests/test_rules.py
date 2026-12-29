@@ -107,7 +107,7 @@ def test_one_search_link_for_each_angle_built_from_the_idea():
     for link in links:
         assert link["url"].startswith("https://duckduckgo.com/?q=")
         assert "dental" in link["query"] and "dental" in link["url"]
-        assert link["label"]
+        assert link["label"][0].isupper()
 
 
 def test_a_whole_run_looks_nothing_up_and_costs_nothing(ctx):
@@ -188,3 +188,4 @@ def test_examples_only_can_still_be_chosen():
 def test_a_key_still_means_live_unless_rules_are_chosen():
     assert _choose_ai(Settings(api_key="k"))[1] == "live"
     assert _choose_ai(Settings(api_key="k", ai="rules"))[1] == "rules"
+
