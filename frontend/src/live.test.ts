@@ -71,4 +71,11 @@ describe("live steps", () => {
     expect(state.ended).toBe("failed");
     expect(state.rail.map((line) => line.tone)).toEqual(["warn", "warn", "warn"]);
   });
+
+  it("says plainly when nothing was looked up", () => {
+    const live = run([step(1, "manual", "No AI is set up, so nothing was looked up.", { lookups: [] }), step(2, "verdict", "Test it", { reason: "r" }), step(3, "done", "Report ready")]);
+    expect(live.manual).toBe(true);
+    expect(live.rail[0]).toMatchObject({ key: "No AI", tone: "warn" });
+    expect(run([step(1, "search", "a query")]).manual).toBe(false);
+  });
 });

@@ -16,19 +16,21 @@ export type Live = {
   blocked: number;
   stopped: string | null;
   ended: "done" | "failed" | null;
+  /** True when the run had no AI, so nothing was looked up. */
+  manual: boolean;
 };
 
 const KEYS: Record<string, string> = {
   brief: "Brief", angle: "Angle", search: "Search", read: "Read", card: "Card", guess: "Guess", check: "Check",
   blocked: "Blocked", limit: "Limit", judge: "Judge", test: "Test", verdict: "Verdict", done: "Done", error: "Stopped",
-  spent: "Cost",
+  spent: "Cost", manual: "No AI",
 };
 // The questions have their own screen. "now" only feeds the line that says what is happening.
 const NOT_IN_LOG = new Set(["ask", "review", "skip", "now"]);
 const SIDES = new Set(["for", "against", "context"]);
 
 export function start(): Live {
-  return { last: 0, now: "", rail: [], cards: [], guesses: [], searches: 0, cost: 0, verdict: null, reason: null, limits: [], blocked: 0, stopped: null, ended: null };
+  return { last: 0, now: "", rail: [], cards: [], guesses: [], searches: 0, cost: 0, verdict: null, reason: null, limits: [], blocked: 0, stopped: null, ended: null, manual: false };
 }
 
 function asCard(data: StepEvent["data"]): Card | null {
@@ -60,6 +62,10 @@ export function fold(state: Live, step: StepEvent): Live {
     }
     case "guess":
       if (step.label && !state.guesses.includes(step.label)) next.guesses = [...state.guesses, step.label];
+      break;
+    case "manual":
+      next.manual = true;
+      tone = "warn";
       break;
     case "blocked":
       next.blocked = state.blocked + 1;
