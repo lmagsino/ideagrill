@@ -16,6 +16,10 @@ type Props = {
   examples: ExampleSummary[];
   /** False where no idea can be started or kept, so the list of the person's own ideas is left out. */
   own: boolean;
+  /** The heading over the person's own ideas, which says where they are kept. */
+  ownTitle: string;
+  /** Given on the public copy, where the list lives in the browser and the person can remove it. */
+  onForget?: () => void;
   theme: string;
   onTheme: () => void;
   /** On a phone the list is a drawer. */
@@ -25,7 +29,7 @@ type Props = {
   closeButton: RefObject<HTMLButtonElement | null>;
 };
 
-export function Side({ here, runs, examples, own, theme, onTheme, drawer, open, onClose, closeButton }: Props) {
+export function Side({ here, runs, examples, own, ownTitle, onForget, theme, onTheme, drawer, open, onClose, closeButton }: Props) {
   const current = (route: string) => (here === route || here.startsWith(`${route}/`) ? "page" : undefined);
   return (
     <aside className={open ? "side open" : "side"} inert={drawer && !open} aria-label="Ideas">
@@ -48,7 +52,7 @@ export function Side({ here, runs, examples, own, theme, onTheme, drawer, open, 
       <nav aria-label="Conversations">
         {own && (
           <div>
-            <h2 className="label">Your ideas · kept on this computer</h2>
+            <h2 className="label">{ownTitle}</h2>
             {runs && runs.length === 0 && <p className="none">Nothing yet. Your grilled ideas will show here.</p>}
             <ul>
               {(runs ?? []).map((run) => (
@@ -60,6 +64,13 @@ export function Side({ here, runs, examples, own, theme, onTheme, drawer, open, 
                 </li>
               ))}
             </ul>
+            {onForget && runs && runs.length > 0 && (
+              <p className="none">
+                <button className="linkish" type="button" onClick={onForget}>
+                  Remove them from this browser
+                </button>
+              </p>
+            )}
           </div>
         )}
         {examples.length > 0 && (

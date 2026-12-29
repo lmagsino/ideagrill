@@ -277,7 +277,7 @@ export function RunChat({ id, status, onChange }: { id: string; status: Status |
             reportHref={`${here}/report`}
             again={status?.mode !== "demo"}
             save={(number) => api.result(id, number)}
-            paste={status?.mode === "rules" && (run.mode === "rules" || run.mode === "pasted") ? { run: id, onPasted: pasted } : undefined}
+            paste={status?.mode === "rules" && !status.public && (run.mode === "rules" || run.mode === "pasted") ? { run: id, onPasted: pasted } : undefined}
           />
         </Last>
       </div>

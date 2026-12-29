@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { api, ApiError, say } from "../api";
 import { Composer } from "../components/Composer";
 import type { ExampleSummary, Status } from "../types";
+import { finePrint, FULL_APP } from "../where";
 
 // Earlier versions kept a budget, hours and skills on this device. Nothing asks for them now, so they are cleared.
 const OLD_KEPT = "ig-profile";
@@ -11,13 +12,6 @@ const LEDE: Record<string, string> = {
   demo: "This copy only shows the saved examples. Open one from the list to see how a grill goes.",
 };
 const LEDE_AI = "Say it the way you would tell a friend. You get hard questions, both sides from the web, and one small test to run.";
-
-const FINE: Record<string, string> = {
-  rules: "No AI is used. Nothing leaves this computer unless you open one of the search links at the end.",
-  fake: "Scripted test run. Nothing is sent anywhere and nothing is researched.",
-  demo: "",
-};
-const FINE_AI = "Your idea goes to an AI service and becomes web searches, so leave out secrets.";
 
 export function NewChat({ status, examples }: { status: Status | null; examples: ExampleSummary[] }) {
   const [idea, setIdea] = useState("");
@@ -97,8 +91,16 @@ export function NewChat({ status, examples }: { status: Status | null; examples:
         </p>
       )}
       <p className="fine">
-        No score. No promises. {FINE[mode] ?? FINE_AI}
+        No score. No promises. {finePrint(mode, status?.public === true)}
       </p>
+      {status?.public && (
+        <p className="fine">
+          The full app runs on your own computer. It can also check a reply from an AI chat you already use.{" "}
+          <a href={FULL_APP} target="_blank" rel="noopener noreferrer">
+            Get it on GitHub
+          </a>
+        </p>
+      )}
 
       {examples.length > 0 && (
         <div className="starters">

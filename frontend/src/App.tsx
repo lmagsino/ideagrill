@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { api } from "./api";
+import { api, onThisComputer } from "./api";
 import { Mark } from "./components/Messages";
 import { Side } from "./components/Side";
 import { NewChat } from "./screens/NewChat";
 import { ExampleReport, RunReport } from "./screens/ReportPage";
 import { ExampleChat, RunChat } from "./screens/Thread";
 import type { ExampleSummary, PastRun, Status } from "./types";
+import { listTitle, noAiNote, notConnected } from "./where";
 
 function parts(hash: string): string[] {
   return hash
@@ -130,6 +131,15 @@ export function App() {
   }, [open]);
   const shut = () => setOpen(false);
 
+  const isPublic = status?.public === true;
+  function forget() {
+    if (!window.confirm("Remove every idea kept in this browser? This cannot be undone.")) return;
+    api.forget();
+    setRuns([]);
+    setChanges((n) => n + 1);
+    window.location.hash = "#/";
+  }
+
   function switchTheme() {
     const next = theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
@@ -150,7 +160,7 @@ export function App() {
 
   return (
     <div className="shell">
-      <Side here={where} runs={runs} examples={examples} own={own} theme={theme} onTheme={switchTheme} drawer={drawer} open={open} onClose={shut} closeButton={closeButton} />
+      <Side here={where} runs={runs} examples={examples} own={own} ownTitle={listTitle(isPublic, !isPublic || api.lasting())} onForget={isPublic ? forget : undefined} theme={theme} onTheme={switchTheme} drawer={drawer} open={open} onClose={shut} closeButton={closeButton} />
       {open && <button className="scrim" type="button" tabIndex={-1} aria-label="Close the list" onClick={shut} />}
 
       <div className="main" inert={drawer && open}>
@@ -166,11 +176,9 @@ export function App() {
           </a>
         </header>
 
-        {down && <Banner label="Not connected" text="The app's server did not answer. Start it, then reload this page." />}
+        {down && <Banner label="Not connected" text={notConnected(onThisComputer())} />}
         {status?.mode === "demo" && status.block && <Banner label="Examples only" text={status.block} />}
-        {status?.mode === "rules" && (
-          <Banner label="No AI" text="The questions and comments come from fixed rules, not from an AI, and the app looks nothing up itself. After the questions you can paste a reply from an AI chat you already use. The app then checks its quotes." />
-        )}
+        {status?.mode === "rules" && <Banner label={isPublic ? "No AI · public copy" : "No AI"} text={noAiNote(isPublic)} />}
         {status?.mode === "fake" && (
           <Banner label="Scripted test run" text="Nothing here was researched. The answers come from a script, so the app can be tried without an AI service." />
         )}
