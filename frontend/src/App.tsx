@@ -1,9 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api } from "./api";
-import { Home } from "./screens/Home";
-import { Past } from "./screens/Past";
-import { ExamplePage, RunPage } from "./screens/Run";
-import type { Status } from "./types";
+import { Mark } from "./components/Messages";
+import { Side } from "./components/Side";
+import { NewChat } from "./screens/NewChat";
+import { ExampleReport, RunReport } from "./screens/ReportPage";
+import { ExampleChat, RunChat } from "./screens/Thread";
+import type { ExampleSummary, PastRun, Status } from "./types";
 
 function parts(hash: string): string[] {
   return hash
@@ -32,15 +34,26 @@ function useRoute(): string[] {
   return parts(hash);
 }
 
+const DRAWER = "(max-width: 56rem)";
+
+function useDrawer(): boolean {
+  const [drawer, setDrawer] = useState(() => window.matchMedia(DRAWER).matches);
+  useEffect(() => {
+    const query = window.matchMedia(DRAWER);
+    const changed = () => setDrawer(query.matches);
+    query.addEventListener("change", changed);
+    return () => query.removeEventListener("change", changed);
+  }, []);
+  return drawer;
+}
+
 function Banner({ label, text }: { label: string; text: string }) {
   return (
     <div className="note">
-      <div className="wrap">
-        <p>
-          <span className="label">{label}</span>
-          {text}
-        </p>
-      </div>
+      <p className="col">
+        <span className="label">{label}</span>
+        {text}
+      </p>
     </div>
   );
 }
@@ -48,9 +61,16 @@ function Banner({ label, text }: { label: string; text: string }) {
 export function App() {
   const route = useRoute();
   const where = route.join("/");
+  const drawer = useDrawer();
   const [status, setStatus] = useState<Status | null>(null);
   const [down, setDown] = useState(false);
+  const [runs, setRuns] = useState<PastRun[] | null>(null);
+  const [examples, setExamples] = useState<ExampleSummary[]>([]);
+  const [changes, setChanges] = useState(0);
+  const [open, setOpen] = useState(false);
   const [theme, setTheme] = useState(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
 
   // Asked again on each move between screens, so the limits and the spend shown are current.
   useEffect(() => {
@@ -64,6 +84,52 @@ export function App() {
     };
   }, [where]);
 
+  useEffect(() => {
+    let current = true;
+    api.examples().then(
+      (list) => current && setExamples(list),
+      () => undefined,
+    );
+    return () => {
+      current = false;
+    };
+  }, []);
+
+  const own = status !== null && status.mode !== "demo";
+  useEffect(() => {
+    if (!own) return;
+    let current = true;
+    api.runs().then(
+      (list) => current && setRuns(list),
+      () => undefined,
+    );
+    return () => {
+      current = false;
+    };
+  }, [own, where, changes]);
+
+  // The drawer closes on every move, and when the window grows wide enough to show the list beside the page.
+  useEffect(() => setOpen(false), [where, drawer]);
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    // Focus moves in with the drawer and back to the button that opened it. Both wait for the draw that lifts "inert".
+    if (!open) {
+      if (wasOpen.current) menuButton.current?.focus();
+      wasOpen.current = false;
+      return;
+    }
+    wasOpen.current = true;
+    closeButton.current?.focus();
+    document.body.style.overflow = "hidden";
+    const keys = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", keys);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", keys);
+    };
+  }, [open]);
+  const shut = () => setOpen(false);
+
   function switchTheme() {
     const next = theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = next;
@@ -75,47 +141,42 @@ export function App() {
     setTheme(next);
   }
 
-  let screen = <Home status={status} />;
-  if (route[0] === "run" && route[1]) screen = <RunPage id={route[1]} view={route[2] ?? ""} status={status} />;
-  else if (route[0] === "example" && route[1]) screen = <ExamplePage slug={route[1]} view={route[2] ?? ""} status={status} />;
-  else if (route[0] === "past") screen = <Past />;
+  let screen = <NewChat status={status} examples={examples} />;
+  if (route[0] === "run" && route[1]) {
+    screen = route[2] === "report" ? <RunReport id={route[1]} status={status} /> : <RunChat id={route[1]} status={status} onChange={() => setChanges((n) => n + 1)} />;
+  } else if (route[0] === "example" && route[1]) {
+    screen = route[2] === "report" ? <ExampleReport slug={route[1]} /> : <ExampleChat slug={route[1]} status={status} />;
+  }
 
   return (
-    <>
-      <header className="wrap bar">
-        <a className="brand" href="#/">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <g fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-              <path d="M4.5 16.5 14.5 4.5" />
-              <path d="M9 19.5 19.5 7" />
-              <path d="M14 21.5 21.5 12.5" />
-            </g>
-          </svg>
-          Idea Grill
-        </a>
-        <nav className="bar-right" aria-label="Main">
-          {status && status.mode !== "demo" && (
-            <a className="link" href="#/past">
-              Past reports
-            </a>
-          )}
-          <button className="btn ghost" type="button" onClick={switchTheme} aria-label="Switch between light and dark">
-            {theme === "dark" ? "Light" : "Dark"}
+    <div className="shell">
+      <Side here={where} runs={runs} examples={examples} own={own} theme={theme} onTheme={switchTheme} drawer={drawer} open={open} onClose={shut} closeButton={closeButton} />
+      {open && <button className="scrim" type="button" tabIndex={-1} aria-label="Close the list" onClick={shut} />}
+
+      <div className="main" inert={drawer && open}>
+        <header className="top">
+          <button className="icon" type="button" ref={menuButton} onClick={() => setOpen(true)} aria-label="Open the list of ideas" aria-expanded={open}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
           </button>
-        </nav>
-      </header>
+          <a className="brand" href="#/">
+            <Mark />
+            Idea Grill
+          </a>
+        </header>
 
-      {down && <Banner label="Not connected" text="The app's server did not answer. Start it, then reload this page." />}
-      {status?.mode === "demo" && status.block && <Banner label="Examples only" text={status.block} />}
-      {status?.mode === "fake" && (
-        <Banner label="Scripted test run" text="Nothing here was researched. The answers come from a script, so the app can be tried without an AI service." />
-      )}
+        {down && <Banner label="Not connected" text="The app's server did not answer. Start it, then reload this page." />}
+        {status?.mode === "demo" && status.block && <Banner label="Examples only" text={status.block} />}
+        {status?.mode === "rules" && (
+          <Banner label="No AI" text="The questions and comments come from fixed rules, not from an AI. Nothing is looked up on the web, so a verdict here rests on your answers only." />
+        )}
+        {status?.mode === "fake" && (
+          <Banner label="Scripted test run" text="Nothing here was researched. The answers come from a script, so the app can be tried without an AI service." />
+        )}
 
-      <main>{screen}</main>
-
-      <footer className="wrap narrow">
-        <p>Idea Grill never gives a score and never predicts success.</p>
-      </footer>
-    </>
+        <main>{screen}</main>
+      </div>
+    </div>
   );
 }

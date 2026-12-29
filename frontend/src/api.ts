@@ -59,6 +59,7 @@ export const streams = {
   run: (run: string) => (after: number) => `/api/runs/${id(run)}/stream?after=${after}`,
   // A saved example replays with pauses. After a dropped connection it catches up at once instead.
   example: (slug: string) => (after: number) => `/api/examples/${id(slug)}/stream${after ? "?fast=1" : ""}`,
+  exampleAtOnce: (slug: string) => () => `/api/examples/${id(slug)}/stream?fast=1`,
 };
 
 type Watcher = { step(step: StepEvent): void; end(status: string): void; lost(): void };

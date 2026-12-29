@@ -91,13 +91,53 @@ function Evidence({ side, title, cards, cut }: { side: "for" | "against"; title:
   );
 }
 
+/** The one test: what to do, the most to spend, the date, and the number that means stop. */
+export function TestBox({ report, cut = (text) => text }: { report: Report; cut?: Cut }) {
+  const test = report.test;
+  if (!test) return null;
+  const rule = stopRule({ ...test, measure: cut(test.measure, PAPER.measure) });
+  return (
+    <div className="test">
+      <div className="test-head">
+        <span className="label">The one test</span>
+        <span className="label">Aims at line {test.aims_at}</span>
+      </div>
+      <div className="test-body">
+        <p className="test-do">
+          <span className="label">Do this</span>
+          {cut(test.do, PAPER.todo)}
+        </p>
+        <div className="test-grid">
+          <div>
+            <span className="label">Spend at most</span>
+            <span className="big">{money(test.max_cost, test.currency)}</span>
+            <span className="small">of your {money(report.profile.budget, report.profile.currency)}</span>
+          </div>
+          <div>
+            <span className="label">By</span>
+            <span className="big">{shortDay(test.by)}</span>
+            <span className="small">
+              {test.by.slice(0, 4)} · {daysBetween(report.created_at, test.by)} days after this report
+            </span>
+          </div>
+          <div className="stop">
+            <span className="label">Stop if</span>
+            <span className="big">{rule.big}</span>
+            <span className="small">{rule.small}</span>
+          </div>
+        </div>
+      </div>
+      {report.notes.test_note && <p className="test-note">{report.notes.test_note}</p>}
+    </div>
+  );
+}
+
 export function Sheet({ report, tight = false }: { report: Report; tight?: boolean }) {
   const cut: Cut = (text, max) => (tight ? brief(text, max) : text);
   const all = [...report.cards.for, ...report.cards.against, ...report.cards.other];
   const cards: ByNumber = new Map(all.map((card) => [card.n, card]));
-  const test = report.test;
+  const lookups = report.notes.lookups ?? [];
   const others = tight ? report.cards.other.slice(0, OTHERS_ON_PAPER) : report.cards.other;
-  const rule = test ? stopRule({ ...test, measure: cut(test.measure, PAPER.measure) }) : null;
   const field = report.field;
 
   return (
@@ -124,40 +164,7 @@ export function Sheet({ report, tight = false }: { report: Report; tight?: boole
         ))}
       </ul>
 
-      {test && rule && (
-        <div className="test">
-          <div className="test-head">
-            <span className="label">The one test</span>
-            <span className="label">Aims at line {test.aims_at}</span>
-          </div>
-          <div className="test-body">
-            <p className="test-do">
-              <span className="label">Do this</span>
-              {cut(test.do, PAPER.todo)}
-            </p>
-            <div className="test-grid">
-              <div>
-                <span className="label">Spend at most</span>
-                <span className="big">{money(test.max_cost, test.currency)}</span>
-                <span className="small">of your {money(report.profile.budget, report.profile.currency)}</span>
-              </div>
-              <div>
-                <span className="label">By</span>
-                <span className="big">{shortDay(test.by)}</span>
-                <span className="small">
-                  {test.by.slice(0, 4)} · {daysBetween(report.created_at, test.by)} days after this report
-                </span>
-              </div>
-              <div className="stop">
-                <span className="label">Stop if</span>
-                <span className="big">{rule.big}</span>
-                <span className="small">{rule.small}</span>
-              </div>
-            </div>
-          </div>
-          {report.notes.test_note && <p className="test-note">{report.notes.test_note}</p>}
-        </div>
-      )}
+      <TestBox report={report} cut={cut} />
 
       <div className="pair">
         <div>
@@ -214,77 +221,94 @@ export function Sheet({ report, tight = false }: { report: Report; tight?: boole
         </div>
       </div>
 
-      <h2>The field</h2>
-      {field && field.options.length > 0 ? (
-        <table>
-          <thead>
-            <tr>
-              <th className="label">Option</th>
-              <th className="label">What it does</th>
-              <th className="label">Price</th>
-              <th className="label">Main complaint</th>
-            </tr>
-          </thead>
-          <tbody>
-            {field.options.map((option) => (
-              <tr key={option.name}>
-                <td data-label="Option">
-                  <span>{cut(option.name, PAPER.name)}</span>
-                </td>
-                <FieldCell label="Does" value={option.does} cards={cards} cut={cut} />
-                <FieldCell label="Price" value={option.price} cards={cards} cut={cut} />
-                <FieldCell label="Complaint" value={option.complaint} cards={cards} cut={cut} />
-              </tr>
+      {lookups.length > 0 ? (
+        <>
+          <h2>Look it up yourself</h2>
+          <p className="aux">Nothing was looked up for this report, because no AI was used. Each line is a web search to run yourself. Read both sides before you spend.</p>
+          <ul className="looks">
+            {lookups.map((lookup) => (
+              <li key={lookup.angle}>
+                <Source url={lookup.url}>{lookup.label}</Source>
+                <span className="query">{lookup.query}</span>
+              </li>
             ))}
-          </tbody>
-        </table>
+          </ul>
+        </>
       ) : (
-        <p className="empty">No existing option was found with a source.</p>
-      )}
-      {field && field.findings.length > 0 && (
-        <ul className="plain findings">
-          {field.findings.map((finding) => (
-            <li key={finding.text}>
-              {cut(finding.text, PAPER.finding)}
-              {finding.cards.map((n) => (
-                <Ref key={n} n={n} cards={cards} />
+        <>
+          <h2>The field</h2>
+          {field && field.options.length > 0 ? (
+            <table>
+              <thead>
+                <tr>
+                  <th className="label">Option</th>
+                  <th className="label">What it does</th>
+                  <th className="label">Price</th>
+                  <th className="label">Main complaint</th>
+                </tr>
+              </thead>
+              <tbody>
+                {field.options.map((option) => (
+                  <tr key={option.name}>
+                    <td data-label="Option">
+                      <span>{cut(option.name, PAPER.name)}</span>
+                    </td>
+                    <FieldCell label="Does" value={option.does} cards={cards} cut={cut} />
+                    <FieldCell label="Price" value={option.price} cards={cards} cut={cut} />
+                    <FieldCell label="Complaint" value={option.complaint} cards={cards} cut={cut} />
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          ) : (
+            <p className="empty">No existing option was found with a source.</p>
+          )}
+          {field && field.findings.length > 0 && (
+            <ul className="plain findings">
+              {field.findings.map((finding) => (
+                <li key={finding.text}>
+                  {cut(finding.text, PAPER.finding)}
+                  {finding.cards.map((n) => (
+                    <Ref key={n} n={n} cards={cards} />
+                  ))}
+                </li>
               ))}
-            </li>
-          ))}
-        </ul>
-      )}
+            </ul>
+          )}
 
-      <h2>Evidence</h2>
-      <div className="ev-grid">
-        <Evidence side="for" title="For" cards={report.cards.for} cut={cut} />
-        <Evidence side="against" title="Against" cards={report.cards.against} cut={cut} />
-      </div>
-      {report.guesses.length > 0 && (
-        <p className="aux">
-          <span className="label">Guesses · no source</span>
-          {report.guesses.map((guess) => cut(guess, PAPER.guess)).join(" ")}
-        </p>
-      )}
-      {report.cards.other.length > 0 && (
-        <p className="aux">
-          <span className="label">Other sources</span>
-          {others.map((card, i) => (
-            <span key={card.n}>
-              {i > 0 && " · "}
-              {card.n}{" "}
-              <Source url={card.url}>
-                <Address url={card.url} />
-              </Source>
-            </span>
-          ))}
-          {others.length < report.cards.other.length && ` · and ${report.cards.other.length - others.length} more, listed on screen`}
-        </p>
-      )}
-      {report.cards.more > 0 && (
-        <p className="aux">
-          <span className="label">Not shown</span>
-          {report.cards.more} more checked {report.cards.more === 1 ? "card" : "cards"}. Each side shows its strongest four.
-        </p>
+          <h2>Evidence</h2>
+          <div className="ev-grid">
+            <Evidence side="for" title="For" cards={report.cards.for} cut={cut} />
+            <Evidence side="against" title="Against" cards={report.cards.against} cut={cut} />
+          </div>
+          {report.guesses.length > 0 && (
+            <p className="aux">
+              <span className="label">Guesses · no source</span>
+              {report.guesses.map((guess) => cut(guess, PAPER.guess)).join(" ")}
+            </p>
+          )}
+          {report.cards.other.length > 0 && (
+            <p className="aux">
+              <span className="label">Other sources</span>
+              {others.map((card, i) => (
+                <span key={card.n}>
+                  {i > 0 && " · "}
+                  {card.n}{" "}
+                  <Source url={card.url}>
+                    <Address url={card.url} />
+                  </Source>
+                </span>
+              ))}
+              {others.length < report.cards.other.length && ` · and ${report.cards.other.length - others.length} more, listed on screen`}
+            </p>
+          )}
+          {report.cards.more > 0 && (
+            <p className="aux">
+              <span className="label">Not shown</span>
+              {report.cards.more} more checked {report.cards.more === 1 ? "card" : "cards"}. Each side shows its strongest four.
+            </p>
+          )}
+        </>
       )}
     </article>
   );

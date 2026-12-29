@@ -9,18 +9,19 @@ import type { Outcome, Report } from "../types";
 type Props = {
   report: Report;
   note: { label: string; text: string } | null;
-  stepsHref: string;
+  backHref: string;
   save: (number: number) => Promise<{ number: number; outcome: Outcome }>;
 };
 
 function totals(report: Report): string {
   if (report.mode === "example") return "Saved example. No AI call was made and nothing was spent.";
   if (report.mode === "fake") return "Scripted run. No AI call was made and nothing was spent.";
+  if (report.mode === "rules") return "No AI was used. Nothing was looked up and nothing was spent.";
   const { searches, ms, input_tokens, output_tokens, cost } = report.totals;
   return `${searches} searches · ${seconds(ms)} of AI time · ${(input_tokens + output_tokens).toLocaleString("en-US")} tokens · ${usd(cost)}`;
 }
 
-export function ReportView({ report, note, stepsHref, save }: Props) {
+export function ReportView({ report, note, backHref, save }: Props) {
   const [copy, setCopy] = useState("Copy");
   const paper = useRef<HTMLDivElement>(null);
   const tight = usePrintFit(paper, report);
@@ -82,7 +83,7 @@ export function ReportView({ report, note, stepsHref, save }: Props) {
           </details>
           <p className="totals">{totals(report)}</p>
           <p>
-            <a href={stepsHref}>See every step it took</a>
+            <a href={backHref}>Back to the conversation and every step it took</a>
           </p>
         </div>
       </section>
