@@ -305,6 +305,13 @@ def test_the_test_aims_at_the_weakest_line(make_ctx):
     assert (made["test"]["aims_at"], made["test"]["aims_at_text"]) == (2, LINES[1])
 
 
+def test_with_nobody_named_the_test_aims_at_line_one(make_ctx):
+    nobody = Brief(facts=[], person="everyone", must_be_true=LINES)
+    _, _, made = finish(make_ctx, FakeAI(brief=nobody, research=evidence(), checks=paid_check()))
+    assert made["assumptions"][1]["standing"] == "contradicted"
+    assert made["test"]["aims_at"] == 1
+
+
 def test_every_step_is_stored_with_time_tokens_and_cost(make_ctx, store):
     ai = FakeAI(brief=BRIEF, research=evidence())
     _, run_id, made = finish(make_ctx, ai)

@@ -293,6 +293,9 @@ def _run(ctx: Ctx, run_id: str) -> None:
 
     # 5. One test, aimed at the weakest line. A plan that fails the checks is never shown.
     weakest = min(stands, key=lambda line: (_WEAKEST_FIRST.index(line["standing"]), line["n"]))
+    if not checklist.person_named:
+        # With nobody named there is no one to test the other lines on, so the test goes after line 1.
+        weakest = stands[0]
 
     def faults(plan) -> list[str]:
         found = smalltest.problems(plan, budget=profile.budget, currency=profile.currency, today=today, window_days=settings.window_days)
