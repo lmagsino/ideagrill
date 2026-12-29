@@ -82,3 +82,17 @@ def test_a_reply_over_the_size_limit_is_refused_not_cut():
     with pytest.raises(bridge.Unreadable) as refused:
         bridge.parse(json.dumps(GOOD) + " " * bridge.MAX_REPLY, len(LINES))
     assert "too long" in str(refused.value)
+
+
+@pytest.mark.parametrize("url", [
+    "http://127.0.0.1:8787/api/runs", "http://localhost/admin", "http://[::1]/", "http://10.0.0.5/", "http://router/",
+    "https://user:pw@ok.example.org/x", "https://ok.example.org:8443/x", "http://printer.local/", "https://",
+])
+def test_an_address_that_is_not_an_ordinary_web_address_is_never_kept_as_a_link(url):
+    made = bridge.parse(json.dumps({"findings": [{**FINDING, "url": url}]}), len(LINES))
+    assert made.findings[0]["url"] == ""
+
+
+@pytest.mark.parametrize("url", ["https://ok.example.org/x?y=1", "http://ok.example.org", "https://sub.ok.example.org:443/a"])
+def test_an_ordinary_web_address_is_kept(url):
+    assert bridge.parse(json.dumps({"findings": [{**FINDING, "url": url}]}), len(LINES)).findings[0]["url"] == url

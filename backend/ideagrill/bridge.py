@@ -4,9 +4,11 @@ The app writes a prompt to paste into that chat, and reads the reply that is pas
 The reply is untrusted text: every value is checked here, and every quote is checked against its page later.
 """
 
+import ipaddress
 import json
 import re
 from dataclasses import dataclass, field
+from urllib.parse import urlsplit
 
 MAX_REPLY = 200_000
 MAX_FINDINGS = 20
@@ -91,6 +93,25 @@ def _object(text: str):
     return None
 
 
+def _web_address(value) -> str:
+    """The address, or nothing when it is not an ordinary one. A reply must not put a link to this computer on the page."""
+    url = value.strip() if isinstance(value, str) else ""
+    try:
+        parts = urlsplit(url)
+        host, port = parts.hostname or "", parts.port
+    except ValueError:
+        return ""
+    if parts.scheme not in ("http", "https") or len(url) > MAX_URL or parts.username or parts.password or port not in (None, 80, 443):
+        return ""
+    try:
+        ipaddress.ip_address(host)
+        return ""
+    except ValueError:
+        pass
+    named = "." in host and not host.endswith((".local", ".localhost", ".internal", ".lan", ".home"))
+    return url if named else ""
+
+
 def _text(value, limit=MAX_TEXT) -> str:
     return " ".join(value.split())[:limit] if isinstance(value, str) else ""
 
@@ -109,14 +130,12 @@ def parse(text: str, line_count: int) -> Reply:
     for item in listed if isinstance(listed, list) else []:
         if not isinstance(item, dict) or not _text(item.get("claim")):
             continue
-        url = item.get("url") if isinstance(item.get("url"), str) else ""
-        url = url.strip() if url.strip().lower().startswith(("http://", "https://")) and len(url) <= MAX_URL else ""
         side = str(item.get("side") or "").lower()
         line = item.get("line")
         findings.append({
             "side": side if side in ("for", "against") else "context",
             "line": line if isinstance(line, int) and not isinstance(line, bool) and 1 <= line <= line_count else None,
-            "claim": _text(item.get("claim")), "quote": _text(item.get("quote"), 600), "url": url,
+            "claim": _text(item.get("claim")), "quote": _text(item.get("quote"), 600), "url": _web_address(item.get("url")),
             "kind": item.get("kind") if item.get("kind") in _KINDS else "said",
         })
     findings = findings[:MAX_FINDINGS]
