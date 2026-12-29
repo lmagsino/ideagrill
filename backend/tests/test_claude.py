@@ -4,7 +4,7 @@ import pytest
 from shared import IDEA, PROFILE
 
 from ideagrill import grill, prompts, report, research
-from ideagrill.ai.base import Usage
+from ideagrill.ai.base import Profile, Usage
 from ideagrill.ai.claude import API_ADDRESS, AIError, ClaudeAI, parse_research, usage_of
 from ideagrill.verdict import CHANGE_FIRST
 
@@ -178,6 +178,37 @@ def test_every_other_job_asks_for_json_and_gets_no_tools(job, args, system):
     assert "tools" not in request
     assert request["output_config"]["format"]["type"] == "json_schema"
     assert request["output_config"]["format"]["schema"]["additionalProperties"] is False
+
+
+def sent(job, *args):
+    client = Canned([answer({})])
+    getattr(ClaudeAI("k", MODEL, client=client), job)(*args)
+    return json.loads(client.requests[0]["messages"][0]["content"])
+
+
+LINE = {"n": 1, "text": "x", "standing": "not found"}
+
+
+@pytest.mark.parametrize("job, args", [
+    ("ask", (IDEA, Profile(), [], "who")),
+    ("brief", (IDEA, Profile(), [])),
+    ("judge", ({}, Profile(), [], [])),
+    ("write_test", ({}, Profile(), LINE, "2026-12-29", "2027-01-12", [])),
+])
+def test_with_only_the_idea_the_ai_is_told_nothing_was_given(job, args):
+    payload = sent(job, *args)
+    assert (payload["budget"], payload["hours_a_week"], payload["skills"]) == (prompts.NOT_GIVEN,) * 3
+
+
+def test_a_budget_and_hours_that_were_given_are_passed_as_numbers():
+    payload = sent("judge", {}, PROFILE, [], [])
+    assert (payload["budget"], payload["hours_a_week"], payload["skills"]) == (PROFILE.budget, PROFILE.hours, PROFILE.skills)
+
+
+def test_the_prompts_say_what_to_do_when_nothing_was_given():
+    for prompt in (prompts.GRILLER, prompts.JUDGE, prompts.TEST_WRITER):
+        assert f'"{prompts.NOT_GIVEN}"' in prompt
+    assert "cost nothing" in prompts.TEST_WRITER
 
 
 def test_the_checker_sees_only_the_claim_and_the_quote():

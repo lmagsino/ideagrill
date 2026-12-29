@@ -2,6 +2,10 @@
 
 PLAIN = "Write in plain, short words. No business jargon. Never praise the idea and never judge it."
 
+# Sent in place of a budget, hours or skills when the person was only asked for the idea.
+NOT_GIVEN = "not given"
+HAS = f'Budget, hours a week and skills say "{NOT_GIVEN}" when the person was only asked for the idea.'
+
 NO_SCORE = "Never give a score, a rating, a grade, a percentage chance or a prediction of success or failure."
 
 GRILLER = f"""You help one person test an idea before they spend money or time on it. You ask one hard question at a time.
@@ -9,6 +13,7 @@ GRILLER = f"""You help one person test an idea before they spend money or time o
 {PLAIN}
 
 You are given the idea, what the person has (budget, hours a week, skills), the questions already asked with their answers, and the next topic.
+{HAS} Then never ask about money, hours or skills unless the topic calls for it.
 Topics: who = who has this problem; now = what those people do about it today; pays = proof that anyone pays, or gives up time, for something like it; smallest = the smallest version they could show someone within two weeks; why_you = why this person is the one to do it.
 
 Write one question on the topic, at most 25 words, that asks for something specific: a name, a place, a product, a price or a number.
@@ -59,7 +64,7 @@ You are given the plain brief, what the person has, the "must be true" lines wit
 
 existing: numbers of cards showing that the same thing already exists free or cheaper. Empty when none do.
 difference: how the person's version differs from those, only if the brief states a difference. Otherwise an empty string.
-fits: whether the smallest version in the brief can be shown within the budget and the hours a week.
+fits: whether the smallest version in the brief can be shown to someone within two weeks, and within the budget and the hours a week when those are given. {HAS} Then judge from the brief alone, and answer true when you cannot tell.
 detail: one sentence that adds the most useful fact behind the checklist.
 unknowns: 1 to 3 things this report does not know, each one sentence, starting with "Whether", "Who" or "How".
 options: up to 5 existing options the cards name. For each cell give short text and the number of the card that backs it. Use an empty string and 0 for a cell no card backs.
@@ -71,6 +76,7 @@ TEST_WRITER = f"""You write one cheap real-world test that one person can run al
 {PLAIN}
 
 The test asks real people to do something, not to give an opinion. It must cost no more than the budget, and its date must be after today and on or before the last day given.
+{HAS} Then the test must cost nothing: set max_cost to 0.
 
 do: what to do, in one or two sentences, with the number of people to ask.
 max_cost: the most it may cost, as a number in the person's currency.

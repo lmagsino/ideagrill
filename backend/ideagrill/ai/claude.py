@@ -92,6 +92,13 @@ def parse_research(blocks: list[dict]) -> Research:
     return found
 
 
+def _has(profile: Profile) -> dict:
+    """What the person has, as the prompts name it."""
+    if profile.given:
+        return {"budget": profile.budget, "currency": profile.currency, "hours_a_week": profile.hours, "skills": profile.skills}
+    return {"budget": prompts.NOT_GIVEN, "currency": profile.currency, "hours_a_week": prompts.NOT_GIVEN, "skills": prompts.NOT_GIVEN}
+
+
 class ClaudeAI:
     def __init__(self, api_key: str, model: str, client=None):
         if client is None:
@@ -136,8 +143,7 @@ class ClaudeAI:
 
     def ask(self, idea: str, profile: Profile, turns: list[dict], topic: str) -> Ask:
         asked = [{"topic": t["topic"], "question": t["question"], "answer": t.get("push_answer") or t.get("answer")} for t in turns]
-        payload = {"idea": idea, "budget": profile.budget, "currency": profile.currency, "hours_a_week": profile.hours,
-                   "skills": profile.skills, "asked_so_far": asked, "next_topic": topic}
+        payload = {"idea": idea, **_has(profile), "asked_so_far": asked, "next_topic": topic}
         answer, usage = self._structured(prompts.GRILLER, payload, prompts.ASK_SCHEMA, effort="low", max_tokens=2000)
         return Ask(skip=bool(answer.get("skip")), question=str(answer.get("question") or ""), usage=usage)
 
@@ -149,8 +155,7 @@ class ClaudeAI:
     def brief(self, idea: str, profile: Profile, turns: list[dict]) -> Brief:
         answers = [{"topic": t["topic"], "question": t["question"], "answer": t.get("answer"),
                     "pushed": t.get("push"), "second_answer": t.get("push_answer")} for t in turns]
-        payload = {"idea": idea, "budget": profile.budget, "currency": profile.currency, "hours_a_week": profile.hours,
-                   "skills": profile.skills, "answers": answers}
+        payload = {"idea": idea, **_has(profile), "answers": answers}
         made, usage = self._structured(prompts.BRIEF_WRITER, payload, prompts.BRIEF_SCHEMA, effort="low", max_tokens=4000)
         return Brief(facts=[str(x) for x in made.get("facts") or []], person=str(made.get("person") or ""),
                      must_be_true=[str(x) for x in made.get("must_be_true") or []], usage=usage)
@@ -186,8 +191,7 @@ class ClaudeAI:
         return Check(supported=bool(read.get("supported")), tag=str(read.get("tag") or "said"), usage=usage)
 
     def judge(self, brief: dict, profile: Profile, lines: list[dict], cards: list[dict]) -> Judgement:
-        payload = {"brief": brief, "budget": profile.budget, "currency": profile.currency, "hours_a_week": profile.hours,
-                   "skills": profile.skills, "must_be_true": lines, "cards": cards}
+        payload = {"brief": brief, **_has(profile), "must_be_true": lines, "cards": cards}
         made, usage = self._structured(prompts.JUDGE, payload, prompts.JUDGE_SCHEMA, effort="medium", max_tokens=8000)
         options = []
         for option in made.get("options") or []:
@@ -206,8 +210,7 @@ class ClaudeAI:
         )
 
     def write_test(self, brief: dict, profile: Profile, line: dict, today: str, last_day: str, problems: list[str]) -> Draft:
-        payload = {"brief": brief, "budget": profile.budget, "currency": profile.currency, "hours_a_week": profile.hours,
-                   "skills": profile.skills, "weakest_line": line, "today": today, "last_day": last_day,
+        payload = {"brief": brief, **_has(profile), "weakest_line": line, "today": today, "last_day": last_day,
                    "problems_with_the_last_try": problems}
         plan, usage = self._structured(prompts.TEST_WRITER, payload, prompts.TEST_SCHEMA, effort="low", max_tokens=3000)
         plan["currency"] = profile.currency
