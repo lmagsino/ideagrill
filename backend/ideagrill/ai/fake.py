@@ -23,9 +23,13 @@ def looks_vague(answer: str) -> bool:
 
 
 class FakeAI:
-    def __init__(self, *, skip=(), vague=looks_vague, brief=None, research=None, checks=None, judgement=None, tests=None, usage=None):
+    def __init__(self, *, skip=(), vague=looks_vague, questions=None, pushes=None, brief=None, person_from_answers=False,
+                 research=None, checks=None, judgement=None, tests=None, usage=None):
         self.skip = set(skip)
         self.vague = vague
+        self._questions = {**QUESTIONS, **(questions or {})}
+        self._pushes = pushes
+        self._person_from_answers = person_from_answers
         self._brief = brief
         self._research = research or {}
         self._checks = checks or {}
@@ -42,21 +46,26 @@ class FakeAI:
         self.calls.append(("ask", {"idea": idea, "turns": copy.deepcopy(turns), "topic": topic}))
         if topic in self.skip:
             return Ask(skip=True, usage=self._used("ask"))
-        return Ask(skip=False, question=QUESTIONS[topic], usage=self._used("ask"))
+        return Ask(skip=False, question=self._questions[topic], usage=self._used("ask"))
 
     def review(self, topic, question, answer) -> Review:
         self.calls.append(("review", {"topic": topic, "question": question, "answer": answer}))
+        if self._pushes is not None:
+            push = self._pushes.get(topic, "")
+            return Review(vague=bool(push), push=push, usage=self._used("review"))
         if self.vague(answer):
             return Review(vague=True, push=PUSH, usage=self._used("review"))
         return Review(vague=False, usage=self._used("review"))
 
     def brief(self, idea, profile: Profile, turns) -> Brief:
         self.calls.append(("brief", {"idea": idea, "turns": copy.deepcopy(turns)}))
+        final = {t["topic"]: (t.get("push_answer") or t.get("answer") or "") for t in turns}
         if self._brief is not None:
             made = copy.deepcopy(self._brief)
+            if self._person_from_answers:
+                made.person = final.get("who", "")
             made.usage = self._used("brief")
             return made
-        final = {t["topic"]: (t.get("push_answer") or t.get("answer") or "") for t in turns}
         person = final.get("who", "")
         return Brief(
             facts=[f"{topic}: {text}" for topic, text in final.items() if text],
