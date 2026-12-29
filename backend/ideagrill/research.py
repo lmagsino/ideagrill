@@ -126,8 +126,11 @@ def _run(ctx: Ctx, run_id: str) -> None:
         # Steps are stored when a call returns. This one goes in first, so the live page is never silent for a minute.
         ctx.record(run_id, "now", label)
 
+    # An engine with no AI cannot search. Looked up on the class: a stand-in may answer every attribute.
+    can_search = getattr(type(ai), "can_search", True)
+
     # 1. The plain brief. Nothing after this line is shown the person's own wording.
-    now("Rewriting your answers as plain facts")
+    now("Rewriting your answers as plain facts" if can_search else "Listing your answers as plain facts")
     made, ms = ctx.call(run_id, ai.brief, run_row["idea"], profile, turns)
     lines = [" ".join(line.split()) for line in made.must_be_true if line and line.strip() and not gives_instructions(line)]
     lines = lines[:MAX_LINES] or ["People have this problem."]
@@ -153,7 +156,12 @@ def _run(ctx: Ctx, run_id: str) -> None:
             guesses.append(text)
         note("guess", text, usage, ms, data={"why": why})
 
-    for angle, label in ANGLES:
+    if not can_search:
+        notes["lookups"] = ai.lookups(run_row["idea"])
+        note("manual", "No AI is set up, so nothing was looked up. The report lists searches you can run yourself.",
+             data={"lookups": notes["lookups"]})
+
+    for angle, label in ANGLES if can_search else ():
         stop = meter.research_stop(next_call=next_call, reserve=reserve)
         if stop:
             limits_hit.append(stop)
@@ -210,8 +218,9 @@ def _run(ctx: Ctx, run_id: str) -> None:
             if text and text.strip() and not gives_instructions(text):
                 guess(text, "no source")
 
-    note("check", f"{len(supported)} quotes support their claims. {len(guesses)} claims became guesses.",
-         data={"supported": len(supported), "rejected": rejected, "guesses": len(guesses)})
+    if can_search:
+        note("check", f"{len(supported)} quotes support their claims. {len(guesses)} claims became guesses.",
+             data={"supported": len(supported), "rejected": rejected, "guesses": len(guesses)})
 
     # 3. Where each line stands, worked out from the cards.
     stands = []
@@ -223,7 +232,7 @@ def _run(ctx: Ctx, run_id: str) -> None:
     # 4. The judge points at cards; the table picks the verdict.
     by_number = {card["n"]: card for card in supported}
     for_judge = [{k: card[k] for k in ("n", "side", "tag", "line", "claim", "quote")} for card in supported]
-    now("Weighing both sides")
+    now("Weighing both sides" if can_search else "Filling the checklist from your answers")
     judged, ms = ctx.call(run_id, ai.judge, brief, profile, stands, for_judge)
     note("judge", "Filled the checklist", judged.usage, ms)
 

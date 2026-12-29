@@ -20,7 +20,7 @@ from .store import Store
 from .web import WEB, Guard, add_page
 
 CURRENCIES = ("PHP", "USD", "EUR", "GBP", "AUD", "CAD", "SGD", "INR")
-NO_KEY = "No API key is set, so only the saved examples work. Put your key in .env to grill your own idea."
+NO_KEY = "This copy shows the saved examples only."
 AI_DOWN = "The AI service did not answer. Nothing was lost. Try again in a moment."
 _FIELD_HELP = {
     "idea": "Check the idea: it needs 3 to 2,000 characters.",
@@ -85,10 +85,13 @@ def _choose_ai(settings: Settings):
             return demo.scripted_ai(sources[0], react_to_answers=True), "fake"
         from .ai.fake import FakeAI
         return FakeAI(), "fake"
-    if settings.live:
+    if settings.ai == "demo":
+        return None, "demo"
+    if settings.live and settings.ai != "rules":
         from .ai.claude import ClaudeAI
         return ClaudeAI(api_key=settings.api_key, model=settings.model), "live"
-    return None, "demo"
+    from .ai.rules import RulesAI
+    return RulesAI(), "rules"
 
 
 def create_app(settings: Settings | None = None, ai=None, mode: str | None = None, now=datetime.now,

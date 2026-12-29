@@ -66,7 +66,11 @@ def answer(ctx: Ctx, run_id: str, text: str) -> dict:
     else:
         # Whatever the second answer says, the round moves on: one push per question.
         ctx.store.set_turn(run_id, waiting["n"], push_answer=text)
-    return {"run": run_id, **_next(ctx, run_id)}
+    move = {"run": run_id, **_next(ctx, run_id)}
+    # Looked up on the class: a stand-in AI may answer every attribute on the instance.
+    if callable(getattr(type(ctx.ai), "comment", None)):
+        move["comment"] = ctx.ai.comment(waiting["topic"], text)
+    return move
 
 
 def _next(ctx: Ctx, run_id: str) -> dict:

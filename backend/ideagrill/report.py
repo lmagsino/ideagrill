@@ -1,5 +1,6 @@
 """The report a person reads, put together from what the run stored."""
 
+from .ai import rules
 from .research import domain_of
 
 CARDS_PER_SIDE = 4
@@ -40,12 +41,22 @@ def build(store, run_id: str) -> dict | None:
         cited.update(line.get("cards", []))
     other = [card for card in cards if card["n"] in cited and card["n"] not in visible]
 
+    turns = store.turns(run_id)
+    if run["mode"] == "rules":
+        # Worked out again from the answer each time, so nothing extra is stored.
+        for turn in turns:
+            final = turn["push_answer"] if turn["push"] is not None else turn["answer"]
+            turn["comment"] = rules.comment(turn["topic"], final) if final is not None else None
+
     notes = run["notes"] or {}
+    shown_notes = {"limits": notes.get("limits", []), "test_note": notes.get("test_note")}
+    if notes.get("lookups"):
+        shown_notes["lookups"] = notes["lookups"]
     return {
         "id": run["id"], "created_at": run["created_at"], "mode": run["mode"], "status": run["status"],
         "idea": run["idea"],
         "profile": {"budget": run["budget"], "currency": run["currency"], "hours": run["hours"], "skills": run["skills"]},
-        "turns": store.turns(run_id),
+        "turns": turns,
         "brief": run["brief"],
         "verdict": run["verdict"], "reason": run["reason"], "unknowns": run["unknowns"] or [],
         "checklist": run["checklist"] or [],
@@ -55,6 +66,6 @@ def build(store, run_id: str) -> dict | None:
         "guesses": run["guesses"] or [],
         "test": run["test"],
         "result": {"number": run["result_number"], "outcome": run["result_outcome"]},
-        "notes": {"limits": notes.get("limits", []), "test_note": notes.get("test_note")},
+        "notes": shown_notes,
         "totals": {key: run[key] for key in ("ms", "input_tokens", "output_tokens", "searches", "cost")},
     }
