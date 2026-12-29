@@ -109,3 +109,8 @@ def test_the_upload_leaves_out_everything_git_keeps_private():
 
 def test_the_examples_named_above_exist():
     assert (ROOT / "examples" / "idea-tester.json").is_file()
+
+
+def test_a_push_to_git_never_puts_a_new_version_online():
+    """Every commit here is pushed at once. Going online is a separate step that the owner says yes to."""
+    assert host_settings()["git"] == {"deploymentEnabled": False}

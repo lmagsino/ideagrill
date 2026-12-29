@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": { "deploymentEnabled": false },
   "buildCommand": "cd frontend && npm ci --include=dev && npm run build",
   "functions": {
     "server.py": {
