@@ -32,7 +32,7 @@ _FIELD_HELP = {
 }
 _STREAM_POLL = 0.25
 # Seconds to wait before showing each kind of step when a saved example is replayed.
-_REPLAY_PAUSE = {"search": 0.6, "read": 0.3, "card": 0.7, "guess": 0.4}
+_REPLAY_PAUSE = {"now": 0.9, "search": 0.5, "read": 0.25, "card": 0.7, "guess": 0.4}
 _REPLAY_DEFAULT_PAUSE = 0.45
 # A live research call with web search can take minutes; past this with no new step the run is treated as stalled.
 _STREAM_IDLE_LIMIT = 300

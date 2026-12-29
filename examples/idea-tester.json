@@ -530,6 +530,13 @@
     },
     {
       "n": 11,
+      "kind": "now",
+      "label": "Rewriting your answers as plain facts",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 12,
       "kind": "brief",
       "label": "Wrote the plain brief",
       "data": {
@@ -553,7 +560,14 @@
       "searches": 0
     },
     {
-      "n": 12,
+      "n": 13,
+      "kind": "now",
+      "label": "Searching the web: who already does this, and what they charge",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 14,
       "kind": "angle",
       "label": "who already does this, and what they charge",
       "data": {
@@ -563,21 +577,21 @@
       "searches": 2
     },
     {
-      "n": 13,
+      "n": 15,
       "kind": "search",
       "label": "tools that question a startup idea before you build",
       "data": null,
       "searches": 0
     },
     {
-      "n": 14,
+      "n": 16,
       "kind": "search",
       "label": "idea report tool price and sales",
       "data": null,
       "searches": 0
     },
     {
-      "n": 15,
+      "n": 17,
       "kind": "read",
       "label": "github.com · read 29 Dec 2026",
       "data": {
@@ -589,7 +603,7 @@
       "searches": 0
     },
     {
-      "n": 16,
+      "n": 18,
       "kind": "read",
       "label": "validatorai.com · read 29 Dec 2026",
       "data": {
@@ -601,7 +615,7 @@
       "searches": 0
     },
     {
-      "n": 17,
+      "n": 19,
       "kind": "read",
       "label": "cnbc.com · 16 Oct 2023",
       "data": {
@@ -613,7 +627,14 @@
       "searches": 0
     },
     {
-      "n": 18,
+      "n": 20,
+      "kind": "now",
+      "label": "Checking each quote against its claim",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 21,
       "kind": "card",
       "label": "An existing tool already asks about your idea one question at a time.",
       "data": {
@@ -631,7 +652,7 @@
       "searches": 0
     },
     {
-      "n": 19,
+      "n": 22,
       "kind": "card",
       "label": "That tool is free.",
       "data": {
@@ -649,7 +670,7 @@
       "searches": 0
     },
     {
-      "n": 20,
+      "n": 23,
       "kind": "card",
       "label": "ValidatorAI scores an idea from 0 to 100.",
       "data": {
@@ -667,7 +688,7 @@
       "searches": 0
     },
     {
-      "n": 21,
+      "n": 24,
       "kind": "card",
       "label": "ValidatorAI is free.",
       "data": {
@@ -685,7 +706,7 @@
       "searches": 0
     },
     {
-      "n": 22,
+      "n": 25,
       "kind": "card",
       "label": "A tool that sells idea reports has taken in real money.",
       "data": {
@@ -703,7 +724,7 @@
       "searches": 0
     },
     {
-      "n": 23,
+      "n": 26,
       "kind": "card",
       "label": "It charged $39 a report in 2023.",
       "data": {
@@ -721,7 +742,14 @@
       "searches": 0
     },
     {
-      "n": 24,
+      "n": 27,
+      "kind": "now",
+      "label": "Searching the web: complaints about the existing options",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 28,
       "kind": "angle",
       "label": "complaints about the existing options",
       "data": {
@@ -731,14 +759,14 @@
       "searches": 1
     },
     {
-      "n": 25,
+      "n": 29,
       "kind": "search",
       "label": "complaints about startup idea validators",
       "data": null,
       "searches": 0
     },
     {
-      "n": 26,
+      "n": 30,
       "kind": "read",
       "label": "news.ycombinator.com · 12 Aug 2025",
       "data": {
@@ -750,7 +778,7 @@
       "searches": 0
     },
     {
-      "n": 27,
+      "n": 31,
       "kind": "read",
       "label": "news.ycombinator.com · 12 Aug 2025",
       "data": {
@@ -762,7 +790,14 @@
       "searches": 0
     },
     {
-      "n": 28,
+      "n": 32,
+      "kind": "now",
+      "label": "Checking each quote against its claim",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 33,
       "kind": "card",
       "label": "A user caught an idea tool praising a joke idea.",
       "data": {
@@ -780,7 +815,7 @@
       "searches": 0
     },
     {
-      "n": 29,
+      "n": 34,
       "kind": "card",
       "label": "The tool in that post is Validationly, launched as an idea validation tool.",
       "data": {
@@ -798,7 +833,14 @@
       "searches": 0
     },
     {
-      "n": 30,
+      "n": 35,
+      "kind": "now",
+      "label": "Searching the web: signs people have this problem",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 36,
       "kind": "angle",
       "label": "signs people have this problem",
       "data": {
@@ -808,14 +850,14 @@
       "searches": 1
     },
     {
-      "n": 31,
+      "n": 37,
       "kind": "search",
       "label": "built a side project and nobody wanted it",
       "data": null,
       "searches": 0
     },
     {
-      "n": 32,
+      "n": 38,
       "kind": "read",
       "label": "news.ycombinator.com · 10 Feb 2025",
       "data": {
@@ -827,7 +869,14 @@
       "searches": 0
     },
     {
-      "n": 33,
+      "n": 39,
+      "kind": "now",
+      "label": "Checking each quote against its claim",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 40,
       "kind": "card",
       "label": "A side-project builder reports almost no traction and no income.",
       "data": {
@@ -845,7 +894,14 @@
       "searches": 0
     },
     {
-      "n": 34,
+      "n": 41,
+      "kind": "now",
+      "label": "Searching the web: who tried this and stopped",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 42,
       "kind": "angle",
       "label": "who tried this and stopped",
       "data": {
@@ -855,14 +911,21 @@
       "searches": 1
     },
     {
-      "n": 35,
+      "n": 43,
       "kind": "search",
       "label": "idea validation tool shut down",
       "data": null,
       "searches": 0
     },
     {
-      "n": 36,
+      "n": 44,
+      "kind": "now",
+      "label": "Searching the web: the strongest case against",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 45,
       "kind": "angle",
       "label": "the strongest case against",
       "data": {
@@ -872,21 +935,21 @@
       "searches": 2
     },
     {
-      "n": 37,
+      "n": 46,
       "kind": "search",
       "label": "how often do AI research tools cite pages that do not back the claim",
       "data": null,
       "searches": 0
     },
     {
-      "n": 38,
+      "n": 47,
       "kind": "search",
       "label": "AI judging a startup idea versus asking real people",
       "data": null,
       "searches": 0
     },
     {
-      "n": 39,
+      "n": 48,
       "kind": "read",
       "label": "aistartupideavalidator.com · read 29 Dec 2026",
       "data": {
@@ -898,7 +961,7 @@
       "searches": 0
     },
     {
-      "n": 40,
+      "n": 49,
       "kind": "read",
       "label": "arxiv.org · 7 May 2026",
       "data": {
@@ -910,7 +973,7 @@
       "searches": 0
     },
     {
-      "n": 41,
+      "n": 50,
       "kind": "read",
       "label": "news.ycombinator.com · 27 Jan 2026",
       "data": {
@@ -922,7 +985,14 @@
       "searches": 0
     },
     {
-      "n": 42,
+      "n": 51,
+      "kind": "now",
+      "label": "Checking each quote against its claim",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 52,
       "kind": "card",
       "label": "Another tool already says it: no score, a test.",
       "data": {
@@ -940,7 +1010,7 @@
       "searches": 0
     },
     {
-      "n": 43,
+      "n": 53,
       "kind": "card",
       "label": "AI research tools often link to pages that do not back the claim.",
       "data": {
@@ -958,7 +1028,7 @@
       "searches": 0
     },
     {
-      "n": 44,
+      "n": 54,
       "kind": "card",
       "label": "A founder who had AI judge an idea says to ask real people.",
       "data": {
@@ -976,7 +1046,7 @@
       "searches": 0
     },
     {
-      "n": 45,
+      "n": 55,
       "kind": "guess",
       "label": "People outside software would use a tool like this.",
       "data": {
@@ -985,7 +1055,7 @@
       "searches": 0
     },
     {
-      "n": 46,
+      "n": 56,
       "kind": "guess",
       "label": "A web page is easier to start with than a tool that runs inside a code editor.",
       "data": {
@@ -994,7 +1064,7 @@
       "searches": 0
     },
     {
-      "n": 47,
+      "n": 57,
       "kind": "check",
       "label": "12 quotes support their claims. 2 claims became guesses.",
       "data": {
@@ -1005,21 +1075,35 @@
       "searches": 0
     },
     {
-      "n": 48,
+      "n": 58,
+      "kind": "now",
+      "label": "Weighing both sides",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 59,
       "kind": "judge",
       "label": "Filled the checklist",
       "data": null,
       "searches": 0
     },
     {
-      "n": 49,
+      "n": 60,
+      "kind": "now",
+      "label": "Writing one small test",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 61,
       "kind": "test",
       "label": "Wrote the test",
       "data": null,
       "searches": 0
     },
     {
-      "n": 50,
+      "n": 62,
       "kind": "verdict",
       "label": "Change it first",
       "data": {
@@ -1028,7 +1112,7 @@
       "searches": 0
     },
     {
-      "n": 51,
+      "n": 63,
       "kind": "done",
       "label": "Report ready",
       "data": null,

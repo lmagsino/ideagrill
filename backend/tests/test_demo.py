@@ -73,7 +73,7 @@ def test_a_saved_example_says_it_was_built_by_hand_and_cost_nothing(example):
 def test_the_replay_starts_after_the_questions():
     for example in SAVED.values():
         kinds = [step["kind"] for step in demo.research_steps(example)]
-        assert kinds[0] == "brief" and kinds[-1] == "done"
+        assert kinds[:2] == ["now", "brief"] and kinds[-1] == "done"
         assert not {"ask", "review", "skip"} & set(kinds)
 
 

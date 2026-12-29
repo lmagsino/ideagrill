@@ -201,7 +201,7 @@ def test_an_example_replays_its_research_steps(tmp_path):
     client = demo_client(tmp_path)
     events = read_stream(client, "/api/examples/clinic-reminders/stream?fast=1")
     steps = [data for name, data in events if name == "step"]
-    assert steps[0]["kind"] == "brief" and steps[-1]["kind"] == "done"
+    assert [step["kind"] for step in steps[:2]] == ["now", "brief"] and steps[-1]["kind"] == "done"
     assert [step["kind"] for step in steps].count("card") == 8
     assert steps[-1]["totals"] == {"searches": 6, "cost": 0.0}
     assert events[-1] == ("end", {"status": "done"})

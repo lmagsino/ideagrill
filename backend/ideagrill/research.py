@@ -122,7 +122,12 @@ def _run(ctx: Ctx, run_id: str) -> None:
             meter.add(priced(usage), usage.searches)
         return ctx.record(run_id, kind, label, usage, ms, data)
 
+    def now(label: str) -> None:
+        # Steps are stored when a call returns. This one goes in first, so the live page is never silent for a minute.
+        ctx.record(run_id, "now", label)
+
     # 1. The plain brief. Nothing after this line is shown the person's own wording.
+    now("Rewriting your answers as plain facts")
     made, ms = ctx.call(run_id, ai.brief, run_row["idea"], profile, turns)
     lines = [" ".join(line.split()) for line in made.must_be_true if line and line.strip() and not gives_instructions(line)]
     lines = lines[:MAX_LINES] or ["People have this problem."]
@@ -155,6 +160,7 @@ def _run(ctx: Ctx, run_id: str) -> None:
             note("limit", stop)
             break
         allowed = min(SEARCHES_PER_ANGLE, meter.searches_left())
+        now(f"Searching the web: {label}")
         found, ms = ctx.call(run_id, ai.research, brief, angle, allowed)
         note("angle", label, found.usage, ms, data={"angle": angle, "searches_allowed": allowed})
         next_call = max(next_call, priced(found.usage))
@@ -169,6 +175,8 @@ def _run(ctx: Ctx, run_id: str) -> None:
             returned[source.url] = {"n": n, "url": source.url, "title": source.title, "page_age": source.page_age}
             note("read", f"{domain_of(source.url)} · {source.page_age or source.title or 'page'}", data=returned[source.url])
 
+        if found.findings:
+            now("Checking each quote against its claim")
         for finding in found.findings:
             claim, quote = " ".join((finding.claim or "").split()), (finding.quote or "").strip()
             if gives_instructions(claim) or gives_instructions(quote):
@@ -215,6 +223,7 @@ def _run(ctx: Ctx, run_id: str) -> None:
     # 4. The judge points at cards; the table picks the verdict.
     by_number = {card["n"]: card for card in supported}
     for_judge = [{k: card[k] for k in ("n", "side", "tag", "line", "claim", "quote")} for card in supported]
+    now("Weighing both sides")
     judged, ms = ctx.call(run_id, ai.judge, brief, profile, stands, for_judge)
     note("judge", "Filled the checklist", judged.usage, ms)
 
@@ -307,6 +316,7 @@ def _run(ctx: Ctx, run_id: str) -> None:
 
     plan, problems = None, []
     for _attempt in range(2):
+        now("Writing one small test")
         draft, ms = ctx.call(run_id, ai.write_test, brief, profile, weakest, today.isoformat(), last_day.isoformat(), problems)
         note("test", "Wrote the test" if not problems else "Wrote the test again", draft.usage, ms)
         problems = faults(draft.plan)

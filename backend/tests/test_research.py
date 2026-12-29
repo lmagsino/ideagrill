@@ -370,3 +370,16 @@ def test_a_failing_ai_call_ends_the_run_with_a_plain_message(make_ctx, store):
 ])
 def test_where_a_line_stands_follows_its_cards(cards, expected):
     assert research.standing(cards) == expected
+
+
+def test_each_slow_call_is_announced_before_it_starts(make_ctx, store):
+    _, run_id, _ = finish(make_ctx, FakeAI(brief=BRIEF, research=evidence()))
+    steps = store.steps(run_id)
+    kinds = [step["kind"] for step in steps]
+    for slow in ("brief", "angle", "judge", "test"):
+        first = kinds.index(slow)
+        assert "now" in kinds[:first] and kinds[first - 1] == "now", slow
+    announced = [step for step in steps if step["kind"] == "now"]
+    assert announced[0]["label"] == "Rewriting your answers as plain facts"
+    assert any(step["label"].startswith("Searching the web: ") for step in announced)
+    assert all(step["cost"] == 0 and step["input_tokens"] == 0 for step in announced)

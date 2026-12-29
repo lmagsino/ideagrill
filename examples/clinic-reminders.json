@@ -449,6 +449,13 @@
     },
     {
       "n": 10,
+      "kind": "now",
+      "label": "Rewriting your answers as plain facts",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 11,
       "kind": "brief",
       "label": "Wrote the plain brief",
       "data": {
@@ -471,7 +478,14 @@
       "searches": 0
     },
     {
-      "n": 11,
+      "n": 12,
+      "kind": "now",
+      "label": "Searching the web: who already does this, and what they charge",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 13,
       "kind": "angle",
       "label": "who already does this, and what they charge",
       "data": {
@@ -481,21 +495,21 @@
       "searches": 2
     },
     {
-      "n": 12,
+      "n": 14,
       "kind": "search",
       "label": "appointment reminder text service price per month",
       "data": null,
       "searches": 0
     },
     {
-      "n": 13,
+      "n": 15,
       "kind": "search",
       "label": "patient messaging software for small practices revenue",
       "data": null,
       "searches": 0
     },
     {
-      "n": 14,
+      "n": 16,
       "kind": "read",
       "label": "goreminders.com · read 29 Dec 2026",
       "data": {
@@ -507,7 +521,7 @@
       "searches": 0
     },
     {
-      "n": 15,
+      "n": 17,
       "kind": "read",
       "label": "last10k.com · Feb 2026",
       "data": {
@@ -519,7 +533,14 @@
       "searches": 0
     },
     {
-      "n": 16,
+      "n": 18,
+      "kind": "now",
+      "label": "Checking each quote against its claim",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 19,
       "kind": "card",
       "label": "A ready-made tool already sends text reminders for appointments.",
       "data": {
@@ -537,7 +558,7 @@
       "searches": 0
     },
     {
-      "n": 17,
+      "n": 20,
       "kind": "card",
       "label": "Its solo plan lists at $18 a month, less for the first three months.",
       "data": {
@@ -555,7 +576,7 @@
       "searches": 0
     },
     {
-      "n": 18,
+      "n": 21,
       "kind": "card",
       "label": "One seller makes patient messaging software for small health practices.",
       "data": {
@@ -573,7 +594,7 @@
       "searches": 0
     },
     {
-      "n": 19,
+      "n": 22,
       "kind": "card",
       "label": "Practices already pay for it: that seller took in $239.0 million in 2025.",
       "data": {
@@ -591,7 +612,14 @@
       "searches": 0
     },
     {
-      "n": 20,
+      "n": 23,
+      "kind": "now",
+      "label": "Searching the web: complaints about the existing options",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 24,
       "kind": "angle",
       "label": "complaints about the existing options",
       "data": {
@@ -601,14 +629,14 @@
       "searches": 1
     },
     {
-      "n": 21,
+      "n": 25,
       "kind": "search",
       "label": "why patients miss dental appointments survey",
       "data": null,
       "searches": 0
     },
     {
-      "n": 22,
+      "n": 26,
       "kind": "read",
       "label": "pmc.ncbi.nlm.nih.gov · Jun 2018",
       "data": {
@@ -620,7 +648,14 @@
       "searches": 0
     },
     {
-      "n": 23,
+      "n": 27,
+      "kind": "now",
+      "label": "Checking each quote against its claim",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 28,
       "kind": "card",
       "label": "At one children's dental clinic, about half the families surveyed had missed a visit.",
       "data": {
@@ -638,7 +673,7 @@
       "searches": 0
     },
     {
-      "n": 24,
+      "n": 29,
       "kind": "card",
       "label": "About half relied on memory alone to keep the date.",
       "data": {
@@ -656,7 +691,14 @@
       "searches": 0
     },
     {
-      "n": 25,
+      "n": 30,
+      "kind": "now",
+      "label": "Searching the web: signs people have this problem",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 31,
       "kind": "angle",
       "label": "signs people have this problem",
       "data": {
@@ -666,73 +708,9 @@
       "searches": 1
     },
     {
-      "n": 26,
-      "kind": "search",
-      "label": "do text message reminders reduce missed appointments",
-      "data": null,
-      "searches": 0
-    },
-    {
-      "n": 27,
-      "kind": "read",
-      "label": "cochrane.org · Dec 2013",
-      "data": {
-        "n": 4,
-        "url": "https://www.cochrane.org/CD007458/COMMUN_mobile-phone-messaging-reminders-attendance-healthcare-appointments",
-        "title": "Mobile phone messaging reminders for attendance at healthcare appointments (Cochrane)",
-        "page_age": "Dec 2013"
-      },
-      "searches": 0
-    },
-    {
-      "n": 28,
-      "kind": "card",
-      "label": "Across the trials reviewed, more people came when they got a text than when they got nothing.",
-      "data": {
-        "n": 7,
-        "side": "for",
-        "tag": "did",
-        "line": 2,
-        "claim": "Across the trials reviewed, more people came when they got a text than when they got nothing.",
-        "quote": "67.8% for the no reminders group, 78.6% for the mobile phone messaging reminders group",
-        "url": "https://www.cochrane.org/CD007458/COMMUN_mobile-phone-messaging-reminders-attendance-healthcare-appointments",
-        "domain": "cochrane.org",
-        "title": "Mobile phone messaging reminders for attendance at healthcare appointments (Cochrane)",
-        "page_age": "Dec 2013"
-      },
-      "searches": 0
-    },
-    {
-      "n": 29,
-      "kind": "angle",
-      "label": "who tried this and stopped",
-      "data": {
-        "angle": "stopped",
-        "searches_allowed": 2
-      },
-      "searches": 1
-    },
-    {
-      "n": 30,
-      "kind": "search",
-      "label": "appointment reminder service closed down",
-      "data": null,
-      "searches": 0
-    },
-    {
-      "n": 31,
-      "kind": "angle",
-      "label": "the strongest case against",
-      "data": {
-        "angle": "against",
-        "searches_allowed": 2
-      },
-      "searches": 1
-    },
-    {
       "n": 32,
       "kind": "search",
-      "label": "text reminders compared with phone call reminders",
+      "label": "do text message reminders reduce missed appointments",
       "data": null,
       "searches": 0
     },
@@ -750,6 +728,98 @@
     },
     {
       "n": 34,
+      "kind": "now",
+      "label": "Checking each quote against its claim",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 35,
+      "kind": "card",
+      "label": "Across the trials reviewed, more people came when they got a text than when they got nothing.",
+      "data": {
+        "n": 7,
+        "side": "for",
+        "tag": "did",
+        "line": 2,
+        "claim": "Across the trials reviewed, more people came when they got a text than when they got nothing.",
+        "quote": "67.8% for the no reminders group, 78.6% for the mobile phone messaging reminders group",
+        "url": "https://www.cochrane.org/CD007458/COMMUN_mobile-phone-messaging-reminders-attendance-healthcare-appointments",
+        "domain": "cochrane.org",
+        "title": "Mobile phone messaging reminders for attendance at healthcare appointments (Cochrane)",
+        "page_age": "Dec 2013"
+      },
+      "searches": 0
+    },
+    {
+      "n": 36,
+      "kind": "now",
+      "label": "Searching the web: who tried this and stopped",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 37,
+      "kind": "angle",
+      "label": "who tried this and stopped",
+      "data": {
+        "angle": "stopped",
+        "searches_allowed": 2
+      },
+      "searches": 1
+    },
+    {
+      "n": 38,
+      "kind": "search",
+      "label": "appointment reminder service closed down",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 39,
+      "kind": "now",
+      "label": "Searching the web: the strongest case against",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 40,
+      "kind": "angle",
+      "label": "the strongest case against",
+      "data": {
+        "angle": "against",
+        "searches_allowed": 2
+      },
+      "searches": 1
+    },
+    {
+      "n": 41,
+      "kind": "search",
+      "label": "text reminders compared with phone call reminders",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 42,
+      "kind": "read",
+      "label": "cochrane.org · Dec 2013",
+      "data": {
+        "n": 4,
+        "url": "https://www.cochrane.org/CD007458/COMMUN_mobile-phone-messaging-reminders-attendance-healthcare-appointments",
+        "title": "Mobile phone messaging reminders for attendance at healthcare appointments (Cochrane)",
+        "page_age": "Dec 2013"
+      },
+      "searches": 0
+    },
+    {
+      "n": 43,
+      "kind": "now",
+      "label": "Checking each quote against its claim",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 44,
       "kind": "card",
       "label": "A phone call reminder works as well as a text.",
       "data": {
@@ -767,7 +837,7 @@
       "searches": 0
     },
     {
-      "n": 35,
+      "n": 45,
       "kind": "guess",
       "label": "Clinics in your city lose enough visits to care about this.",
       "data": {
@@ -776,7 +846,7 @@
       "searches": 0
     },
     {
-      "n": 36,
+      "n": 46,
       "kind": "guess",
       "label": "An owner would rather pay a person than learn new software.",
       "data": {
@@ -785,7 +855,7 @@
       "searches": 0
     },
     {
-      "n": 37,
+      "n": 47,
       "kind": "check",
       "label": "8 quotes support their claims. 2 claims became guesses.",
       "data": {
@@ -796,21 +866,35 @@
       "searches": 0
     },
     {
-      "n": 38,
+      "n": 48,
+      "kind": "now",
+      "label": "Weighing both sides",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 49,
       "kind": "judge",
       "label": "Filled the checklist",
       "data": null,
       "searches": 0
     },
     {
-      "n": 39,
+      "n": 50,
+      "kind": "now",
+      "label": "Writing one small test",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 51,
       "kind": "test",
       "label": "Wrote the test",
       "data": null,
       "searches": 0
     },
     {
-      "n": 40,
+      "n": 52,
       "kind": "verdict",
       "label": "Test it",
       "data": {
@@ -819,7 +903,7 @@
       "searches": 0
     },
     {
-      "n": 41,
+      "n": 53,
       "kind": "done",
       "label": "Report ready",
       "data": null,

@@ -444,6 +444,13 @@
     },
     {
       "n": 11,
+      "kind": "now",
+      "label": "Rewriting your answers as plain facts",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 12,
       "kind": "brief",
       "label": "Wrote the plain brief",
       "data": {
@@ -465,7 +472,14 @@
       "searches": 0
     },
     {
-      "n": 12,
+      "n": 13,
+      "kind": "now",
+      "label": "Searching the web: who already does this, and what they charge",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 14,
       "kind": "angle",
       "label": "who already does this, and what they charge",
       "data": {
@@ -475,21 +489,21 @@
       "searches": 2
     },
     {
-      "n": 13,
+      "n": 15,
       "kind": "search",
       "label": "AI app that plans your day",
       "data": null,
       "searches": 0
     },
     {
-      "n": 14,
+      "n": 16,
       "kind": "search",
       "label": "to-do app free plan and price",
       "data": null,
       "searches": 0
     },
     {
-      "n": 15,
+      "n": 17,
       "kind": "read",
       "label": "usemotion.com · read 29 Dec 2026",
       "data": {
@@ -501,7 +515,7 @@
       "searches": 0
     },
     {
-      "n": 16,
+      "n": 18,
       "kind": "read",
       "label": "todoist.com · read 29 Dec 2026",
       "data": {
@@ -513,7 +527,7 @@
       "searches": 0
     },
     {
-      "n": 17,
+      "n": 19,
       "kind": "read",
       "label": "todoist.com · read 29 Dec 2026",
       "data": {
@@ -525,7 +539,14 @@
       "searches": 0
     },
     {
-      "n": 18,
+      "n": 20,
+      "kind": "now",
+      "label": "Checking each quote against its claim",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 21,
       "kind": "card",
       "label": "An AI app that plans your day already exists.",
       "data": {
@@ -543,7 +564,7 @@
       "searches": 0
     },
     {
-      "n": 19,
+      "n": 22,
       "kind": "card",
       "label": "A well-known to-do app already connects to AI assistants.",
       "data": {
@@ -561,7 +582,7 @@
       "searches": 0
     },
     {
-      "n": 20,
+      "n": 23,
       "kind": "card",
       "label": "That app has a free plan.",
       "data": {
@@ -579,7 +600,7 @@
       "searches": 0
     },
     {
-      "n": 21,
+      "n": 24,
       "kind": "card",
       "label": "Its paid plan is $5 a month when billed yearly.",
       "data": {
@@ -597,7 +618,7 @@
       "searches": 0
     },
     {
-      "n": 22,
+      "n": 25,
       "kind": "card",
       "label": "More than a million people pay for that plan.",
       "data": {
@@ -615,7 +636,14 @@
       "searches": 0
     },
     {
-      "n": 23,
+      "n": 26,
+      "kind": "now",
+      "label": "Searching the web: complaints about the existing options",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 27,
       "kind": "angle",
       "label": "complaints about the existing options",
       "data": {
@@ -625,14 +653,14 @@
       "searches": 1
     },
     {
-      "n": 24,
+      "n": 28,
       "kind": "search",
       "label": "tried many to-do apps and went back to paper",
       "data": null,
       "searches": 0
     },
     {
-      "n": 25,
+      "n": 29,
       "kind": "read",
       "label": "news.ycombinator.com · 1 Apr 2022",
       "data": {
@@ -644,7 +672,7 @@
       "searches": 0
     },
     {
-      "n": 26,
+      "n": 30,
       "kind": "read",
       "label": "news.ycombinator.com · 20 Feb 2024",
       "data": {
@@ -656,7 +684,14 @@
       "searches": 0
     },
     {
-      "n": 27,
+      "n": 31,
+      "kind": "now",
+      "label": "Checking each quote against its claim",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 32,
       "kind": "card",
       "label": "A person who cycled through many to-do apps ended up on pen and paper.",
       "data": {
@@ -674,7 +709,7 @@
       "searches": 0
     },
     {
-      "n": 28,
+      "n": 33,
       "kind": "card",
       "label": "Another says nobody needs one more productivity app.",
       "data": {
@@ -692,7 +727,14 @@
       "searches": 0
     },
     {
-      "n": 29,
+      "n": 34,
+      "kind": "now",
+      "label": "Searching the web: signs people have this problem",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 35,
       "kind": "angle",
       "label": "signs people have this problem",
       "data": {
@@ -702,14 +744,21 @@
       "searches": 1
     },
     {
-      "n": 30,
+      "n": 36,
       "kind": "search",
       "label": "who has trouble planning their day",
       "data": null,
       "searches": 0
     },
     {
-      "n": 31,
+      "n": 37,
+      "kind": "now",
+      "label": "Searching the web: who tried this and stopped",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 38,
       "kind": "angle",
       "label": "who tried this and stopped",
       "data": {
@@ -719,14 +768,21 @@
       "searches": 1
     },
     {
-      "n": 32,
+      "n": 39,
       "kind": "search",
       "label": "AI planner app shut down",
       "data": null,
       "searches": 0
     },
     {
-      "n": 33,
+      "n": 40,
+      "kind": "now",
+      "label": "Searching the web: the strongest case against",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 41,
       "kind": "angle",
       "label": "the strongest case against",
       "data": {
@@ -736,7 +792,7 @@
       "searches": 0
     },
     {
-      "n": 34,
+      "n": 42,
       "kind": "guess",
       "label": "Students would use it more than workers.",
       "data": {
@@ -745,7 +801,7 @@
       "searches": 0
     },
     {
-      "n": 35,
+      "n": 43,
       "kind": "guess",
       "label": "People would let an AI plan their day.",
       "data": {
@@ -754,7 +810,7 @@
       "searches": 0
     },
     {
-      "n": 36,
+      "n": 44,
       "kind": "check",
       "label": "7 quotes support their claims. 2 claims became guesses.",
       "data": {
@@ -765,21 +821,35 @@
       "searches": 0
     },
     {
-      "n": 37,
+      "n": 45,
+      "kind": "now",
+      "label": "Weighing both sides",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 46,
       "kind": "judge",
       "label": "Filled the checklist",
       "data": null,
       "searches": 0
     },
     {
-      "n": 38,
+      "n": 47,
+      "kind": "now",
+      "label": "Writing one small test",
+      "data": null,
+      "searches": 0
+    },
+    {
+      "n": 48,
       "kind": "test",
       "label": "Wrote the test",
       "data": null,
       "searches": 0
     },
     {
-      "n": 39,
+      "n": 49,
       "kind": "verdict",
       "label": "Don't spend yet",
       "data": {
@@ -788,7 +858,7 @@
       "searches": 0
     },
     {
-      "n": 40,
+      "n": 50,
       "kind": "done",
       "label": "Report ready",
       "data": null,
