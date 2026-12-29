@@ -67,7 +67,7 @@ export function Side({ here, runs, examples, own, ownTitle, onForget, theme, onT
             {onForget && runs && runs.length > 0 && (
               <p className="none">
                 <button className="linkish" type="button" onClick={onForget}>
-                  Remove them from this browser
+                  Clear this list
                 </button>
               </p>
             )}
