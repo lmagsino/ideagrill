@@ -1,0 +1,20 @@
+# What is never uploaded to the host. This list stands on its own: with it present, .gitignore may not be read.
+.env
+.env.*
+CLAUDE.local.md
+tmp/
+data/
+*.db
+*.sqlite3
+.venv/
+node_modules/
+.vercel
+
+# Built again on the host, or not needed there
+frontend/dist/
+__pycache__/
+.pytest_cache/
+.git/
+docs/
+backend/tests/
+backend/tools/
