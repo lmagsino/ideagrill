@@ -189,3 +189,19 @@ def test_a_key_still_means_live_unless_rules_are_chosen():
     assert _choose_ai(Settings(api_key="k"))[1] == "live"
     assert _choose_ai(Settings(api_key="k", ai="rules"))[1] == "rules"
 
+def test_the_start_line_names_the_mode(tmp_path):
+    from ideagrill.__main__ import start_line
+    from ideagrill.config import load
+
+    with_key = tmp_path / "env"
+    with_key.write_text("ANTHROPIC_API_KEY=not-a-real-key\n", encoding="utf-8")
+
+    def line(env_file=None, **env):
+        return start_line(load(env_file=env_file, environ=env), 8787)
+
+    assert line() == "Idea Grill: http://127.0.0.1:8787  (no AI: fixed questions and rules)"
+    assert "examples only" in line(IDEAGRILL_AI="demo")
+    assert "scripted test run" in line(IDEAGRILL_AI="fake")
+    assert "(live)" in line(with_key)
+    assert "no AI" in line(with_key, IDEAGRILL_AI="rules")
+
