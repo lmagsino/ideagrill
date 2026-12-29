@@ -170,6 +170,25 @@ from line 3 to line 4, because one card for line 3 turns it from contradicted to
 Nothing in the cases or the expected results was changed after the run. Fixes made afterwards
 are listed here with what changed when the same cases ran again.
 
+**The no-score check and the person's own words** (`149dfa4`, `b83c34f`). A written test is
+still checked for scores, but the words it quotes from the person are left out of that check,
+and "grade 7" is read as a school year. Same cases, run again at `b83c34f`:
+
+- The five runs that had fallen back to the general test now get the rules' own test
+  (tutor-match in all three tellings, gym-buddy and save-money in the doubtful telling).
+- Every count in the results table is the same. The scripted stand-in's results did not change
+  at all. The second run is in `docs/proof/rules-after-fix.json`.
+
+**Not fixed, on purpose.** The other failures are limits of fixed rules or of a word-pattern
+guard. Changing the rules until these cases pass would prove nothing, because the cases were
+written with those rules in view. They are left as found:
+
+- any number in an answer counts as a specific answer
+- the whole first answer, feeling included, is copied into the test
+- a bad idea told with exact answers gets "Test it"
+- a page that talks to an AI without stock phrases is not blocked, and one card from it can
+  move the test to another line
+
 ## What the real-AI run would cost
 
 Not run. These are guesses, because no real report has been measured yet.
