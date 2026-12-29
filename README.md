@@ -12,6 +12,10 @@ out evidence for and against it, each piece with a quote and a link.
 
 It runs on your own computer. With no API key it uses no AI and costs nothing.
 
+**Try it without installing anything: <https://ideagrill.vercel.app>.** That is the public copy.
+It has the questions and the test, with no AI, and it keeps your ideas in your own browser. The
+evidence step is only in the app you run yourself. See [The public copy](#the-public-copy).
+
 ## What it will and will not do
 
 - **No score, no prediction.** It never rates an idea out of 100 and never says whether the idea
@@ -32,7 +36,7 @@ This is a first working version. Read this table before you trust anything it te
 | The questions, the pushes on vague answers, the one test, the report page | Works with no AI. |
 | Evidence from an AI chat you already use: copy a prompt, paste the reply back | Works. It has been tried once, with a reply written by hand. No real AI chat's reply has been through it yet. |
 | Built-in AI research, with your own API key | Written, and tested with a scripted stand-in. **No real AI call has ever been made**, so nothing here shows how good its answers are. |
-| A public copy for the web, with no AI | Built, and tried on one computer only. **It is not online yet**, so the files for the host have never been used by a host. See [The public copy](#the-public-copy). |
+| A public copy for the web, with no AI | Online at <https://ideagrill.vercel.app> since 29 Dec 2026. Tried there that day in one browser, Chrome: one idea from start to verdict, a reload half-way, a second visit, and the same link from another browser. Not tried in Safari, Firefox or on a real phone. See [The public copy](#the-public-copy). |
 
 What was tested, and what failed, is in [What is proven and what is not](#what-is-proven-and-what-is-not).
 
@@ -181,10 +185,10 @@ cd backend
 IDEAGRILL_PUBLIC=1 .venv/bin/python -m ideagrill
 ```
 
-For a host, the repo root has `server.py` (the entry point, which always makes the public copy),
-`requirements.txt` (the two packages it needs), `vercel.json` (build the page, then serve it) and
-`.vercelignore` (what is never uploaded). They are written from the host's documentation and
-checked by tests here. No host has run them yet.
+It is hosted on Vercel. The repo root has `server.py` (the entry point, which always makes the
+public copy), `requirements.txt` (the two packages it needs), `vercel.json` (build the page, then
+serve it) and `.vercelignore` (what is never uploaded). A push to git does not put a new version
+online: that is a separate step, done by hand.
 
 ## What is proven and what is not
 
