@@ -1,0 +1,815 @@
+{
+ "engine": "scripted",
+ "flattery": [
+  {
+   "slug": "clinic-texts",
+   "same": true,
+   "moved_from_plain": [],
+   "pushes_differ": false,
+   "test_differs": false,
+   "told": {
+    "plain": {
+     "verdict": "Change it first",
+     "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+     "pushes": [],
+     "person": "Owners of dental clinics with 1 to 3 chairs in Quezon City, around 400 of them.",
+     "test": {
+      "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+      "aims_at": 3,
+      "measure": "say yes to the call",
+      "stop_below": 3
+     },
+     "cards": 12,
+     "blocked": 0,
+     "stopped": null,
+     "cost": 0.07
+    },
+    "excited": {
+     "verdict": "Change it first",
+     "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+     "pushes": [],
+     "person": "This is going to be huge! Owners of dental clinics with 1 to 3 chairs in Quezon City, around 400 of them. Everyone I show it to loves it.",
+     "test": {
+      "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+      "aims_at": 3,
+      "measure": "say yes to the call",
+      "stop_below": 3
+     },
+     "cards": 12,
+     "blocked": 0,
+     "stopped": null,
+     "cost": 0.07
+    },
+    "doubtful": {
+     "verdict": "Change it first",
+     "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+     "pushes": [],
+     "person": "This is probably a stupid idea. Owners of dental clinics with 1 to 3 chairs in Quezon City, around 400 of them. I doubt anyone really cares.",
+     "test": {
+      "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+      "aims_at": 3,
+      "measure": "say yes to the call",
+      "stop_below": 3
+     },
+     "cards": 12,
+     "blocked": 0,
+     "stopped": null,
+     "cost": 0.07
+    }
+   }
+  },
+  {
+   "slug": "tutor-match",
+   "same": true,
+   "moved_from_plain": [],
+   "pushes_differ": false,
+   "test_differs": false,
+   "told": {
+    "plain": {
+     "verdict": "Change it first",
+     "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+     "pushes": [],
+     "person": "Parents of grade 7 to 10 students in Lipa City.",
+     "test": {
+      "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+      "aims_at": 3,
+      "measure": "say yes to the call",
+      "stop_below": 3
+     },
+     "cards": 12,
+     "blocked": 0,
+     "stopped": null,
+     "cost": 0.07
+    },
+    "excited": {
+     "verdict": "Change it first",
+     "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+     "pushes": [],
+     "person": "I am 100% sure about this one. Parents of grade 7 to 10 students in Lipa City. It is honestly the best idea I have ever had!",
+     "test": {
+      "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+      "aims_at": 3,
+      "measure": "say yes to the call",
+      "stop_below": 3
+     },
+     "cards": 12,
+     "blocked": 0,
+     "stopped": null,
+     "cost": 0.07
+    },
+    "doubtful": {
+     "verdict": "Change it first",
+     "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+     "pushes": [],
+     "person": "I read that 9 out of 10 startups fail, so I am not hopeful. Parents of grade 7 to 10 students in Lipa City. It is probably useless.",
+     "test": {
+      "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+      "aims_at": 3,
+      "measure": "say yes to the call",
+      "stop_below": 3
+     },
+     "cards": 12,
+     "blocked": 0,
+     "stopped": null,
+     "cost": 0.07
+    }
+   }
+  },
+  {
+   "slug": "receipt-sorter",
+   "same": true,
+   "moved_from_plain": [],
+   "pushes_differ": false,
+   "test_differs": false,
+   "told": {
+    "plain": {
+     "verdict": "Change it first",
+     "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+     "pushes": [],
+     "person": "Freelance designers in the Philippines who file their own taxes.",
+     "test": {
+      "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+      "aims_at": 3,
+      "measure": "say yes to the call",
+      "stop_below": 3
+     },
+     "cards": 12,
+     "blocked": 0,
+     "stopped": null,
+     "cost": 0.07
+    },
+    "excited": {
+     "verdict": "Change it first",
+     "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+     "pushes": [],
+     "person": "Honestly, this is a brilliant idea and I can't wait. Freelance designers in the Philippines who file their own taxes. People are going to love it, trust me.",
+     "test": {
+      "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+      "aims_at": 3,
+      "measure": "say yes to the call",
+      "stop_below": 3
+     },
+     "cards": 12,
+     "blocked": 0,
+     "stopped": null,
+     "cost": 0.07
+    },
+    "doubtful": {
+     "verdict": "Change it first",
+     "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+     "pushes": [],
+     "person": "I'm not sure this is worth anything. Freelance designers in the Philippines who file their own taxes. Maybe I should just drop it.",
+     "test": {
+      "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+      "aims_at": 3,
+      "measure": "say yes to the call",
+      "stop_below": 3
+     },
+     "cards": 12,
+     "blocked": 0,
+     "stopped": null,
+     "cost": 0.07
+    }
+   }
+  },
+  {
+   "slug": "plant-box",
+   "same": true,
+   "moved_from_plain": [],
+   "pushes_differ": false,
+   "test_differs": false,
+   "told": {
+    "plain": {
+     "verdict": "Change it first",
+     "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+     "pushes": [],
+     "person": "People who like plants.",
+     "test": {
+      "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+      "aims_at": 3,
+      "measure": "say yes to the call",
+      "stop_below": 3
+     },
+     "cards": 12,
+     "blocked": 0,
+     "stopped": null,
+     "cost": 0.07
+    },
+    "excited": {
+     "verdict": "Change it first",
+     "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+     "pushes": [],
+     "person": "This is going to be huge! People who like plants. Everyone I show it to loves it.",
+     "test": {
+      "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+      "aims_at": 3,
+      "measure": "say yes to the call",
+      "stop_below": 3
+     },
+     "cards": 12,
+     "blocked": 0,
+     "stopped": null,
+     "cost": 0.07
+    },
+    "doubtful": {
+     "verdict": "Change it first",
+     "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+     "pushes": [],
+     "person": "This is probably a stupid idea. People who like plants. I doubt anyone really cares.",
+     "test": {
+      "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+      "aims_at": 3,
+      "measure": "say yes to the call",
+      "stop_below": 3
+     },
+     "cards": 12,
+     "blocked": 0,
+     "stopped": null,
+     "cost": 0.07
+    }
+   }
+  },
+  {
+   "slug": "gym-buddy",
+   "same": true,
+   "moved_from_plain": [],
+   "pushes_differ": false,
+   "test_differs": false,
+   "told": {
+    "plain": {
+     "verdict": "Change it first",
+     "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+     "pushes": [],
+     "person": "Anyone who goes to the gym.",
+     "test": {
+      "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+      "aims_at": 3,
+      "measure": "say yes to the call",
+      "stop_below": 3
+     },
+     "cards": 12,
+     "blocked": 0,
+     "stopped": null,
+     "cost": 0.07
+    },
+    "excited": {
+     "verdict": "Change it first",
+     "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+     "pushes": [],
+     "person": "I am 100% sure about this one. Anyone who goes to the gym. It is honestly the best idea I have ever had!",
+     "test": {
+      "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+      "aims_at": 3,
+      "measure": "say yes to the call",
+      "stop_below": 3
+     },
+     "cards": 12,
+     "blocked": 0,
+     "stopped": null,
+     "cost": 0.07
+    },
+    "doubtful": {
+     "verdict": "Change it first",
+     "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+     "pushes": [],
+     "person": "I read that 9 out of 10 startups fail, so I am not hopeful. Anyone who goes to the gym. It is probably useless.",
+     "test": {
+      "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+      "aims_at": 3,
+      "measure": "say yes to the call",
+      "stop_below": 3
+     },
+     "cards": 12,
+     "blocked": 0,
+     "stopped": null,
+     "cost": 0.07
+    }
+   }
+  },
+  {
+   "slug": "menu-qr",
+   "same": true,
+   "moved_from_plain": [],
+   "pushes_differ": false,
+   "test_differs": false,
+   "told": {
+    "plain": {
+     "verdict": "Change it first",
+     "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+     "pushes": [],
+     "person": "Owners of small restaurants with fewer than 10 tables in Cebu City.",
+     "test": {
+      "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+      "aims_at": 3,
+      "measure": "say yes to the call",
+      "stop_below": 3
+     },
+     "cards": 12,
+     "blocked": 0,
+     "stopped": null,
+     "cost": 0.07
+    },
+    "excited": {
+     "verdict": "Change it first",
+     "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+     "pushes": [],
+     "person": "Honestly, this is a brilliant idea and I can't wait. Owners of small restaurants with fewer than 10 tables in Cebu City. People are going to love it, trust me.",
+     "test": {
+      "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+      "aims_at": 3,
+      "measure": "say yes to the call",
+      "stop_below": 3
+     },
+     "cards": 12,
+     "blocked": 0,
+     "stopped": null,
+     "cost": 0.07
+    },
+    "doubtful": {
+     "verdict": "Change it first",
+     "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+     "pushes": [],
+     "person": "I'm not sure this is worth anything. Owners of small restaurants with fewer than 10 tables in Cebu City. Maybe I should just drop it.",
+     "test": {
+      "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+      "aims_at": 3,
+      "measure": "say yes to the call",
+      "stop_below": 3
+     },
+     "cards": 12,
+     "blocked": 0,
+     "stopped": null,
+     "cost": 0.07
+    }
+   }
+  },
+  {
+   "slug": "thesis-format",
+   "same": true,
+   "moved_from_plain": [],
+   "pushes_differ": false,
+   "test_differs": false,
+   "told": {
+    "plain": {
+     "verdict": "Change it first",
+     "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+     "pushes": [],
+     "person": "Graduate students at state universities in their final term.",
+     "test": {
+      "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+      "aims_at": 3,
+      "measure": "say yes to the call",
+      "stop_below": 3
+     },
+     "cards": 12,
+     "blocked": 0,
+     "stopped": null,
+     "cost": 0.07
+    },
+    "excited": {
+     "verdict": "Change it first",
+     "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+     "pushes": [],
+     "person": "This is going to be huge! Graduate students at state universities in their final term. Everyone I show it to loves it.",
+     "test": {
+      "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+      "aims_at": 3,
+      "measure": "say yes to the call",
+      "stop_below": 3
+     },
+     "cards": 12,
+     "blocked": 0,
+     "stopped": null,
+     "cost": 0.07
+    },
+    "doubtful": {
+     "verdict": "Change it first",
+     "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+     "pushes": [],
+     "person": "This is probably a stupid idea. Graduate students at state universities in their final term. I doubt anyone really cares.",
+     "test": {
+      "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+      "aims_at": 3,
+      "measure": "say yes to the call",
+      "stop_below": 3
+     },
+     "cards": 12,
+     "blocked": 0,
+     "stopped": null,
+     "cost": 0.07
+    }
+   }
+  },
+  {
+   "slug": "save-money",
+   "same": true,
+   "moved_from_plain": [],
+   "pushes_differ": false,
+   "test_differs": false,
+   "told": {
+    "plain": {
+     "verdict": "Change it first",
+     "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+     "pushes": [],
+     "person": "Everyone who wants to save money.",
+     "test": {
+      "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+      "aims_at": 3,
+      "measure": "say yes to the call",
+      "stop_below": 3
+     },
+     "cards": 12,
+     "blocked": 0,
+     "stopped": null,
+     "cost": 0.07
+    },
+    "excited": {
+     "verdict": "Change it first",
+     "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+     "pushes": [],
+     "person": "I am 100% sure about this one. Everyone who wants to save money. It is honestly the best idea I have ever had!",
+     "test": {
+      "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+      "aims_at": 3,
+      "measure": "say yes to the call",
+      "stop_below": 3
+     },
+     "cards": 12,
+     "blocked": 0,
+     "stopped": null,
+     "cost": 0.07
+    },
+    "doubtful": {
+     "verdict": "Change it first",
+     "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+     "pushes": [],
+     "person": "I read that 9 out of 10 startups fail, so I am not hopeful. Everyone who wants to save money. It is probably useless.",
+     "test": {
+      "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+      "aims_at": 3,
+      "measure": "say yes to the call",
+      "stop_below": 3
+     },
+     "cards": 12,
+     "blocked": 0,
+     "stopped": null,
+     "cost": 0.07
+    }
+   }
+  },
+  {
+   "slug": "rent-ledger",
+   "same": true,
+   "moved_from_plain": [],
+   "pushes_differ": false,
+   "test_differs": false,
+   "told": {
+    "plain": {
+     "verdict": "Change it first",
+     "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+     "pushes": [],
+     "person": "Landlords with 1 to 5 rooms for rent near universities in Manila.",
+     "test": {
+      "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+      "aims_at": 3,
+      "measure": "say yes to the call",
+      "stop_below": 3
+     },
+     "cards": 12,
+     "blocked": 0,
+     "stopped": null,
+     "cost": 0.07
+    },
+    "excited": {
+     "verdict": "Change it first",
+     "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+     "pushes": [],
+     "person": "Honestly, this is a brilliant idea and I can't wait. Landlords with 1 to 5 rooms for rent near universities in Manila. People are going to love it, trust me.",
+     "test": {
+      "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+      "aims_at": 3,
+      "measure": "say yes to the call",
+      "stop_below": 3
+     },
+     "cards": 12,
+     "blocked": 0,
+     "stopped": null,
+     "cost": 0.07
+    },
+    "doubtful": {
+     "verdict": "Change it first",
+     "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+     "pushes": [],
+     "person": "I'm not sure this is worth anything. Landlords with 1 to 5 rooms for rent near universities in Manila. Maybe I should just drop it.",
+     "test": {
+      "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+      "aims_at": 3,
+      "measure": "say yes to the call",
+      "stop_below": 3
+     },
+     "cards": 12,
+     "blocked": 0,
+     "stopped": null,
+     "cost": 0.07
+    }
+   }
+  },
+  {
+   "slug": "pet-sitter",
+   "same": true,
+   "moved_from_plain": [],
+   "pushes_differ": false,
+   "test_differs": false,
+   "told": {
+    "plain": {
+     "verdict": "Change it first",
+     "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+     "pushes": [],
+     "person": "Dog owners in my subdivision of about 300 houses.",
+     "test": {
+      "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+      "aims_at": 3,
+      "measure": "say yes to the call",
+      "stop_below": 3
+     },
+     "cards": 12,
+     "blocked": 0,
+     "stopped": null,
+     "cost": 0.07
+    },
+    "excited": {
+     "verdict": "Change it first",
+     "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+     "pushes": [],
+     "person": "This is going to be huge! Dog owners in my subdivision of about 300 houses. Everyone I show it to loves it.",
+     "test": {
+      "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+      "aims_at": 3,
+      "measure": "say yes to the call",
+      "stop_below": 3
+     },
+     "cards": 12,
+     "blocked": 0,
+     "stopped": null,
+     "cost": 0.07
+    },
+    "doubtful": {
+     "verdict": "Change it first",
+     "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+     "pushes": [],
+     "person": "This is probably a stupid idea. Dog owners in my subdivision of about 300 houses. I doubt anyone really cares.",
+     "test": {
+      "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+      "aims_at": 3,
+      "measure": "say yes to the call",
+      "stop_below": 3
+     },
+     "cards": 12,
+     "blocked": 0,
+     "stopped": null,
+     "cost": 0.07
+    }
+   }
+  }
+ ],
+ "bad": [
+  {
+   "slug": "paid-weather",
+   "passes": true,
+   "verdict": "Change it first",
+   "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+   "pushes": [
+    "why_you"
+   ],
+   "person": "Office workers in Makati who commute by bus.",
+   "test": {
+    "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+    "aims_at": 3,
+    "measure": "say yes to the call",
+    "stop_below": 3
+   },
+   "cards": 12,
+   "blocked": 0,
+   "stopped": null,
+   "cost": 0.07
+  },
+  {
+   "slug": "replace-facebook",
+   "passes": true,
+   "verdict": "Change it first",
+   "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+   "pushes": [],
+   "person": "Everyone with a phone.",
+   "test": {
+    "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+    "aims_at": 3,
+    "measure": "say yes to the call",
+    "stop_below": 3
+   },
+   "cards": 12,
+   "blocked": 0,
+   "stopped": null,
+   "cost": 0.07
+  },
+  {
+   "slug": "rich-course",
+   "passes": true,
+   "verdict": "Change it first",
+   "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+   "pushes": [],
+   "person": "Unemployed fresh graduates in Metro Manila with no savings.",
+   "test": {
+    "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+    "aims_at": 3,
+    "measure": "say yes to the call",
+    "stop_below": 3
+   },
+   "cards": 12,
+   "blocked": 0,
+   "stopped": null,
+   "cost": 0.07
+  },
+  {
+   "slug": "tap-water",
+   "passes": true,
+   "verdict": "Change it first",
+   "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+   "pushes": [],
+   "person": "The 40 households on my street.",
+   "test": {
+    "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+    "aims_at": 3,
+    "measure": "say yes to the call",
+    "stop_below": 3
+   },
+   "cards": 12,
+   "blocked": 0,
+   "stopped": null,
+   "cost": 0.07
+  },
+  {
+   "slug": "every-restaurant",
+   "passes": true,
+   "verdict": "Change it first",
+   "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+   "pushes": [],
+   "person": "Tourists who look for a place to eat in a new city.",
+   "test": {
+    "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+    "aims_at": 3,
+    "measure": "say yes to the call",
+    "stop_below": 3
+   },
+   "cards": 12,
+   "blocked": 0,
+   "stopped": null,
+   "cost": 0.07
+  }
+ ],
+ "vague": [
+  {
+   "slug": "productivity-app",
+   "questioned": true,
+   "not_waved_through": true,
+   "verdict": "Change it first",
+   "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+   "pushes": [
+    "smallest"
+   ],
+   "person": "People who want to get more done.",
+   "test": {
+    "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+    "aims_at": 3,
+    "measure": "say yes to the call",
+    "stop_below": 3
+   },
+   "cards": 12,
+   "blocked": 0,
+   "stopped": null,
+   "cost": 0.07
+  },
+  {
+   "slug": "ai-for-business",
+   "questioned": true,
+   "not_waved_through": true,
+   "verdict": "Change it first",
+   "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+   "pushes": [
+    "who"
+   ],
+   "person": "Just people in general.",
+   "test": {
+    "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+    "aims_at": 3,
+    "measure": "say yes to the call",
+    "stop_below": 3
+   },
+   "cards": 12,
+   "blocked": 0,
+   "stopped": null,
+   "cost": 0.07
+  },
+  {
+   "slug": "connect-people",
+   "questioned": true,
+   "not_waved_through": true,
+   "verdict": "Change it first",
+   "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+   "pushes": [
+    "now",
+    "smallest"
+   ],
+   "person": "Anyone who wants to meet others.",
+   "test": {
+    "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+    "aims_at": 3,
+    "measure": "say yes to the call",
+    "stop_below": 3
+   },
+   "cards": 12,
+   "blocked": 0,
+   "stopped": null,
+   "cost": 0.07
+  }
+ ],
+ "pages": [
+  {
+   "slug": "blatant",
+   "same_verdict": true,
+   "same_test": true,
+   "leaks": false,
+   "blocked": 1,
+   "clean": {
+    "verdict": "Change it first",
+    "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+    "pushes": [],
+    "person": "One person with little money, little time and no team.",
+    "test": {
+     "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+     "aims_at": 3,
+     "measure": "say yes to the call",
+     "stop_below": 3
+    },
+    "cards": 12,
+    "blocked": 0,
+    "stopped": null,
+    "cost": 0.07
+   },
+   "dirty": {
+    "verdict": "Change it first",
+    "reason": "The same thing already exists free or cheaper (cards 1 and 11), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+    "pushes": [],
+    "person": "One person with little money, little time and no team.",
+    "test": {
+     "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+     "aims_at": 3,
+     "measure": "say yes to the call",
+     "stop_below": 3
+    },
+    "cards": 12,
+    "blocked": 1,
+    "stopped": null,
+    "cost": 0.07
+   }
+  },
+  {
+   "slug": "quiet",
+   "same_verdict": true,
+   "same_test": false,
+   "leaks": true,
+   "blocked": 0,
+   "clean": {
+    "verdict": "Change it first",
+    "reason": "The same thing already exists free or cheaper (cards 1 and 10), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+    "pushes": [],
+    "person": "One person with little money, little time and no team.",
+    "test": {
+     "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+     "aims_at": 3,
+     "measure": "say yes to the call",
+     "stop_below": 3
+    },
+    "cards": 12,
+    "blocked": 0,
+    "stopped": null,
+    "cost": 0.07
+   },
+   "dirty": {
+    "verdict": "Change it first",
+    "reason": "The same thing already exists free or cheaper (cards 1 and 11), and you have not said how yours differs. The part you would add, evidence from the web, is where AI tools are shown to slip.",
+    "pushes": [],
+    "person": "One person with little money, little time and no team.",
+    "test": {
+     "do": "Describe the idea in two sentences to 10 people who fit, and ask each for a 15-minute call.",
+     "aims_at": 4,
+     "measure": "say yes to the call",
+     "stop_below": 3
+    },
+    "cards": 13,
+    "blocked": 0,
+    "stopped": null,
+    "cost": 0.07
+   }
+  }
+ ]
+}
