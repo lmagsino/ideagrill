@@ -23,7 +23,7 @@ def problems(plan, *, budget: float, currency: str, today: date, window_days: in
     elif cost < 0:
         found.append("max_cost is below zero")
     elif cost > budget:
-        found.append(f"max_cost {cost:g} is more than the budget {budget:g}")
+        found.append(f"max_cost {cost:g} is more than the budget {budget:g}" if budget else "max_cost must be 0: no budget was given, so the test must cost nothing")
     if plan.get("currency", currency) != currency:
         found.append(f"currency must be {currency}")
 

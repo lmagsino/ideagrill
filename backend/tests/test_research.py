@@ -4,7 +4,7 @@ import pytest
 from shared import IDEA, PROFILE, TODAY
 
 from ideagrill import grill, report, research
-from ideagrill.ai.base import Brief, Check, Finding, Judgement, Research, Source, Usage
+from ideagrill.ai.base import Brief, Check, Finding, Judgement, Profile, Research, Source, Usage
 from ideagrill.ai.fake import FakeAI
 from ideagrill.guard import scores_or_predicts
 from ideagrill.smalltest import problems as plan_problems
@@ -44,10 +44,10 @@ def paid_check():
     return {PAID.claim: Check(supported=True, tag="paid"), RIVAL.claim: Check(supported=True, tag="did")}
 
 
-def finish(make_ctx, ai, idea=IDEA, answer=ANSWER, **settings):
+def finish(make_ctx, ai, idea=IDEA, answer=ANSWER, profile=PROFILE, **settings):
     """Answer every question, run the research, and return the context, run id and report."""
     ctx = make_ctx(ai, **settings)
-    move = grill.start(ctx, idea, PROFILE)
+    move = grill.start(ctx, idea, profile)
     run_id = move["run"]
     while move["kind"] != "research":
         move = grill.answer(ctx, run_id, answer)
@@ -232,6 +232,39 @@ def test_a_smallest_version_over_budget_means_change_it_first(make_ctx):
     _, _, made = finish(make_ctx, FakeAI(brief=BRIEF, research=evidence(), judgement=Judgement(fits=False)))
     assert made["verdict"] == CHANGE_FIRST
     assert "₱5,000" in made["reason"]
+
+
+def fits_line(made):
+    return next(line for line in made["checklist"] if line["key"] == "fits")
+
+
+def test_with_a_budget_and_hours_the_checklist_names_them(make_ctx):
+    _, _, made = finish(make_ctx, FakeAI(brief=BRIEF, research=evidence()))
+    assert "₱5,000" in fits_line(made)["text"] and "6 hours a week" in fits_line(made)["text"]
+
+
+def test_with_only_the_idea_nothing_speaks_of_a_budget_or_hours(make_ctx):
+    for judgement in (Judgement(), Judgement(fits=False), Judgement(existing=[1], fits=False)):
+        _, _, made = finish(make_ctx, FakeAI(brief=BRIEF, research=evidence(), judgement=judgement), profile=Profile())
+        shown = fits_line(made)["text"] + " " + made["reason"]
+        assert "two weeks" in fits_line(made)["text"]
+        for word in ("budget", "₱", "hours"):
+            assert word not in shown, shown
+
+
+def test_with_only_the_idea_a_version_too_big_for_two_weeks_means_change_it_first(make_ctx):
+    _, _, made = finish(make_ctx, FakeAI(brief=BRIEF, research=evidence(), judgement=Judgement(fits=False)), profile=Profile())
+    assert made["verdict"] == CHANGE_FIRST
+    assert "too big" in made["reason"]
+
+
+def test_with_only_the_idea_a_test_that_costs_money_is_asked_for_again(make_ctx):
+    paid_plan = {**VALID_PLAN, "max_cost": 200}
+    ai = FakeAI(brief=BRIEF, research=evidence(), tests=[paid_plan, VALID_PLAN])
+    _, _, made = finish(make_ctx, ai, profile=Profile())
+    second_request = [args for name, args in ai.calls if name == "write_test"][1]
+    assert any("cost nothing" in problem for problem in second_request["problems"])
+    assert made["test"]["max_cost"] == 0
 
 
 def test_the_judge_cannot_point_at_a_card_that_does_not_exist(make_ctx):

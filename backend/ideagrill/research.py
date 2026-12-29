@@ -257,6 +257,14 @@ def _run(ctx: Ctx, run_id: str) -> None:
         return f"answer {turn['n']}" if turn else "your idea"
 
     budget = money_text(profile.budget, profile.currency)
+    if profile.given:
+        fits_text = f"The smallest version fits {budget} and {profile.hours:g} hours a week"
+        too_big = f"needs more than your {budget} or {profile.hours:g} hours a week"
+        also_too_big = " The smallest version also needs more than your budget or hours."
+    else:
+        fits_text = "The smallest version is small enough to try within two weeks"
+        too_big = "is too big to try within two weeks. Cut it down first"
+        also_too_big = " The smallest version is also too big to try within two weeks."
     shown_checklist = [
         {"key": "person", "text": "A specific person has the problem", "yes": checklist.person_named,
          "ref": answer_ref("who"), "cards": []},
@@ -266,7 +274,7 @@ def _run(ctx: Ctx, run_id: str) -> None:
          "ref": cards_phrase(existing) if existing else "nothing like it found", "cards": existing},
         {"key": "paid", "text": "Someone has paid for this kind of thing", "yes": checklist.paid,
          "ref": cards_phrase(paid_cards), "cards": paid_cards},
-        {"key": "fits", "text": f"The smallest version fits {budget} and {profile.hours:g} hours a week", "yes": checklist.fits,
+        {"key": "fits", "text": fits_text, "yes": checklist.fits,
          "ref": answer_ref("smallest"), "cards": []},
     ]
 
@@ -277,9 +285,9 @@ def _run(ctx: Ctx, run_id: str) -> None:
     elif verdict == CHANGE_FIRST and not checklist.differs:
         lead = f"The same thing already exists free or cheaper ({cards_phrase(existing)}), and you have not said how yours differs."
         if not checklist.fits:
-            lead += " The smallest version also needs more than your budget or hours."
+            lead += also_too_big
     elif verdict == CHANGE_FIRST:
-        lead = f"The smallest version needs more than your {budget} or {profile.hours:g} hours a week."
+        lead = f"The smallest version {too_big}."
     else:
         lead = "Nothing found rules this out, so it is worth one cheap test. That is not the same as a good idea."
     detail = _clean(judged.detail)
