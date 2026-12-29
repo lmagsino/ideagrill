@@ -21,6 +21,10 @@ Version 1 is built and runs on your own computer.
 - **The AI part** (web research, evidence cards, a verdict from that evidence) has only ever run
   with saved examples and a scripted stand-in. No real AI call has been made yet, so nothing here
   shows how good the real answers are.
+- **What has been tested, and what failed,** is in [docs/PROOF.md](docs/PROOF.md): five tests
+  that try to make it go wrong, with the expected results written before the run. Short version:
+  with no AI, do not trust the verdict. It says "Test it" for four of five bad ideas when the
+  answers are exact. The real AI has not been through these tests yet.
 
 - The spec: [`docs/SPEC.md`](docs/SPEC.md)
 - A still preview of the look: [`docs/design/preview.html`](docs/design/preview.html)
