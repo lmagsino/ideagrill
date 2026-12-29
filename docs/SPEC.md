@@ -23,7 +23,7 @@ Hard questions first, then one small test before you spend.
 | Report | One printed page: verdict and main reason, what it does not know, the test; then the checklist, what must be true, the field, evidence, guesses. Copy and Print. A report too long for one page prints smaller, then with long passages cut; the screen always shows all of it. |
 | Result | Under the verdict: after the test date, type the number you got. The app answers Stop or Continue from the rule written before the test. |
 
-**Look.** An AI-style chat with a research note's manners: your messages in bubbles on the right, the app's as plain text, a message box docked at the bottom. Warm white or near-black, one ember accent, numbered sources. No gradients, robots or sparkle icons. Plain words, phone first, light and dark (`docs/design/preview.html` predates the chat layout).
+**Look.** An AI-style chat with a research note's manners: your messages in bubbles on the right, the app's as plain text, a message box docked at the bottom. Near-black, with warm white one button away, one ember accent, numbered sources. No gradients, robots or sparkle icons. Plain words, phone first, dark unless the reader picks light (`docs/design/preview.html` predates the chat layout).
 
 ## Flow
 
