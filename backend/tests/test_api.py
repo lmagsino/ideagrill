@@ -127,11 +127,20 @@ def test_a_result_before_the_report_is_refused(tmp_path):
     assert client.post(f"/api/runs/{run_id}/result", json={"number": 1}).status_code == 409
 
 
+def test_a_run_starts_from_the_idea_alone(tmp_path):
+    client = client_for(tmp_path)
+    started = client.post("/api/runs", json={"idea": IDEA})
+    assert started.status_code == 200 and started.json()["kind"] == "ask"
+    profile = client.get(f"/api/runs/{started.json()['run']}").json()["profile"]
+    assert (profile["budget"], profile["hours"], profile["skills"]) == (0, 0, "")
+
+
 @pytest.mark.parametrize("change, word", [
     ({"idea": "  "}, "idea"),
     ({"idea": "x" * 2001}, "idea"),
     ({"budget": -1}, "budget"),
-    ({"hours": 0}, "hours"),
+    ({"hours": -1}, "hours"),
+    ({"hours": 169}, "hours"),
     ({"currency": "DOGE"}, "currency"),
 ])
 def test_bad_input_gets_a_plain_message(tmp_path, change, word):

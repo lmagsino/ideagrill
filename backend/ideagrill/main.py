@@ -25,7 +25,7 @@ AI_DOWN = "The AI service did not answer. Nothing was lost. Try again in a momen
 _FIELD_HELP = {
     "idea": "Check the idea: it needs 3 to 2,000 characters.",
     "budget": "Check the budget: it must be zero or more.",
-    "hours": "Check the hours: they must be more than 0 and at most 168 a week.",
+    "hours": "Check the hours: they must be from 0 to 168 a week.",
     "currency": "Check the currency: pick one from the list.",
     "skills": "Check the skills: keep them under 300 characters.",
     "text": "Check the answer: it needs 1 to 1,000 characters.",
@@ -41,9 +41,10 @@ _STREAM_IDLE_LIMIT = 300
 
 class NewRun(BaseModel):
     idea: str = Field(max_length=grill.MAX_IDEA)
-    budget: float = Field(ge=0, le=1_000_000_000)
+    # Only the idea is asked for. Budget and hours stay at 0 unless a caller sends them.
+    budget: float = Field(default=0, ge=0, le=1_000_000_000)
     currency: str = "PHP"
-    hours: float = Field(gt=0, le=168)
+    hours: float = Field(default=0, ge=0, le=168)
     skills: str = Field(default="", max_length=300)
 
     @field_validator("idea")

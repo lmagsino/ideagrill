@@ -26,10 +26,15 @@ class Usage:
 
 @dataclass
 class Profile:
-    budget: float
-    currency: str
-    hours: float
-    skills: str
+    budget: float = 0
+    currency: str = "PHP"
+    hours: float = 0
+    skills: str = ""
+
+    @property
+    def given(self) -> bool:
+        """False when the person was only asked for the idea. Hours can be 0 in no other case."""
+        return self.hours > 0
 
 
 @dataclass
